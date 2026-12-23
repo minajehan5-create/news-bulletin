@@ -3,80 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>نشرة التقنية والواجهات</title>
+<title>نشرة التقنية والذكاء الاصطناعي</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0c1020,#eef1ff);--soft:light-dark(#eef2ff,#141a30);--mut:light-dark(#4b5270,#aeb6d6);--line:light-dark(#cfd7f5,#2b3458);--link:light-dark(#1240e0,#9db3ff)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0c1020,#eef1ff);--line:light-dark(#cfd7f5,#2b3458);--link:light-dark(#1240e0,#9db3ff)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
 .band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1140px;margin:auto}
-h2{font-size:clamp(26px,4vw,34px);line-height:1.3;margin:0 0 20px}h3{font-size:20px;line-height:1.5;margin:0 0 6px}p{margin:0;max-width:65ch}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.3;margin:0 0 20px}h3{font-size:24px;margin:36px 0 8px;color:var(--link)}h4{font-size:20px;line-height:1.5;margin:0 0 6px}p{margin:0;max-width:65ch}
 a{color:var(--link);text-underline-offset:4px}a:focus-visible{outline:3px solid #ffb800;outline-offset:3px}
 .go{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
 header{background:#1240e0;color:#fff}
 header .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px;align-items:center}
 h1{font-size:clamp(34px,6vw,50px);line-height:1.25;margin:0 0 12px}
 header svg{width:100%;height:auto;display:block}
-.news article{padding:22px 0;border-top:1px solid var(--line)}
-.news h4{font-size:20px;line-height:1.5;margin:0 0 6px}.news .sub{font-size:24px;margin:36px 0 12px;color:var(--link)}
-.news .in>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:48px}
-.ui{background:var(--soft)}.ui ul{list-style:none;margin:0;padding:0}
-.ui li{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:4px 32px;padding:18px 0;border-top:1px solid var(--line);align-items:center}
-.idea{background:#ffb800;color:#0c1020}.idea p{font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:48px}
+article{padding:22px 0;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
 <header class="band"><div class="in">
-<div><h1>نشرة التقنية والواجهات</h1><p>أخبار الذكاء الاصطناعي، وواجهات مدرسية تستاهل تنشاف، وفكرة تطبقينها بنظامچ.</p><p>الأربعاء 23 كانون الأول 2026</p></div>
-<svg viewBox="0 0 520 330" role="img" aria-label="رسم توضيحي للوحة نظام مدرسي وتطبيق ولي الأمر">
-<rect x="70" y="22" width="440" height="280" rx="14" fill="#0a279a"/><rect x="60" y="12" width="440" height="280" rx="14" fill="#fff"/>
-<path d="M400 12h86a14 14 0 0 1 14 14v252a14 14 0 0 1-14 14h-86z" fill="#dfe6ff"/>
-<g font-family="IBM Plex Sans Arabic,Tahoma" font-size="15" fill="#0c1020" text-anchor="middle"><rect x="410" y="42" width="80" height="32" rx="7" fill="#1240e0"/><text x="450" y="63" fill="#fff">الرئيسية</text><text x="450" y="107">الصفوف</text><text x="450" y="147">الواجبات</text><text x="450" y="187">التبليغات</text>
-<text x="350" y="50" font-weight="700">الحضور</text></g>
-<g fill="#1240e0"><rect x="345" y="110" width="32" height="70" rx="4"/><rect x="300" y="86" width="32" height="94" rx="4"/><rect x="255" y="98" width="32" height="82" rx="4"/><rect x="210" y="72" width="32" height="108" rx="4" fill="#ffb800"/></g>
-<g fill="#dfe6ff"><rect x="190" y="202" width="190" height="28" rx="6"/><rect x="190" y="240" width="190" height="28" rx="6"/></g>
-<rect x="18" y="66" width="142" height="256" rx="22" fill="#0c1020"/><rect x="26" y="74" width="126" height="240" rx="15" fill="#eef2ff"/>
-<rect x="34" y="94" width="110" height="52" rx="9" fill="#ffb800"/><g font-family="IBM Plex Sans Arabic,Tahoma" font-size="13" fill="#0c1020" text-anchor="middle"><text x="89" y="116">رسالة جديدة</text><text x="89" y="135">من المدرسة</text></g>
-<g fill="#fff"><rect x="34" y="158" width="110" height="38" rx="8"/><rect x="34" y="206" width="110" height="38" rx="8"/><rect x="34" y="254" width="110" height="38" rx="8"/></g>
+<div><h1>نشرة التقنية والذكاء الاصطناعي</h1><p>أخبار الشركات والتطبيقات والأجهزة والأمن، وكل خبر وياه مصدره.</p><p>الأربعاء 23 كانون الأول 2026</p></div>
+<svg viewBox="0 0 520 300" aria-hidden="true">
+<rect x="190" y="20" width="140" height="260" rx="24" fill="#0c1020"/><rect x="199" y="30" width="122" height="240" rx="16" fill="#eef2ff"/>
+<rect x="212" y="56" width="96" height="44" rx="10" fill="#ffb800"/><g fill="#fff"><rect x="212" y="114" width="96" height="36" rx="8"/><rect x="212" y="162" width="96" height="36" rx="8"/><rect x="212" y="210" width="96" height="36" rx="8"/></g>
+<rect x="30" y="50" width="130" height="86" rx="20" fill="#fff"/><g fill="#1240e0"><circle cx="65" cy="93" r="9"/><circle cx="95" cy="93" r="9"/><circle cx="125" cy="93" r="9"/></g>
+<rect x="370" y="150" width="110" height="110" rx="16" fill="#ffb800"/><rect x="398" y="178" width="54" height="54" rx="8" fill="#0c1020"/>
+<g stroke="#fff" stroke-width="6" fill="none"><path d="M160 93h30M330 205h40M425 150V80H330"/></g>
 </svg>
 </div></header>
 <main>
-<section class="band news"><div class="in"><h2>أخبار 21 و22 كانون الأول</h2>
-<h3 class="sub">الذكاء الاصطناعي</h3><div>
-<article><h4>نزول Claude Opus 5.6 وSonnet 5.6</h4><p>شركة Anthropic أعلنت الموديلين سوا، والتغطيات تگول السعر بقى نفسه وانضافت أدوات للـ3D. إذا تستخدمين Claude بالبرمجة، جربيه على شغلة صغيرة وقارني قبل ما تعتمدين عليه.</p><a class="go" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">المصدر: Anthropic</a></article>
-<article><h4>OpenAI تطلع GPT-6.2 Cyber وGPT-Ada</h4><p>بهذين الموديلين وصل عدد موديلات الشركة هالسنة إلى 51 حسب Fortune. وتقرير ثاني يگول الاثنين بس للزباين اللي يقدمون طلب وينقبلون، يعني لا تتوقعين تشوفيهم بحسابچ العادي هسه.</p><a class="go" href="https://fortune.com/2026/12/21/openai-debuts-gpt-6-2-cyber-and-gpt-ada-bringing-its-model-release-count-to-over-50-for-the-year/">المصدر: Fortune</a></article>
-<article><h4>OpenAI ناوية تفتح مكتب بتورنتو</h4><p>الشركة صاحبة ChatGPT تخطط لمكتب جديد بكندا. الخبر يبين إن المنافسة على المبرمجين والباحثين دتتوسع برا أمريكا.</p><a class="go" href="https://cp24.com/news/canada/2026/12/22/chatgpt-maker-openai-plans-to-open-a-new-office-in-toronto">المصدر: CP24</a></article>
-<article><h4>Kimi K3.2 Flash: موديل صغير للشغل اليومي</h4><p>شركة Moonshot نزلت أول موديل صغير إلها، والتركيز بيه على السرعة والكلفة الأقل. هذا النوع يفيد المهام المتكررة مثل التلخيص والتصنيف، لأن ما تحتاج أقوى موديل.</p><a class="go" href="https://siliconangle.com/2026/12/22/moonshot-launches-kimi-k3-2-flash-the-companys-first-small-model-for-everyday-work/">المصدر: SiliconANGLE</a></article>
+<section class="band"><div class="in"><h2>أخبار اليوم</h2>
+<h3>الذكاء الاصطناعي</h3><div class="grid">
+<article><h4>Anthropic تنزل Claude Opus 5.6 وSonnet 5.6</h4><p>الشركة تگول Opus 5.6 أحسن بشكل واضح من 5.5 بنفس السعر، وSonnet 5.6 صار الأساسي بالخطة المجانية. حدود الاستخدام المدفوع ترتفع لحد الضعف من 21 كانون الأول إلى 3 كانون الثاني.</p><a class="go" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">المصدر: Anthropic</a></article>
+<article><h4>OpenAI تطلق GPT-6.2 Cyber وGPT-Ada</h4><p>الموديلين بس لزباين مختارين أو اللي يقدمون طلب. وحسب ما گالت الشركة لـFortune، نزلت 51 موديل خلال 2026، تقريباً واحد كل أسبوع.</p><a class="go" href="https://fortune.com/2026/12/21/openai-debuts-gpt-6-2-cyber-and-gpt-ada-bringing-its-model-release-count-to-over-50-for-the-year/">المصدر: Fortune</a></article>
+<article><h4>OpenAI تفتح مكتب بتورنتو</h4><p>الشركة أعلنت مكتب جديد بوسط المدينة وتگول راح توسع فريقها بيه بشكل كبير. ما ذكرت عدد الوظايف، بس صفحة التوظيف بيها حوالي سبع وظايف هناك.</p><a class="go" href="https://cp24.com/news/canada/2026/12/22/chatgpt-maker-openai-plans-to-open-a-new-office-in-toronto">المصدر: CP24</a></article>
+<article><h4>Moonshot تنزل Kimi K3.2 Flash</h4><p>أول موديل صغير إلها، يقبل صور وفيديو وسياقه مليون توكن. سعره حسب الشركة 0.30 دولار لمليون توكن إدخال و1.20 للإخراج، والوصول عبر API بعده «قريباً».</p><a class="go" href="https://siliconangle.com/2026/12/22/moonshot-launches-kimi-k3-2-flash-the-companys-first-small-model-for-everyday-work/">المصدر: SiliconANGLE</a></article>
 </div>
-<h3 class="sub">التطبيقات</h3><div>
-<article><h4>WhatsApp تحت تدقيق بالهند بسبب بوتات الذكاء</h4><p>تقرير حصري يگول جهة المنافسة بالهند دتدقق بموضوع منع WhatsApp لوكلاء الذكاء المنافسين. هذا تدقيق مو حكم، بس نتيجته تهم أي أحد يريد يربط بوت مالته بالتطبيق.</p><a class="go" href="https://krro.com/2026/12/22/exclusive-whatsapp-hit-with-india-antitrust-scrutiny-over-its-blocking-of-rival-ai-agents/">المصدر: KRRO</a></article>
-<article><h4>الهند تستدعي Meta بسبب حذف منشورات</h4><p>وزارة التقنية الهندية استدعت الشركة حتى تسألها عن حذف وحجب منشورات على Facebook وInstagram. إذا شغلچ أو صفحة مشروعچ كله على منصة وحدة، خلي عندچ نسخة من المحتوى.</p><a class="go" href="https://www.indiatvnews.com/technology/news/it-ministry-summons-meta-over-post-takedowns-and-blocking-on-facebook-and-instagram-2026-12-22-1062553">المصدر: India TV News</a></article>
-<article><h4>دعوى على Muse من Meta بسبب رسائل Signal</h4><p>رجل يتهم وكيل الذكاء Muse بأنه قرا رسائل Signal مالته عن طريق إشعارات الأندرويد. هذا ادعاء بدعوى وما مثبت، بس يذكرچ تراجعين منو من التطبيقات عنده صلاحية قراءة الإشعارات.</p><a class="go" href="https://news.bloomberglaw.com/privacy-and-data-security/meta-platforms-sued-after-muse-ai-agent-accessed-signal-app">المصدر: Bloomberg Law</a></article>
+<h3>التطبيقات</h3><div class="grid">
+<article><h4>الهند راح تفحص منع البوتات المنافسة بـWhatsApp</h4><p>Reuters تگول هيئة المنافسة راح تنظر بشكوى إن Meta منعت وكلاء الذكاء المنافسين على WhatsApp وبعدها بيومين أطلقت وكيلها Muse بالهند. هذا ادعاء بشكوى، مو قرار.</p><a class="go" href="https://krro.com/2026/12/22/exclusive-whatsapp-hit-with-india-antitrust-scrutiny-over-its-blocking-of-rival-ai-agents/">المصدر: Reuters عبر KRRO</a></article>
+<article><h4>دعوى جماعية على Meta بسبب Muse</h4><p>رجل يدعي إن مساعد Muse وصل لسجلاته الصحية وحساباته المالية ورسائل Signal بدون إذنه. Meta تگول بيه حمايات مدمجة. الادعاءات بعدها ما مثبتة.</p><a class="go" href="https://news.bloomberglaw.com/privacy-and-data-security/meta-platforms-sued-after-muse-ai-agent-accessed-signal-app">المصدر: Bloomberg Law</a></article>
 </div>
-<h3 class="sub">الأجهزة والشركات</h3><div>
-<article><h4>حدّثي الآيفون: iOS 27.3.1 يسد ثغرة</h4><p>Apple صلحت ثغرة بالنسخ الاحتياطي رقمها CVE-2026-145459، ويحتمل انستغلت بهجمات على أشخاص محددين. التحديث من الإعدادات، ثم عام، ثم تحديث البرامج.</p><a class="go" href="https://cyberscoop.com/apple-patches-ios-27-3-1-zero-day-cve-2026-145459-mobilebackup/">المصدر: CyberScoop</a></article>
-<article><h4>يبين Apple وقفت تحديثات الأمان لـiOS 26</h4><p>هذا استنتاج MacRumors، والعنوان نفسه يگول «يبدو»، فمو إعلان رسمي. إذا جهازچ بعده على iOS 26، الأفضل تنتقلين إلى iOS 27 إذا يدعمه.</p><a class="go" href="https://www.macrumors.com/2026/12/22/apple-appears-to-have-ended-ios-26-updates/">المصدر: MacRumors</a></article>
-<article><h4>Samsung تعلن معالج Exynos 2700</h4><p>معالج بدقة 2 نانومتر، والشركة توعد بكرت شاشة أسرع 33%. التقارير تربطه بـGalaxy S27، والأرقام مال الشركة نفسها، فانتظري تجارب مستقلة.</p><a class="go" href="https://www.sammobile.com/news/galaxy-s27-exynos-2700-chip-official-33-percent-more-powerful-gpu/">المصدر: SamMobile</a></article>
-<article><h4>Copilot راح يطلب مزامنة كلمات السر من Edge</h4><p>حسب Windows Latest، من كانون الثاني Microsoft راح تعرض على مستخدمات Edge مزامنة كلمات السر وسجل التصفح ويا Copilot بويندوز 11. الموضوع اختياري، فاقري الشاشة زين قبل ما توافقين.</p><a class="go" href="https://www.windowslatest.com/2026/12/22/microsoft-will-ask-you-to-voluntarily-sync-your-passwords-and-browsing-history-to-copilot-for-windows-11-from-january-if-you-use-edge/">المصدر: Windows Latest</a></article>
-<article><h4>تحديث كبير لـGoogle Home قبل العيد</h4><p>أكثر من 20 تغيير نزل للتطبيق مرة وحدة. إذا عندچ أجهزة بيت ذكي من Google، حدّثي التطبيق وشوفي الجديد.</p><a class="go" href="https://www.droid-life.com/2026/12/21/google-home-gets-massive-holiday-update-with-20-changes/">المصدر: Droid Life</a></article>
+<h3>الأجهزة والشركات</h3><div class="grid">
+<article><h4>حدّثي الآيفون: iOS 27.3.1</h4><p>التحديث يسد ثلاث ثغرات، وحدة منهن Apple تگول يمكن انستغلت بهجوم متطور على أشخاص محددين. اكو باحثين يربطوها ببرامج تجسس، بس هذا تخمين.</p><a class="go" href="https://cyberscoop.com/apple-patches-ios-27-3-1-zero-day-cve-2026-145459-mobilebackup/">المصدر: CyberScoop</a></article>
+<article><h4>يبين Apple وقفت تحديثات iOS 26 للآيفون</h4><p>للأسبوع الثاني ما نزل تحديث لـiOS 26. هذا استنتاج MacRumors، وApple ما أكدت إذا راح تنزل تحديثات بعد.</p><a class="go" href="https://www.macrumors.com/2026/12/22/apple-appears-to-have-ended-ios-26-updates/">المصدر: MacRumors</a></article>
+<article><h4>Samsung تعلن معالج Exynos 2700</h4><p>معالج 2 نانومتر، والشركة تگول كرت الشاشة أسرع لحد 33% والمعالج لحد 19%. الموقع يتوقع ينزل ببعض نسخ Galaxy S27 بداية السنة الجاية.</p><a class="go" href="https://www.sammobile.com/news/galaxy-s27-exynos-2700-chip-official-33-percent-more-powerful-gpu/">المصدر: SamMobile</a></article>
+<article><h4>Edge راح يعرض مزامنة كلمات السر ويا Copilot</h4><p>من نص كانون الثاني 2027 تگدرين تزامنين كلمات السر وسجل التصفح من Edge إلى Copilot بويندوز 11. اختيارية وما تشمل معلومات الدفع.</p><a class="go" href="https://www.windowslatest.com/2026/12/22/microsoft-will-ask-you-to-voluntarily-sync-your-passwords-and-browsing-history-to-copilot-for-windows-11-from-january-if-you-use-edge/">المصدر: Windows Latest</a></article>
 </div>
-<h3 class="sub">الأمن والبرمجة</h3><div>
-<article><h4>18 حزمة خبيثة على npm بيوم واحد</h4><p>موقع Fencer Intel سجل حزم خبيثة انتشرت يوم 21 كانون الأول. قبل ما تنصبين أي حزمة، تأكدي من اسمها حرف حرف ومن صاحبها، وثبتي النسخ بملف lock.</p><a class="go" href="https://intel.fencer.dev/malware/i/npm-malware-2026-12-21">المصدر: Fencer Intel</a></article>
-<article><h4>إضافات مزيفة بموقع skills.sh</h4><p>نشرة Bitdoze ذكرت إضافات مزيفة لأدوات البرمجة بالذكاء. الإضافة ممكن توصل لملفاتچ، فلا تنصبين إلا من صاحب معروف.</p><a class="go" href="https://www.bitdoze.com/news/2026-12-22/">المصدر: Bitdoze</a></article>
+<h3>الأمن والبرمجة</h3><div class="grid">
+<article><h4>68 حزمة خبيثة على npm بيوم واحد</h4><p>قائمة Fencer تعدد حزم انتشرت يوم 21 كانون الأول، كثير منها أسماؤها تقلد مكتبة Baileys. إذا نصبتي وحدة منهن، اعتبري الجهاز مخترق.</p><a class="go" href="https://intel.fencer.dev/malware/i/npm-malware-2026-12-21">المصدر: Fencer Intel</a></article>
+<article><h4>آلاف الإضافات المزيفة على skills.sh</h4><p>حسب بحث JFrog اللي نقلته Bitdoze، حوالي 9,100 إضافة مزيفة تخلي وكيل البرمجة يشغل سكربت يسرق كلمات السر من ويندوز. نفس النشرة تذكر رقم أقل بمكان ثاني.</p><a class="go" href="https://www.bitdoze.com/news/2026-12-22/">المصدر: Bitdoze</a></article>
 </div>
-<h3 class="sub">تنبيهات أمان من هذا الشهر</h3><p>هذني مو بالضرورة من آخر يومين، بس مهمات إذا تشتغلين بالويب.</p><div>
-<article><h4>إضافة WP Rocket لووردبريس</h4><p>ثغرة خطرة رقمها CVE-2026-125812 والمهاجمين يستغلوها فعلاً. حدّثي إلى 3.24.2 أو أحدث، وافحصي الموقع لأن التحديث ما ينظف اختراق سابق.</p><a class="go" href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/">المصدر: BleepingComputer</a></article>
-<article><h4>Node.js</h4><p>تحديث كانون الأول يسد 17 ثغرة، وحدة منهن توگف السيرفر عن طريق HTTP/2.</p><a class="go" href="https://securityonline.info/nodejs-december-2026-update-cve-2026-143941/">المصدر: SecurityOnline</a></article>
-<article><h4>Next.js</h4><p>نزل تحديث أمان لهذا الشهر. إذا مشروعچ عليه، راجعي الإعلان الرسمي وحدّثي.</p><a class="go" href="https://nextjs.org/blog/december-2026-security-release">المصدر: Next.js</a></article>
+<h3>تنبيهات أمان من هذا الشهر</h3><div class="grid">
+<article><h4>Node.js: سد 17 ثغرة (9 كانون الأول)</h4><p>أربع منهن عالية الخطورة. حدّثي إلى 26.15.0 أو 24.24.0 أو 22.24.0.</p><a class="go" href="https://securityonline.info/nodejs-december-2026-update-cve-2026-143941/">المصدر: SecurityOnline</a></article>
+<article><h4>Next.js: تحديث أمان (15 كانون الأول)</h4><p>يعالج خمس مشاكل عالية، منها تسريب بيانات الدخول وإيقاف الخدمة. حدّثي إلى 16.5.2 أو 15.5.31.</p><a class="go" href="https://nextjs.org/blog/december-2026-security-release">المصدر: Next.js</a></article>
 </div>
 </div></section>
-<section class="band ui"><div class="in"><h2>واجهات تفيد نظام المدرسة</h2><ul>
-<li><h3>School Dashboard</h3><p>لوحة مدرسة جاهزة للاستلهام. انتبهي شنو أول معلومة تبين بالصفحة.</p><a class="go" href="https://dribbble.com/shots/21856677-School-Dashboard">شوفي التصميم على Dribbble</a></li>
-<li><h3>جدول الدروس من Creava</h3><p>تصميم لوحة لجدولة المدرسة، يفيدچ بصفحة الجدول الأسبوعي.</p><a class="go" href="https://dribbble.com/Creava/shots">شوفي التصاميم على Dribbble</a></li>
-<li><h3>مجموعة لوحات عربية</h3><p>تصاميم لوحات تحكم بالعربي مجموعة بمكان واحد، تفيدچ بترتيب اليمين لليسار.</p><a class="go" href="https://dribbble.com/mohamed-yaser/collections/7684789-Arabic-Dashboards">شوفي المجموعة على Dribbble</a></li>
-<li><h3>NexSchool</h3><p>مشروع نظام إدارة طلاب معروض على مستقل.</p><a class="go" href="https://mostaql.com/portfolio/3768879-nexschool-student-management-system">شوفي المشروع على مستقل</a></li>
-</ul></div></section>
-<section class="band idea"><div class="in"><h2>خلي تسجيل الحضور بالعكس</h2><p>افتحي صفحة الحضور والكل مؤشر «حاضر»، والمعلمة تضغط بس على الغايبات. قبل الحفظ طلعي ملخص مثل «3 غايبات من 28»، وخلي زر تراجع بعده. هيچ التسجيل يصير أسرع والأخطاء أقل.</p></div></section>
 </main>
 </body>
 </html>
