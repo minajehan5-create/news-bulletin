@@ -19,9 +19,8 @@ def add(m):
         return m.group(0)
     name = html.unescape(re.sub(r'<[^>]+>', '', title.group(1))).strip()
     url = html.unescape(link.group(1))
-    tail = 'من «شكو ماكو بالتقنية»: ' + PAGE
-    wa = 'https://wa.me/?text=' + quote(name + '\n' + url + '\n\n' + tail, safe='')
-    tg = 'https://t.me/share/url?url=' + quote(url, safe='') + '&amp;text=' + quote(name + '\n\n' + tail, safe='')
+    wa = 'https://wa.me/?text=' + quote(name + '\n' + PAGE, safe='')
+    tg = 'https://t.me/share/url?url=' + quote(PAGE, safe='') + '&amp;text=' + quote(name, safe='')
     count += 1
     return '<article>' + body + '<div class="share"><span>شاركه ويا صديقك:</span><a class="wa" href="' + wa + '">واتساب</a><a class="tg" href="' + tg + '">تيليگرام</a></div></article>'
 
