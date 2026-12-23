@@ -22,7 +22,7 @@ def add(m):
     wa = 'https://wa.me/?text=' + quote(name + '\n' + PAGE, safe='')
     tg = 'https://t.me/share/url?url=' + quote(PAGE, safe='') + '&amp;text=' + quote(name, safe='')
     count += 1
-    return '<article>' + body + '<div class="share"><span>شاركه ويا صديقك:</span><a class="wa" href="' + wa + '">واتساب</a><a class="tg" href="' + tg + '">تيليگرام</a></div></article>'
+    return '<article>' + body + '<div class="share"><span>شاركه مع صديقك:</span><a class="wa" href="' + wa + '">واتساب</a><a class="tg" href="' + tg + '">تيليگرام</a></div></article>'
 
 page = re.sub(r'(?s)<article>(.*?)</article>', add, page)
 io.open('index.html', 'w', encoding='utf-8', newline='').write(page)
