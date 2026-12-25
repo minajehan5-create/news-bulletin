@@ -59,6 +59,8 @@ fi
 step verse python3 "$HERE/verse.py" --inject
 # last: folds the stories under "read" and removes the source links
 step read python3 "$HERE/read.py"
+# hidden mark, just before the end of the body: this page was built from the repository
+step mark sed -i 's|</body>|<!--built-from-repo-->&|'
 
 if [ "$FAILED" = 1 ] && [ "${NEWS_STRICT:-0}" = 1 ]; then exit 1; fi
 cp "$P" "$OUT"
