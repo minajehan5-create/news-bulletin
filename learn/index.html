@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تعلّم الإنكليزية</title>
+<meta name="claude:search" content="Arabic-language English course for all ages, from the alphabet to exam practice, in six stages of short lessons. Learners tap pictures and words to hear them, build sentences, practise dialogues, read stories and take a quiz at the end of each lesson. Playful purple header with a robot, cream page, outlined cards. Also: learn English app, ABC, grammar and conversation course.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+Bhaijaan+2:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6e6,#140f2b);--card:light-dark(#fff,#211a45);--ink:light-dark(#1d1440,#f6f2ff);--line:light-dark(#cfc6e6,#54497f);--ok:light-dark(#126b45,#7fe0b0);--bad:light-dark(#b3261e,#ffa79c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.date{font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",Tahoma,sans-serif}
+[lang=en]{font-family:Andika,Verdana,sans-serif;direction:ltr;unicode-bidi:isolate}
+[hidden]{display:none!important}
+.band{padding:18px max(5vw,16px)}.in{max-width:1140px;margin:auto}
+header{background:#4a2fe0 radial-gradient(#ffffff2e 2px,transparent 2.5px) 0 0/26px 26px;color:#fff;border-bottom:6px solid #1d1440}
+header .in{display:grid;grid-template-columns:auto 1fr auto;gap:0 16px;align-items:center}
+h1{font-size:clamp(25px,5vw,54px);line-height:1.25;margin:0;white-space:nowrap}h1 span{color:#ffd23f}
+.date{justify-self:start;background:#ffd23f;color:#1d1440;font-weight:700;padding:4px 16px;border-radius:99px;transform:rotate(2deg)}
+header svg{width:150px;height:auto;display:block}
+nav{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:99px;background:var(--c);color:#1d1440;border:3px solid #1d1440;box-shadow:0 4px 0 #1d1440;text-decoration:none;font-weight:700;white-space:nowrap;transition:transform .15s}
+nav a:hover{transform:translateY(-3px) rotate(-2deg)}
+main{padding-bottom:30px}
+h2{display:inline-block;font-size:27px;line-height:1.75;margin:38px 0 16px;padding:2px 22px;background:var(--c);color:#1d1440;border:3px solid #1d1440;border-radius:14px;box-shadow:-6px 6px 0 #1d1440;transform:rotate(-1.5deg)}
+p{margin:0 0 14px;max-width:66ch}
+.c1{--c:#7fd8ff}.c2{--c:#ff9b85}.c3{--c:#6ee7a8}.c4{--c:#ffd23f}.c5{--c:#b9a6ff}
+button{font-size:17px;font-weight:700;color:#1d1440;background:var(--c);border:2px solid #1d1440;border-radius:99px;min-height:46px;padding:4px 20px;cursor:pointer}
+button.q{background:var(--card);color:var(--ink);border-color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:4px solid #ff5d8f;outline-offset:3px}
+button:disabled{cursor:default}
+article,.stage,.box{background:var(--card);border:3px solid var(--ink);border-radius:22px;box-shadow:-8px 8px 0 var(--c)}
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin:6px 0 26px}
+.sheet{position:relative;min-height:clamp(220px,34vw,350px);border-inline-end:3px solid var(--ink);overflow:hidden}
+.sheet svg,.sheet canvas{position:absolute;inset:0;width:100%;height:100%}
+.sheet canvas{pointer-events:none}.sheet.w canvas{pointer-events:auto;touch-action:none;cursor:crosshair}.sheet.w text{opacity:.25}
+.info{padding:clamp(16px,3vw,28px);display:flex;flex-direction:column;justify-content:center;gap:4px}
+.pic{font-size:clamp(56px,8vw,84px);line-height:1.15}
+.word{text-align:right;font-size:clamp(28px,4vw,40px);line-height:1.2;font-weight:700}.word b{color:light-dark(#4a2fe0,#c3b8ff)}
+.info p{margin:0}.info .row{margin-top:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.abc{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:8px;direction:ltr;margin-top:18px}
+.abc button{padding:0;font-size:21px;border-radius:14px;background:var(--card);color:var(--ink);border-color:var(--ink)}
+.abc .seen{background:light-dark(#d5f2ff,#2d4a78)}.abc [aria-pressed=true]{background:#ffd23f;color:#1d1440;box-shadow:0 4px 0 #1d1440}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px;counter-reset:n;margin-top:8px}
+article{display:flex;flex-direction:column;align-items:flex-start;padding:22px;transition:transform .2s,box-shadow .2s}
+article:hover{transform:translate(4px,-6px) rotate(-.6deg);box-shadow:-13px 14px 0 var(--c)}
+article::before{counter-increment:n;content:counter(n);display:grid;place-items:center;width:42px;height:42px;margin-bottom:10px;border-radius:50% 50% 50% 8px;color:var(--c);box-shadow:inset 0 0 0 3px var(--c);font:800 20px/1 "Baloo Bhaijaan 2",sans-serif}
+h3{font-size:23px;line-height:1.5;margin:0 0 6px}article p{margin:0 0 14px}
+article .row{width:100%;margin-top:auto}article button{flex:1;border-radius:16px;line-height:1.4;padding:8px}
+article button span{display:block}article button [lang=en]{font-size:23px}
+article i{font-style:normal;font-weight:700;margin-top:auto;padding:2px 14px;border-radius:99px;border:2px solid var(--ink)}
+article i.on{background:var(--c);color:#1d1440;border-color:#1d1440}
+.vow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;direction:ltr;font-size:clamp(34px,6vw,56px);font-weight:700;line-height:1.35;margin:4px 0 24px}
+.vow span{text-align:center;background:var(--c);color:#1d1440;border:3px solid #1d1440;border-radius:18px;box-shadow:0 5px 0 #1d1440}
+.box{padding:clamp(18px,3vw,32px);min-height:330px}.box h2{margin-top:0}
+.ask{font-size:clamp(34px,7vw,54px);line-height:1.3;margin:6px 0 16px;min-height:1.5em}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;direction:ltr}
+.opts button{font-size:30px;min-height:70px;padding:0;border-radius:18px}
+.opts .r{background:#6ee7a8;color:#1d1440}.opts .x{background:#ff9b85;color:#1d1440}
+.fb{min-height:1.7em;margin:14px 0;font-weight:700}.fb.g{color:var(--ok)}.fb.b{color:var(--bad)}
+.bob{animation:bob 3.5s ease-in-out infinite}.bob2{animation:bob 4.5s ease-in-out -2s infinite}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@media(max-width:700px){header .in{gap:0 8px}header svg{width:58px}.date{font-size:13px;padding:3px 9px}
+nav{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px 10px;scrollbar-width:none}nav a{flex:none}
+.stage{grid-template-columns:minmax(0,1fr)}.sheet{border-inline-end:0;border-bottom:3px solid var(--ink)}.info{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:center}.pic{grid-row:span 2}.info p,.info .row{grid-column:1/-1}.info .mean{grid-column:2}.abc{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.c6{--c:#ff9fd0}.c7{--c:#c6f06a}
+nav .brk{flex-basis:100%;height:0}nav .les{background:#fff}nav .les[aria-current=true]{background:#ffd23f}
+#novb p{margin:14px auto -20px;max-width:1140px}
+.num{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px}.num>b{font-size:clamp(76px,12vw,130px);line-height:1}
+.dots{display:grid;grid-template-columns:repeat(10,14px);gap:6px;min-height:34px;direction:ltr}.dots i{width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid var(--ink)}
+.info.n{display:flex;align-items:stretch}
+.nums{grid-template-columns:repeat(10,minmax(0,1fr))}
+.any .word{margin:18px 0;min-height:2.4em}.any label{font-weight:700}
+input{font:700 26px/1.3 Andika,Verdana,sans-serif;width:min(100%,220px);min-height:52px;padding:4px 16px;border:3px solid var(--ink);border-radius:16px;background:var(--bg);color:var(--ink)}input:focus-visible{outline:4px solid #ff5d8f;outline-offset:2px}
+.ord,.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.cols{grid-template-columns:repeat(6,minmax(0,1fr))}
+.ord button,.cols button{border-radius:18px;padding:10px 4px;background:var(--card);color:var(--ink);border:3px solid var(--ink);line-height:1.45}
+.ord span,.cols span{display:block}.ord [lang=en],.cols [lang=en]{font-size:20px}.ord .o{font-size:26px;background:var(--c);color:#1d1440;border-radius:12px;margin:0 8px 6px}
+.cols .sw{height:46px;border-radius:12px;border:2px solid var(--ink);margin:0 6px 6px}.cols [aria-pressed=true]{box-shadow:0 5px 0 var(--ink)}
+.road{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;align-content:center;padding:18px;min-height:clamp(200px,28vw,290px);border-inline-end:3px solid var(--ink)}.road svg{width:min(30%,150px);height:auto}
+.ln{display:block;font-size:clamp(20px,4vw,28px);direction:ltr;text-align:right}.sw2{display:inline-block;width:92px;height:62px;border-radius:16px;border:3px solid var(--ink);vertical-align:middle}
+.opts.long{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.long button{font-size:21px;min-height:56px}
+@media(max-width:700px){nav .brk{display:none}nav{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:max-content}nav a{justify-content:center}.nums{grid-template-columns:repeat(6,minmax(0,1fr))}.ord{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:repeat(3,minmax(0,1fr))}.road{border-inline-end:0;border-bottom:3px solid var(--ink)}}
+.tear{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,22px);direction:ltr;align-items:center}
+.tear div{text-align:center;background:var(--card);border:3px solid var(--ink);border-radius:18px;overflow:hidden;padding-bottom:14px}.tear .t{box-shadow:0 8px 0 var(--c);padding-bottom:26px}
+.tear span{display:block}.tear .h{background:var(--c);color:#1d1440;border-bottom:3px solid var(--ink);font-weight:700;padding:6px 2px;margin-bottom:12px;font-size:clamp(14px,2.4vw,20px)}.tear .w{font-size:clamp(17px,4.4vw,38px);font-weight:700;line-height:1.4}.tear .t .w{font-size:clamp(18px,4.7vw,46px)}
+.wk,.mos{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;direction:ltr}.mos{grid-template-columns:repeat(6,minmax(0,1fr))}
+.wk button,.mos button{border-radius:16px;padding:8px 4px;background:var(--card);color:var(--ink);border-color:var(--ink);line-height:1.45}.wk span,.mos span{display:block}
+.wk .seen,.mos .seen{background:light-dark(#d5f2ff,#2d4a78)}.mos .seen{background:light-dark(#d6f8e6,#245343)}.wk [aria-pressed=true],.mos [aria-pressed=true]{background:#ffd23f;color:#1d1440;box-shadow:0 4px 0 #1d1440}
+.cal{padding:clamp(12px,2.4vw,24px);border-inline-end:3px solid var(--ink)}.cb{justify-content:space-between;direction:ltr;margin-bottom:12px}.cb b{font-size:clamp(20px,3vw,28px)}.cb button{font-size:26px;line-height:1;padding:0 18px}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;direction:ltr;text-align:center}.cg span{font-size:14px;font-weight:700}.cg button{padding:0;min-height:44px;border-radius:12px;background:none;color:var(--ink);border-color:transparent}.cg button:hover{border-color:var(--ink)}.cg [aria-pressed=true]{background:var(--c);color:#1d1440;border-color:#1d1440}
+.sm{font-size:clamp(20px,2.6vw,25px)}hr{border:0;border-top:2px solid var(--line);margin:10px 0;width:100%}
+.yr{margin:0 0 18px}.yr label{font-weight:700}.yr input{width:120px}
+.four{grid-template-columns:repeat(4,minmax(0,1fr))}.four .o{font-size:34px}
+@media(max-width:700px){.wk{grid-template-columns:repeat(2,minmax(0,1fr))}.mos{grid-template-columns:repeat(3,minmax(0,1fr))}.cal{border-inline-end:0;border-bottom:3px solid var(--ink)}.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+nav{display:block}.nr{display:flex;flex-wrap:wrap;gap:8px}.nr+.nr{margin-top:12px}
+.tree{padding:clamp(12px,2vw,22px);border-left:3px solid var(--ink);direction:ltr}.tree p{direction:rtl;margin:14px 0 6px;font-weight:700;font-size:15px}.tree p:first-child{margin-top:0}
+.tree div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tree .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tree button{padding:6px 2px;border-radius:16px;background:var(--card);color:var(--ink);border-color:var(--ink);line-height:1.35;font-size:14px}.tree span{display:block}.tree .e{font-size:30px}.tree [lang=en]{font-size:clamp(13px,1.5vw,17px)}
+.tree .seen,.cols .seen{background:light-dark(#d5f2ff,#2d4a78)}.cols .seen{background:light-dark(#d6f8e6,#245343)}.tree [aria-pressed=true]{background:#ffd23f;color:#1d1440;box-shadow:0 4px 0 #1d1440}
+#fnote{margin-top:0}
+#hsvg{display:block;width:100%;height:auto;align-self:center}#hsvg g[data-i]{cursor:pointer;outline:none}#hsvg text{font:700 25px Andika,Verdana,sans-serif;fill:#1d1440;text-anchor:middle}
+#hsvg .wall{stroke:#1d1440;stroke-width:5}#hsvg [aria-pressed=true] .wall{fill:#ffd23f}#hsvg g:focus-visible .wall{stroke:#ff5d8f;stroke-width:9}
+.hs{overflow:hidden}.hs .info{border-inline-start:3px solid var(--ink)}
+#items .e{font-size:40px;line-height:1.3}#items [aria-pressed=true]{background:#ffd23f;color:#1d1440}
+.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:700px){nav{margin-inline:-16px;padding:0}.nr{flex-wrap:nowrap;overflow-x:auto;padding:4px 16px 8px;scrollbar-width:none}.nr+.nr{margin-top:2px}.tree{border-left:0;border-bottom:3px solid var(--ink)}.tree .g6{grid-template-columns:repeat(3,minmax(0,1fr))}.hs .info{border-inline-start:0;border-top:3px solid var(--ink)}.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:701px){.tree .g6{grid-template-columns:repeat(6,minmax(0,1fr))}}
+#nx2{display:contents}nav .les{--c:#fff}
+.ll{display:grid;gap:8px;width:100%}.ll a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:46px;padding:4px 14px;border:2px solid var(--ink);border-radius:14px;color:var(--ink);text-decoration:none;font-weight:700}.ll a:hover,.ll [aria-current]{background:var(--c);color:#1d1440}.ll b{direction:ltr}
+.wd,.ck{overflow:hidden}.bigp{display:grid;place-items:center;min-height:clamp(170px,26vw,290px);font-size:clamp(96px,15vw,170px);line-height:1.2;border-inline-end:3px solid var(--ink);background:var(--c)}
+.cols .e{font-size:38px;line-height:1.3}.cols .seen{background:light-dark(#fff6d0,#3b3266)}.cols [aria-pressed=true]{background:#ffd23f;color:#1d1440}
+article h3[lang=en]{text-align:right}.ex{display:grid;gap:8px;width:100%;margin-top:auto}.ex button{text-align:right;padding:8px 14px}.ex [lang=en]{font-size:19px;text-align:right}
+.dl{display:flex;flex-direction:column;gap:10px}.ln2{align-self:flex-start;max-width:min(88%,560px);text-align:right;border-radius:20px 20px 4px 20px;background:var(--bg);color:var(--ink);border-color:var(--ink);padding:8px 16px;line-height:1.5}.ln2.me{align-self:flex-end;border-radius:20px 20px 20px 4px;background:var(--c);color:#1d1440;border-color:#1d1440}.ln2 span{display:block}.ln2 [lang=en]{font-size:19px;text-align:right}.ln2 .ar,.ln2 small,.tr2 .ar{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-weight:400;font-size:15.5px}.ln2 small{font-weight:700;font-size:14px}.hid{padding:4px 0}
+.pk{margin:4px 0 14px;gap:8px}.pk button{min-height:44px;padding:2px 15px}.pk [aria-pressed=true],.box [data-a=slow][aria-pressed=true]{background:var(--c);color:#1d1440;border-color:#1d1440}
+.mc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.mc .mo{align-self:center}.mc .word{margin:8px 0 10px}.mc small{font-size:15px;display:block;text-align:right}
+.ck svg{width:100%;max-height:340px;padding:18px;border-inline-end:3px solid var(--ink)}.ck .row{margin-top:8px}
+.mi{display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:8px 0;border-bottom:2px solid var(--line);line-height:1.4}.mi .e{font-size:36px}.mi [lang=en]{font-size:18px}.stp{display:flex;align-items:center;gap:8px;direction:ltr}.stp button{min-width:44px;padding:0}.stp b{min-width:1.2em;text-align:center}.mn hr{border:0;margin:6px 0}
+.slot{display:flex;flex-wrap:wrap;gap:8px;min-height:62px;padding:8px 0;border-bottom:3px dashed var(--line);margin:10px 0;direction:ltr}.slot button{font-family:Andika,Verdana,sans-serif;font-size:19px;border-radius:14px}.pool{border:0}
+.sth{display:flex;align-items:center;gap:14px;margin-bottom:10px}.sth .e{font-size:56px;line-height:1.2}.sth b{font-size:clamp(22px,3.4vw,32px);line-height:1.3}
+.tx{font-size:20px;line-height:1.95;text-align:left;max-width:none}.tx button{display:inline;font:inherit;color:inherit;background:none;border:0;border-radius:8px;padding:2px 3px;min-height:0;text-align:left}.tx button:hover,.tx [aria-pressed=true]{background:var(--c);color:#1d1440}.gap{display:block;height:16px}.tr{margin:16px 0;padding-top:14px;border-top:2px solid var(--line);max-width:none}
+.wr ul{margin:0 0 14px;padding-inline-start:22px}.wr label{font-weight:700}textarea{display:block;width:100%;margin:6px 0 12px;font:18px/1.7 Andika,Verdana,sans-serif;padding:12px 16px;border:3px solid var(--ink);border-radius:16px;background:var(--bg);color:var(--ink);resize:vertical}textarea:focus-visible{outline:4px solid #ff5d8f;outline-offset:2px}.model{margin-top:16px;padding:16px;border-radius:16px;background:var(--c);color:#1d1440;text-align:left;font-size:18px;white-space:pre-line}
+.tb{min-height:0}.tr2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:center;width:100%;text-align:right;background:none;color:var(--ink);border:0;border-bottom:2px solid var(--line);border-radius:0;padding:8px 4px;line-height:1.45}.tr2:hover{background:var(--c);color:#1d1440}.tr2 [lang=en]{font-size:18px;text-align:right;font-weight:400}
+.fb+p{margin-top:-6px}.box{min-height:0}[id^=bx].box,#box,#box2,#box3,#box4{min-height:330px}
+@media(max-width:700px){.cols [lang=en]{font-size:clamp(14px,4vw,17px)}.bigp{border-inline-end:0;border-bottom:3px solid var(--ink)}.mc{grid-template-columns:minmax(0,1fr);gap:18px}.ck svg{border-inline-end:0;border-bottom:3px solid var(--ink);max-height:270px}.mi{grid-template-columns:40px minmax(0,1fr) auto}.mi .stp{grid-column:2/-1;justify-self:end}.tr2{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px 10px}.tr2 .ar{grid-column:1/-1}}
+</style></head><body>
+<header class="band"><div class="in"><h1>تعلّم <span>الإنكليزية</span></h1><span class="date" id="count"></span><svg viewBox="0 0 440 340" aria-hidden="true">
+<g class="bob" stroke="#1d1440" stroke-width="6">
+<path d="M220 70V38" fill="none"/><circle cx="220" cy="30" r="14" fill="#ff5d8f"/>
+<rect x="128" y="70" width="184" height="138" rx="44" fill="#fff"/>
+<rect x="150" y="96" width="140" height="84" rx="30" fill="#1d1440"/>
+<g class="blink" stroke="none" fill="#6ee7a8"><circle cx="188" cy="130" r="13"/><circle cx="252" cy="130" r="13"/></g>
+<path d="M196 156q24 18 48 0" fill="none" stroke="#6ee7a8" stroke-linecap="round"/>
+<rect x="156" y="220" width="128" height="92" rx="30" fill="#ffd23f"/>
+<path d="M156 244q-44 6-48 46M284 244q40-4 52-46" fill="none" stroke-linecap="round"/>
+<circle cx="220" cy="264" r="18" fill="#ff5d8f"/>
+</g>
+<g class="bob2" stroke="#1d1440" stroke-width="6">
+<path d="M22 66h86a16 16 0 0 1 16 16v32a16 16 0 0 1-16 16H62l-26 22 4-22H22A16 16 0 0 1 6 114V82a16 16 0 0 1 16-16z" fill="#6ee7a8"/>
+<text x="65" y="115" text-anchor="middle" font-size="50" font-weight="700" stroke="none" fill="#1d1440" font-family="Andika,Verdana,sans-serif">Aa</text>
+<rect x="340" y="84" width="68" height="120" rx="14" fill="#7fd8ff" transform="rotate(12 374 144)"/>
+<path d="M62 210l14 28 31 4-22 22 5 31-28-15-28 15 5-31-22-22 31-4z" fill="#ffd23f" stroke-linejoin="round"/>
+</g>
+</svg>
+<nav aria-label="الدروس وأقسامها"><div class="nr" id="nr1"></div><div class="nr" id="nr2"><a class="c1" data-l="1" href="#letters">🔤 الحروف</a><a class="c2" data-l="1" href="#sounds">👂 الأصوات</a><a class="c3" data-l="1" href="#vowels">🗣️ حروف العلة</a><a class="c6" data-l="1" href="#quiz">✏️ الاختبار</a><a class="c1" data-l="2" href="#numbers">🔢 الأرقام</a><a class="c3" data-l="2" href="#any-number">🧮 أي رقم</a><a class="c2" data-l="2" href="#alike">👂 أرقام متشابهة</a><a class="c5" data-l="2" href="#order">🏅 الترتيب</a><a class="c7" data-l="2" href="#colours">🎨 الألوان</a><a class="c6" data-l="2" href="#quiz-2">✏️ الاختبار</a><a class="c1" data-l="3" href="#days">☀️ أيام الأسبوع</a><a class="c3" data-l="3" href="#months">📅 الأشهر والتاريخ</a><a class="c7" data-l="3" href="#seasons">🍂 الفصول</a><a class="c2" data-l="3" href="#on-in">📌 متى نقول on وin</a><a class="c5" data-l="3" href="#similar">👂 كلمات متشابهة</a><a class="c6" data-l="3" href="#quiz-3">✏️ الاختبار</a><a class="c1" data-l="4" href="#family">👪 العائلة</a><a class="c3" data-l="4" href="#house">🏠 البيت</a><a class="c7" data-l="4" href="#whose">🔑 بيتي وبيتك</a><a class="c2" data-l="4" href="#mixups">👂 كلمات متشابهة</a><a class="c6" data-l="4" href="#quiz-4">✏️ الاختبار</a><span id="nx2"></span></div></nav></div></header>
+<main>
+<div class="band" id="novb" hidden><p id="nov" class="in">جهازك لا يوفر صوتًا إنكليزيًا هنا، لذلك لن تعمل أزرار الاستماع. بقية الدروس تعمل كما هي.</p></div>
+<div id="lesson-1">
+<section class="band c1" id="letters"><div class="in"><h2>الحروف الإنكليزية</h2>
+<p>في الإنكليزية 26 حرفًا، تُكتب من اليسار إلى اليمين. اضغط على حرف لتراه وتسمعه، ثم اكتبه بإصبعك.</p>
+<div class="stage"><div class="sheet" id="sheet">
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="الحرف الكبير والحرف الصغير"><g stroke="var(--line)" stroke-width="2"><path d="M-600 62H1000M-600 206H1000"/><path d="M-600 108H1000M-600 254H1000" stroke-dasharray="8 8"/></g><text id="big" x="200" y="206" text-anchor="middle" font-size="196" font-family="Andika,Verdana,sans-serif" fill="var(--ink)"></text></svg>
+<canvas id="cv"></canvas></div>
+<div class="info"><div class="pic" id="pic"></div><div class="word" lang="en" id="word"></div><p class="mean" id="mean"></p><p id="name"></p><p id="sound"></p>
+<div class="row"><button id="hl">اسمع الحرف</button><button id="hw">اسمع الكلمة</button></div></div></div>
+<div class="row"><button class="q" id="prev">السابق</button><button class="q" id="next">التالي</button><button class="q" id="write" aria-pressed="false">اكتب الحرف</button><button class="q" id="wipe" hidden>امسح</button></div>
+<div class="abc" id="abc"></div>
+</div></section>
+<section class="band c2" id="sounds"><div class="in"><h2>أصوات يسهل الخلط بينها</h2><p>هذه الأصوات متقاربة، وبعضها غير موجود في العربية الفصحى. تغيير صوت واحد يغيّر معنى الكلمة. اضغط واستمع إلى الفرق.</p><div class="grid" id="pairs"></div></div></section>
+<section class="band c3" id="vowels"><div class="in"><h2>حروف العلة الخمسة</h2><p>لا تكاد تخلو كلمة إنكليزية من أحد هذه الحروف. لكل منها أكثر من صوت، فاحفظ صوت الكلمة كاملة مع كتابتها.</p><div class="vow" lang="en"><span>a</span><span>e</span><span>i</span><span>o</span><span>u</span></div>
+<p style="margin-top:20px">متى نكتب الحرف الكبير؟ في أول الجملة، وفي أول أسماء الأشخاص والمدن والأيام والأشهر، مثل <span lang="en">Baghdad</span> و<span lang="en">Sunday</span>. وكلمة <span lang="en">I</span>، ومعناها «أنا»، تُكتب كبيرة دائمًا.</p></div></section>
+<section class="band c4" id="quiz"><div class="in"><h2>اختبر نفسك</h2><p>ثمانية أسئلة قصيرة، وتتغير في كل مرة.</p><div class="box" id="box"></div></div></section>
+</div>
+<div id="lesson-2" hidden>
+<section class="band c1" id="numbers"><div class="in"><h2>الأرقام من 0 إلى 100</h2>
+<p>اضغط على رقم لترى كتابته وتسمعه. عدد النقاط يساوي الرقم، وكل صف فيه عشر نقاط.</p>
+<div class="stage"><div class="sheet num"><b lang="en" id="nbig"></b><div class="dots" id="dots"></div></div>
+<div class="info n"><div class="word" lang="en" id="nword"></div><p id="nmean"></p><p id="nsay"></p><div class="row"><button id="nh">اسمع الرقم</button><button class="q" id="nprev">السابق</button><button class="q" id="nnext">التالي</button></div></div></div>
+<div class="abc nums" id="nums"></div>
+</div></section>
+<section class="band c3" id="any-number"><div class="in"><h2>اكتب أي رقم</h2>
+<p>من 21 إلى 99 نقول العشرات أولًا ثم الآحاد، وبينهما شرطة قصيرة عند الكتابة: <span lang="en">twenty-one</span>، أي «عشرون وواحد».</p>
+<div class="box any"><label for="anyn">رقم من 0 إلى 999,999</label><div class="row"><input id="anyn" inputmode="numeric" autocomplete="off" dir="ltr" value="365"><button id="ah">اسمع الرقم</button></div>
+<div class="word" lang="en" id="aw" aria-live="polite"></div><div class="row" id="pre"></div></div>
+<p style="margin-top:24px">في بريطانيا يضيفون كلمة <span lang="en">and</span> بعد المئات: <span lang="en">three hundred and sixty-five</span>. والسنوات تُقرأ غالبًا على جزأين: سنة 2026 هي <span lang="en">twenty twenty-six</span>.</p></div></section>
+<section class="band c2" id="alike"><div class="in"><h2>أرقام تتشابه في السمع</h2><p>في الأرقام المنتهية بـ<span lang="en">teen</span> مُدّ آخر الكلمة واضغط عليه. وفي الأرقام المنتهية بـ<span lang="en">ty</span> اضغط على أول الكلمة، واجعل آخرها قصيرًا.</p><div class="grid" id="alk"></div></div></section>
+<section class="band c5" id="order"><div class="in"><h2>الأول، الثاني، الثالث</h2><p>نستعمل هذه الكلمات للترتيب وللتاريخ. الثلاثة الأولى لها كلمات خاصة، وبعدها نضيف <span lang="en">th</span> في الغالب، مع تغيير بسيط في كتابة بعضها.</p><div class="ord" id="ord"></div></div></section>
+<section class="band c7" id="colours"><div class="in"><h2>الألوان</h2><p>اختر لونًا وعددًا، وشاهد كيف تتغير الجملة.</p>
+<div class="stage cars"><div class="road" id="road"></div><div class="info n"><div class="word" lang="en" id="cw" aria-live="polite"></div><p id="cm"></p><div class="row"><button id="ch">اسمع الجملة</button><button class="q" id="less" aria-label="سيارة أقل">−</button><button class="q" id="more" aria-label="سيارة أكثر">+</button></div></div></div>
+<div class="cols" id="cols"></div>
+<p style="margin-top:24px">في الإنكليزية يأتي اللون <b>قبل</b> الاسم، ولا يتغير أبدًا: <span lang="en">one red car</span> ثم <span lang="en">two red cars</span>. الذي يتغير هو الاسم، فنضيف إليه <span lang="en">s</span> عندما يزيد العدد على واحد.</p>
+<p>للون الفاتح نقول <span lang="en">light</span>، وللغامق نقول <span lang="en">dark</span>: <span lang="en">light blue</span> أزرق فاتح، و<span lang="en">dark blue</span> أزرق غامق.</p></div></section>
+<section class="band c4" id="quiz-2"><div class="in"><h2>اختبر نفسك</h2><p>ثمانية أسئلة عن الأرقام والألوان، وتتغير في كل مرة.</p><div class="box" id="box2"></div></div></section>
+</div>
+<div id="lesson-3" hidden>
+<section class="band c1" id="days"><div class="in"><h2>أيام الأسبوع</h2>
+<p>اضغط على أي يوم، وسترى اليوم الذي قبله واليوم الذي بعده.</p>
+<div class="tear" id="tear"></div>
+<div class="row" style="margin:20px 0"><button id="dh">اسمع اليوم</button><button class="q" id="dall">اسمع الجمل الثلاث</button><span id="dsay"></span></div>
+<div class="wk" id="wk"></div>
+<p style="margin-top:24px">أسماء الأيام تبدأ دائمًا بحرف كبير. وعطلة نهاية الأسبوع اسمها <span lang="en">weekend</span>، وهي السبت والأحد في أمريكا وبريطانيا، والجمعة والسبت في العراق.</p></div></section>
+<section class="band c3" id="months"><div class="in"><h2>الأشهر والتاريخ</h2>
+<p>اختر شهرًا، ثم اضغط على يوم في التقويم لتعرف كيف يُكتب التاريخ ويُقرأ. جرّب تاريخ ميلادك.</p>
+<div class="stage calst"><div class="cal"><div class="row cb"><button class="q" id="mprev" aria-label="الشهر السابق">‹</button><b lang="en" id="mt"></b><button class="q" id="mnext" aria-label="الشهر التالي">›</button></div><div class="cg" id="cg"></div></div>
+<div class="info n"><p id="mm"></p><p id="ms"></p><hr><p>يُكتب في أمريكا:</p><div class="word sm" lang="en" id="us"></div><p>ويُكتب في بريطانيا:</p><div class="word sm" lang="en" id="uk"></div><p>ويُقرأ:</p><div class="word sm" lang="en" id="sp"></div>
+<div class="row"><button id="mh">اسمع الشهر</button><button id="th">اسمع التاريخ</button></div></div></div>
+<div class="row yr"><label for="yr">السنة</label><input id="yr" inputmode="numeric" maxlength="4" autocomplete="off" dir="ltr"><button class="q" id="now">تاريخ اليوم</button><span id="yn" role="status"></span></div>
+<div class="mos" id="mos"></div>
+<p style="margin-top:24px"><b>انتبه عند كتابة التاريخ بالأرقام:</b> <span lang="en">5/7</span> يعني 7 أيار في أمريكا، لأنهم يكتبون الشهر أولًا، ويعني 5 تموز في بريطانيا. اكتب اسم الشهر بالحروف حتى لا يحدث خطأ في حجز أو موعد.</p></div></section>
+<section class="band c7" id="seasons"><div class="in"><h2>فصول السنة</h2><p>هذه الأشهر تقريبية، وهي للنصف الشمالي من الأرض، ومنه العراق.</p><div class="ord four" id="sea"></div></div></section>
+<section class="band c2" id="on-in"><div class="in"><h2>متى نقول on ومتى نقول in؟</h2><p>كلتاهما تعني «في»، والفرق في طول المدة.</p><div class="grid" id="oi"></div></div></section>
+<section class="band c5" id="similar"><div class="in"><h2>كلمات يسهل الخلط بينها</h2><p>اضغط على الكلمتين واستمع إلى الفرق.</p><div class="grid" id="sim"></div></div></section>
+<section class="band c4" id="quiz-3"><div class="in"><h2>اختبر نفسك</h2><p>ثمانية أسئلة عن الأيام والأشهر، وتتغير في كل مرة.</p><div class="box" id="box3"></div></div></section>
+</div>
+<div id="lesson-4" hidden>
+<section class="band c1" id="family"><div class="in"><h2>العائلة</h2>
+<p>هذه شجرة عائلة. اضغط على أي شخص لتسمع اسم القرابة، ولترى كيف تعرّف الناس عليه.</p>
+<div class="stage fam"><div class="tree" id="tree"></div><div class="info n"><div class="pic" id="fp"></div><div class="word" lang="en" id="fw"></div><p id="fm"></p><p id="fs"></p><hr><div class="word sm" lang="en" id="fx"></div><p id="fa"></p><div class="row"><button id="fh">اسمع الكلمة</button><button id="fxh">اسمع الجملة</button></div></div></div>
+<div class="grid" id="fnote"></div></div></section>
+<section class="band c3" id="house"><div class="in"><h2>البيت</h2>
+<p>اضغط على غرفة لتدخلها، ثم اضغط على الأشياء التي فيها.</p>
+<div class="stage hs"><svg id="hsvg" viewBox="0 0 640 420" role="group" aria-label="بيت من طابقين مع حديقة"></svg><div class="info n"><div class="word" lang="en" id="rw"></div><p id="rm"></p><hr><div class="word sm" lang="en" id="i1"></div><p id="ia"></p><div class="word sm" lang="en" id="i2"></div><div class="row"><button id="rh">اسمع الغرفة</button><button id="ih">اسمع الجملة</button></div></div></div>
+<div class="cols" id="items"></div>
+<p style="margin-top:24px">نقول <span lang="en">There is</span> للشيء الواحد، و<span lang="en">There are</span> لأكثر من واحد. وكلتاهما تعني «يوجد». بعض الأشياء لا نعدّها في الإنكليزية، مثل الصابون والعشب، فنقول <span lang="en">There is soap</span> بلا <span lang="en">a</span>.</p></div></section>
+<section class="band c7" id="whose"><div class="in"><h2>بيتي وبيتك</h2><p>في العربية نضيف حرفًا إلى آخر الكلمة: بيتي، بيتك. في الإنكليزية نضع كلمة <b>قبل</b> الاسم، والاسم نفسه لا يتغير.</p><div class="ord six" id="poss"></div>
+<p style="margin-top:24px">انتبه إلى <span lang="en">his</span> و<span lang="en">her</span>: الاختيار يتبع صاحب الشيء، لا الشيء نفسه. نقول <span lang="en">his mother</span> أي أمه، و<span lang="en">her father</span> أي أبوها.</p></div></section>
+<section class="band c2" id="mixups"><div class="in"><h2>كلمات يسهل الخلط بينها</h2><p>اضغط على الكلمتين واستمع إلى الفرق.</p><div class="grid" id="mxs"></div></div></section>
+<section class="band c4" id="quiz-4"><div class="in"><h2>اختبر نفسك</h2><p>ثمانية أسئلة عن العائلة والبيت، وتتغير في كل مرة.</p><div class="box" id="box4"></div></div></section>
+</div>
+<div id="new"></div>
+<section class="band c5" id="steps"><div class="in"><h2>كل الدروس</h2><p>ابدأ من حيث يناسبك. يظهر بجانب كل درس أفضل نتيجة لك في اختباره.</p><div class="grid" id="plan"></div></div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const D=`A|أَيْ|صوت قصير بين الفتحة والكسرة|apple|🍎|تفاحة
+B|بي|مثل الباء|book|📘|كتاب
+C|سي|مثل الكاف غالبًا، ومثل السين قبل e وi وy|cat|🐱|قطة
+D|دي|مثل الدال|dog|🐶|كلب
+E|إي|قريب من الكسرة المفتوحة قليلًا|egg|🥚|بيضة
+F|إف|مثل الفاء|fish|🐟|سمكة
+G|جي|مثل الگاف في «گال»، ومثل الجيم في كلمات أخرى|goat|🐐|ماعز
+H|إيتش|مثل الهاء|house|🏠|بيت
+I|آي|قريب من الكسرة القصيرة|insect|🐞|حشرة
+J|جَيْ|مثل الجيم|juice|🧃|عصير
+K|كَيْ|مثل الكاف|key|🔑|مفتاح
+L|إل|مثل اللام|lemon|🍋|ليمون
+M|إم|مثل الميم|moon|🌙|قمر
+N|إن|مثل النون|nose|👃|أنف
+O|أو|صوت مفتوح قريب من الألف أو الواو|orange|🍊|برتقالة
+P|پي|باء خفيفة مع نفخة هواء من الشفتين|pen|🖊️|قلم
+Q|كيو|يأتي بعده u غالبًا، ويُلفظان معًا «كْو»|queen|👸|ملكة
+R|آر|راء خفيفة لا يلمس فيها اللسان سقف الفم|rain|🌧️|مطر
+S|إس|مثل السين، وأحيانًا مثل الزاي|sun|☀️|شمس
+T|تي|مثل التاء|tomato|🍅|طماطم
+U|يو|صوت قصير قريب من الفتحة|umbrella|☂️|مظلة
+V|ڤي|فاء مع اهتزاز في الحنجرة|van|🚐|سيارة نقل مغلقة
+W|دَبِل يو|مثل الواو|water|💧|ماء
+X|إكس|مثل «كْس»، ويأتي غالبًا في وسط الكلمة أو آخرها|fox|🦊|ثعلب
+Y|واي|مثل الياء في أول الكلمة|yellow|🟡|أصفر
+Z|زي، أو زِد في بريطانيا|مثل الزاي|zebra|🦓|حمار وحشي`.split('\n').map(l=>{const[L,n,s,w,p,m]=l.split('|');return{L,l:L.toLowerCase(),n,s,w,p,m}});
+const N=`0|zero|صفر|زيرو
+1|one|واحد|وَن
+2|two|اثنان|تو
+3|three|ثلاثة|ثْري
+4|four|أربعة|فور
+5|five|خمسة|فايڤ
+6|six|ستة|سِكس
+7|seven|سبعة|سِڤِن
+8|eight|ثمانية|إيت
+9|nine|تسعة|ناين
+10|ten|عشرة|تِن
+11|eleven|أحد عشر|إليڤِن
+12|twelve|اثنا عشر|تويلڤ
+13|thirteen|ثلاثة عشر|ثيرتين
+14|fourteen|أربعة عشر|فورتين
+15|fifteen|خمسة عشر|فِفتين
+16|sixteen|ستة عشر|سِكستين
+17|seventeen|سبعة عشر|سِڤِنتين
+18|eighteen|ثمانية عشر|إيتين
+19|nineteen|تسعة عشر|ناينتين
+20|twenty|عشرون|توينتي
+30|thirty|ثلاثون|ثيرتي
+40|forty|أربعون|فورتي
+50|fifty|خمسون|فِفتي
+60|sixty|ستون|سِكستي
+70|seventy|سبعون|سِڤِنتي
+80|eighty|ثمانون|إيتي
+90|ninety|تسعون|ناينتي
+100|one hundred|مئة|وَن هَندرِد`.split('\n').map(l=>{const[n,w,m,s]=l.split('|');return{n:+n,w,m,s}});
+const C=`red|أحمر|حمراء|#e5342b
+blue|أزرق|زرقاء|#2468e5
+yellow|أصفر|صفراء|#ffd91a
+green|أخضر|خضراء|#22a04b
+orange|برتقالي|برتقالية|#ff8a1f
+purple|بنفسجي|بنفسجية|#8438c9
+pink|وردي|وردية|#ff86bd
+brown|بني|بنية|#85512c
+black|أسود|سوداء|#17151c
+white|أبيض|بيضاء|#ffffff
+gray|رمادي|رمادية|#949aa3
+turquoise|فيروزي|فيروزية|#2ec9c0`.split('\n').map(l=>{const[w,m,f,h]=l.split('|');return{w,m,f,h}});
+const KEY='en-letters-1',KEYN='en-numbers-1';let cur=0,seen=[],les=1,nc=1,nseen=[],col=0,cnt=3;const Z={};
+const T0=new Date();let dd=T0.getDay(),Y=T0.getFullYear(),M=T0.getMonth(),A=T0.getDate(),tseen=[];
+let fi=3,ri=0,ii=0,hseen=[];
+const badge=()=>$('count').textContent=les>4?(()=>{const w=LES[les].s.filter(x=>x.k==='words');return w.length?`شاهدت ${w.reduce((a,x)=>a+load('en-w-'+x.id,[]).length,0)} من ${w.reduce((a,x)=>a+x.w.length,0)}`:`الدرس ${les} من ${Object.keys(LES).length}`})():les===4?`شاهدت ${hseen.length} من ${F.length+R.length*7}`:les===3?`شاهدت ${tseen.length} من 19`:les===1?`شاهدت ${seen.length} من 26`:`شاهدت ${nseen.length} من ${N.length}`;
+try{seen=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
+try{nseen=JSON.parse(localStorage.getItem(KEYN))||[]}catch{}
+try{tseen=JSON.parse(localStorage.getItem('en-days-1'))||[]}catch{}
+try{hseen=JSON.parse(localStorage.getItem('en-home-1'))||[]}catch{}
+const syn=window.speechSynthesis;let voice=null;
+const pick=()=>{const v=syn?syn.getVoices().filter(x=>/^en/i.test(x.lang)):[];voice=v.find(x=>/en.US/i.test(x.lang))||v[0]||null;$('novb').hidden=!!voice};
+if(syn){pick();syn.addEventListener?.('voiceschanged',pick);setTimeout(pick,1500)}else $('novb').hidden=false;
+const say=t=>{if(!syn)return;syn.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=.8;syn.speak(u)};
+const sayL=d=>say(d.l==='a'?'ay':d.l);
+const mark=(d,r)=>d.w.replace(d.l,r);
+const cv=$('cv'),cx=cv.getContext('2d');
+const wipe=()=>{const r=cv.getBoundingClientRect(),k=devicePixelRatio||1;if(!r.width)return;cv.width=r.width*k;cv.height=r.height*k;cx.scale(k,k);cx.lineWidth=13;cx.lineCap=cx.lineJoin='round';cx.strokeStyle='#ff5d8f'};
+let on=false;const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.onpointerdown=e=>{on=true;cv.setPointerCapture(e.pointerId);cx.beginPath();cx.moveTo(...at(e));cx.lineTo(...at(e));cx.stroke()};
+cv.onpointermove=e=>{if(on){cx.lineTo(...at(e));cx.stroke()}};cv.onpointerup=cv.onpointercancel=()=>on=false;
+const ro=new ResizeObserver(wipe);ro.observe(cv);
+$('abc').innerHTML=D.map((d,i)=>`<button lang="en" data-i="${i}" aria-label="${d.L}">${d.L}</button>`).join('');
+const show=i=>{cur=(i+26)%26;const d=D[cur];if(!seen.includes(cur))seen.push(cur);try{localStorage.setItem(KEY,JSON.stringify(seen))}catch{}
+$('big').textContent=d.L+' '+d.l;$('pic').textContent=d.p;$('word').innerHTML=mark(d,`<b>${d.l}</b>`);$('mean').textContent=d.m;$('name').textContent='اسم الحرف: '+d.n;$('sound').textContent='صوته: '+d.s;
+badge();
+[...$('abc').children].forEach((b,j)=>{b.classList.toggle('seen',seen.includes(j));b.setAttribute('aria-pressed',j===cur)});wipe()};
+$('abc').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);sayL(D[cur])}};
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
+$('hl').onclick=()=>sayL(D[cur]);$('hw').onclick=()=>say(D[cur].w);$('wipe').onclick=wipe;
+$('write').onclick=()=>{const w=$('sheet').classList.toggle('w');$('write').textContent=w?'أنهِ الكتابة':'اكتب الحرف';$('write').setAttribute('aria-pressed',w);$('wipe').hidden=!w;wipe()};
+$('pairs').innerHTML=[['P و B','ضع كفك أمام فمك: تشعر بالهواء مع P أكثر من B.','park','حديقة عامة','bark','نباح'],['F و V','المس حنجرتك: تهتز مع V ولا تهتز مع F.','fan','مروحة','van','سيارة نقل'],['I و E','ينفتح الفم مع E أكثر قليلًا.','pin','دبوس','pen','قلم']].map(([h,t,a,b,c,d])=>`<article><h3>${h}</h3><p>${t}</p><div class="row">${[[a,b],[c,d]].map(([w,m])=>`<button data-w="${w}"><span lang="en">${w}</span><span>${m}</span></button>`).join('')}</div></article>`).join('');
+$('pairs').onclick=e=>{const b=e.target.closest('button');if(b)say(b.dataset.w)};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const near={a:'e',b:'pd',c:'sk',d:'bt',e:'ia',f:'v',g:'j',h:'n',i:'ey',j:'g',k:'cq',l:'i',m:'n',n:'m',o:'u',p:'bq',q:'pk',r:'l',s:'zc',t:'d',u:'o',v:'fw',w:'vu',x:'zs',y:'iu',z:'s'};
+const en=t=>`<span lang="en">${t}</span>`;
+const mkLetters=()=>{const kinds=voice?['hear','word','case']:['word','case'];return mix(D.keys()).slice(0,8).map((i,k)=>{const d=D[i],c=[...near[d.l]].map(x=>D.findIndex(e=>e.l===x)),rest=mix(D.keys()).filter(x=>x!==i&&!c.includes(x)),o=mix([i,...c,...rest].slice(0,4)),K=kinds[k%kinds.length],up=K==='hear';
+return{t:{hear:'أي حرف تسمع؟',word:`أكمل الكلمة. معناها: ${d.m}`,case:'ما الحرف الصغير لهذا الحرف؟'}[K],a:{hear:'',word:d.p+' '+en(mark(d,'_')),case:en(d.L)}[K],z:K==='word'?d.p+' '+en(d.w):'',s:up?(d.l==='a'?'ay':d.l):'',o:o.map(x=>up?D[x].L:D[x].l),k:up?d.L:d.l,r:i,rl:d.L+' '+d.l}})};
+const twin=n=>n>12&&n<20?(n-10)*10:n>20&&n<100?n/10+10:-1;
+const mkNums=()=>{const kn=voice?['hear','digit','cw','read','hear','cm','digit','cw']:['digit','cw','read','cm','digit','cw','read','cm'];const ns=mix(N.keys()),cs=mix(C.keys());return kn.map(K=>{
+if(K[0]==='c'){const i=cs.pop(),c=C[i],o=mix([i,...mix(C.keys()).filter(x=>x!==i).slice(0,3)]);return{t:K==='cw'?'ما اسم هذا اللون؟':'ما معنى هذه الكلمة؟',a:K==='cw'?`<span class="sw2" style="background:${c.h}"></span>`:en(c.w),o:o.map(x=>K==='cw'?C[x].w:C[x].m),k:K==='cw'?c.w:c.m,long:1,r:'c'+i,rl:c.w}}
+const i=ns.pop(),x=N[i],t=N.findIndex(e=>e.n===twin(x.n)),o=mix([i,...(t<0?[]:[t]),...mix(N.keys()).filter(y=>y!==i&&y!==t)].slice(0,4)),w=K==='digit';
+return{t:{hear:'أي رقم تسمع؟',digit:'كيف نكتب هذا الرقم بالكلمات؟',read:'ما هذا الرقم؟'}[K],a:K==='hear'?'':en(w?x.n:x.w),s:K==='hear'?x.w:'',o:o.map(y=>w?N[y].w:''+N[y].n),k:w?x.w:''+x.n,long:w,r:'n'+i,rl:x.w}})};
+const quiz=(id,make,back,hint)=>{const B=$(id);const draw=()=>{const S=Z[id];
+if(!S){B.innerHTML=`<p>${hint}</p><button data-do="new">ابدأ الاختبار</button>`;return}
+if(S.n>=S.q.length){B.innerHTML=`<h2>نتيجتك ${S.ok} من ${S.q.length}</h2><p>${S.miss.length?'راجع ما أخطأت فيه، اضغط عليه لتعود إلى شرحه:':'أجبت عن كل الأسئلة إجابة صحيحة.'}</p><div class="row">${S.miss.map(j=>`<button lang="en" class="q" data-r="${j}">${S.q[j].rl}</button>`).join('')}</div><p></p><button data-do="new">اختبار جديد</button>`;return}
+const q=S.q[S.n],done=S.ans!==null,good=S.ans===q.k,L=/[a-z\d]/i.test(q.k)?'lang="en"':'';
+B.innerHTML=`<div>السؤال ${S.n+1} من ${S.q.length}</div><b>${q.t}</b><div class="ask">${q.s?'<button data-do="play">شغّل الصوت</button>':done&&q.z||q.a}</div><div class="opts ${q.long?'long':''}">${q.o.map((v,j)=>`<button ${L} data-o="${j}" ${done?'disabled':''} class="q ${done?(v===q.k?'r':v===S.ans?'x':''):''}">${v}</button>`).join('')}</div><div class="fb ${good?'g':'b'}" role="status">${done?(good?'إجابة صحيحة':`الإجابة الصحيحة هي <span ${L}>${q.k}</span>`):''}</div>${done&&q.e?`<p>${q.e}</p>`:''}${done?`<button data-do="go">${S.n+1<S.q.length?'السؤال التالي':'اعرض النتيجة'}</button>`:''}`};
+B.onclick=e=>{const b=e.target.closest('button');if(!b)return;const S=Z[id],q=S?.q[S.n],a=b.dataset;
+const fin=S&&a.do==='go'&&S.n+1===S.q.length;if(fin){const n=id==='box'?1:+id.match(/\d+/)[0],o=parseInt(best[n])/(+(best[n]||'').split('/')[1]||1)||0;if(S.ok/S.q.length>=o&&S.ok){best[n]=S.ok+'/'+S.q.length;save('en-best',best);plan()}}
+if(a.do==='new')Z[id]={n:0,ok:0,miss:[],ans:null,q:make()};else if(a.do==='play')return say(q.s);else if(a.do==='go'){S.n++;S.ans=null}
+else if(a.o){S.ans=q.o[+a.o];S.ans===q.k?S.ok++:S.miss.push(S.n)}
+else if(a.r)return back(S.q[+a.r].r);draw();B.querySelector('[data-do=go]')?.focus({preventScroll:true})};return draw};
+const to=i=>$(i).scrollIntoView();
+const draw1=quiz('box',mkLetters,r=>{show(r);to('letters')},'جاهز؟ راجع الحروف أولًا إذا كانت جديدة عليك.');
+const draw2=quiz('box2',mkNums,r=>{if(r[0]==='n'){num(+r.slice(1));to('numbers')}else{col=+r.slice(1);car();to('colours')}},'جاهز؟ راجع الأرقام والألوان أولًا إذا كانت جديدة عليك.');
+$('nums').innerHTML=N.map((d,i)=>`<button lang="en" data-i="${i}">${d.n}</button>`).join('');
+const num=i=>{nc=(i+N.length)%N.length;const d=N[nc];if(!nseen.includes(nc))nseen.push(nc);try{localStorage.setItem(KEYN,JSON.stringify(nseen))}catch{}
+$('nbig').textContent=d.n;$('nword').textContent=d.w;$('nmean').textContent=d.m;$('nsay').textContent='اللفظ التقريبي: '+d.s;$('dots').innerHTML='<i></i>'.repeat(d.n);
+[...$('nums').children].forEach((b,j)=>{b.classList.toggle('seen',nseen.includes(j));b.setAttribute('aria-pressed',j===nc)});badge()};
+$('nums').onclick=e=>{const b=e.target.closest('button');if(b){num(+b.dataset.i);say(N[nc].w)}};
+$('nh').onclick=()=>say(N[nc].w);$('nprev').onclick=()=>num(nc-1);$('nnext').onclick=()=>num(nc+1);
+const W=n=>{const f=x=>N.find(d=>d.n===x).w;if(n<21)return f(n);if(n<100)return n%10?f(n-n%10)+'-'+f(n%10):f(n);if(n<1000)return f(n/100|0)+' hundred'+(n%100?' '+W(n%100):'');return W(n/1000|0)+' thousand'+(n%1000?' '+W(n%1000):'')};
+const any=()=>{const v=$('anyn').value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[,،٬\s]/g,''),ok=/^\d{1,6}$/.test(v);$('aw').textContent=ok?W(+v):'';$('ah').disabled=!ok;$('aw').toggleAttribute('data-bad',!ok)};
+$('anyn').oninput=any;$('ah').onclick=()=>say($('aw').textContent);
+$('pre').innerHTML=[21,48,99,250,1500,75000].map(n=>`<button class="q" lang="en" data-n="${n}">${n}</button>`).join('');
+$('pre').onclick=e=>{const b=e.target.closest('button');if(b){$('anyn').value=b.dataset.n;any();say($('aw').textContent)}};
+const wb=(w,l)=>`<button data-w="${w}"><span lang="en">${w}</span><span lang="en">${l}</span></button>`;
+$('alk').innerHTML=[[13,30,'أكثر رقمين يُخلط بينهما في الأسعار والمواعيد.'],[14,40,'انتبه إلى الكتابة: <span lang="en">forty</span> بلا حرف <span lang="en">u</span>.'],[15,50,'الكتابة تتغير: <span lang="en">five</span> تصبح <span lang="en">fif</span> في الكلمتين.']].map(([a,b,t])=>`<article><h3>${b} و ${a}</h3><p>${t}</p><div class="row">${wb(W(a),a)}${wb(W(b),b)}</div></article>`).join('');
+$('ord').innerHTML='1st|first|الأول,2nd|second|الثاني,3rd|third|الثالث,4th|fourth|الرابع,5th|fifth|الخامس,6th|sixth|السادس,7th|seventh|السابع,8th|eighth|الثامن,9th|ninth|التاسع,10th|tenth|العاشر'.split(',').map(x=>{const[a,w,m]=x.split('|');return`<button data-w="${w}"><span class="o" lang="en">${a}</span><span lang="en">${w}</span><span>${m}</span></button>`}).join('');
+$('alk').onclick=$('ord').onclick=$('pairs').onclick;
+$('cols').innerHTML=C.map((c,i)=>`<button data-i="${i}"><span class="sw" style="background:${c.h}"></span><span lang="en">${c.w}</span><span>${c.m}</span></button>`).join('');
+const car=()=>{const c=C[col];$('road').innerHTML=`<svg viewBox="0 0 160 90" aria-hidden="true"><g stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"><path d="M10 68V50q0-10 12-12l18-4 18-20q4-4 10-4h32q7 0 11 5l17 21 14 4q10 3 10 13v15z" fill="${c.h}"/><path d="M52 34l13-14h15v14zM89 20h12l11 14H89z" fill="#d8f3ff"/><circle cx="43" cy="69" r="14" fill="#1d1440"/><circle cx="117" cy="69" r="14" fill="#1d1440"/></g><circle cx="43" cy="69" r="5" fill="#fff"/><circle cx="117" cy="69" r="5" fill="#fff"/></svg>`.repeat(cnt);
+$('cw').textContent=`${W(cnt)} ${c.w} car${cnt>1?'s':''}`;$('cm').textContent=cnt===1?'سيارة واحدة '+c.f:cnt===2?'سيارتان '+c.f.replace(/اء$/,'اوان').replace(/ة$/,'تان'):['ثلاث','أربع','خمس','ست'][cnt-3]+' سيارات '+c.f;
+$('less').disabled=cnt<2;$('more').disabled=cnt>5;[...$('cols').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===col))};
+$('cols').onclick=e=>{const b=e.target.closest('button');if(b){col=+b.dataset.i;car();say(C[col].w)}};
+$('ch').onclick=()=>say($('cw').textContent);$('less').onclick=()=>{cnt--;car()};$('more').onclick=()=>{cnt++;car()};
+const DY=`Sunday|الأحد|سَندَي
+Monday|الاثنين|مَندَي
+Tuesday|الثلاثاء|تيوزدَي
+Wednesday|الأربعاء|وِنزدَي
+Thursday|الخميس|ثيرزدَي
+Friday|الجمعة|فرايدَي
+Saturday|السبت|ساتَردَي`.split('\n').map(l=>{const[w,m,s]=l.split('|');return{w,m,s}});
+const MO=`January|كانون الثاني|يناير|جانيوَري
+February|شباط|فبراير|فِبروَري
+March|آذار|مارس|مارتش
+April|نيسان|أبريل|إيبرِل
+May|أيار|مايو|مَي
+June|حزيران|يونيو|جون
+July|تموز|يوليو|جولاي
+August|آب|أغسطس|أوگَست
+September|أيلول|سبتمبر|سِپتِمبَر
+October|تشرين الأول|أكتوبر|أُكتوبَر
+November|تشرين الثاني|نوفمبر|نوڤِمبَر
+December|كانون الأول|ديسمبر|ديسِمبَر`.split('\n').map(l=>{const[w,m,g,s]=l.split('|');return{w,m,g,s}});
+const saw=k=>{if(!tseen.includes(k))tseen.push(k);try{localStorage.setItem('en-days-1',JSON.stringify(tseen))}catch{}for(const[id,p]of[['wk','d'],['mos','m']])[...$(id).children].forEach((b,j)=>b.classList.toggle('seen',tseen.includes(p+j)));badge()};
+const press=(id,i)=>[...$(id).children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+$('wk').innerHTML=DY.map((d,i)=>`<button data-i="${i}"><span lang="en">${d.w}</span><span>${d.m}</span></button>`).join('');
+$('mos').innerHTML=MO.map((d,i)=>`<button data-i="${i}"><span lang="en">${d.w}</span><span>${d.m}</span></button>`).join('');
+const day=i=>{dd=(i+7)%7;const p=DY[(dd+6)%7],d=DY[dd],n=DY[(dd+1)%7];$('tear').innerHTML=[['Yesterday was',p,'أمس كان'],['Today is',d,'اليوم'],['Tomorrow is',n,'غدًا']].map(([h,x,a],j)=>`<div class="${j===1?'t':''}"><span class="h" lang="en">${h}</span><span class="w" lang="en">${x.w}</span><span dir="rtl">${a} ${x.m}</span></div>`).join('');$('dsay').textContent='اللفظ التقريبي: '+d.s;press('wk',dd);saw('d'+dd)};
+$('wk').onclick=e=>{const b=e.target.closest('button');if(b){day(+b.dataset.i);say(DY[dd].w)}};
+$('dh').onclick=()=>say(DY[dd].w);$('dall').onclick=()=>say(`Yesterday was ${DY[(dd+6)%7].w}. Today is ${DY[dd].w}. Tomorrow is ${DY[(dd+1)%7].w}.`);
+const O19='first,second,third,fourth,fifth,sixth,seventh,eighth,ninth,tenth,eleventh,twelfth,thirteenth,fourteenth,fifteenth,sixteenth,seventeenth,eighteenth,nineteenth'.split(',');
+const ordw=n=>n<20?O19[n-1]:n%10?W(n-n%10)+'-'+O19[n%10-1]:W(n).replace(/y$/,'ieth');
+const yearw=y=>{const a=y/100|0,b=y%100;if(y>1999&&y<2010)return W(y);return W(a)+' '+(b===0?'hundred':b<10?'oh '+W(b):W(b))};
+const dim=(y,m)=>new Date(y,m+1,0).getDate();
+const spoken=()=>`${MO[M].w} ${ordw(A)}, ${yearw(Y)}`;
+const cal=()=>{const n=dim(Y,M);A=Math.min(A,n);const f=new Date(Y,M,1).getDay(),m=MO[M];$('mt').textContent=m.w+' '+Y;
+$('cg').innerHTML=DY.map(d=>`<span lang="en">${d.w.slice(0,3)}</span>`).join('')+Array.from({length:n},(_,i)=>`<button lang="en" data-d="${i+1}" aria-pressed="${i+1===A}" ${i?'':`style="grid-column:${f+1}"`}>${i+1}</button>`).join('');
+$('mm').innerHTML=`<b>${m.m}</b>، ويسمى أيضًا ${m.g}. الشهر رقم ${M+1}، وعدد أيامه ${n}.`;$('ms').textContent='اللفظ التقريبي: '+m.s;
+const w=DY[new Date(Y,M,A).getDay()].w;$('us').textContent=`${w}, ${m.w} ${A}, ${Y}`;$('uk').textContent=`${w}, ${A} ${m.w} ${Y}`;$('sp').textContent=spoken();
+if(document.activeElement!==$('yr'))$('yr').value=Y;$('mprev').disabled=Y===1900&&!M;$('mnext').disabled=Y===2099&&M===11;press('mos',M);saw('m'+M)};
+const mv=k=>{const t=Y*12+M+k;Y=t/12|0;M=t%12;$('yn').textContent='';$('yr').value=Y;cal()};
+$('mprev').onclick=()=>mv(-1);$('mnext').onclick=()=>mv(1);
+$('mos').onclick=e=>{const b=e.target.closest('button');if(b){M=+b.dataset.i;cal();say(MO[M].w)}};
+$('cg').onclick=e=>{const b=e.target.closest('button');if(b){A=+b.dataset.d;cal();$('cg').querySelector('[aria-pressed=true]').focus({preventScroll:true});say(spoken())}};
+$('yr').oninput=()=>{const v=+$('yr').value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632),ok=v>=1900&&v<=2099;$('yn').textContent=ok||$('yr').value.length<4?'':'اكتب سنة من 1900 إلى 2099.';if(ok&&v%1===0){Y=v;cal()}};
+$('yr').onblur=()=>{$('yr').value=Y;$('yn').textContent=''};
+$('now').onclick=()=>{const t=new Date();Y=t.getFullYear();M=t.getMonth();A=t.getDate();$('yn').textContent='';$('yr').value=Y;cal()};
+$('mh').onclick=()=>say(MO[M].w);$('th').onclick=()=>say(spoken());
+$('sea').innerHTML=[['🌸','spring','الربيع','آذار – أيار'],['☀️','summer','الصيف','حزيران – آب'],['🍂','fall / autumn','الخريف','أيلول – تشرين الثاني'],['❄️','winter','الشتاء','كانون الأول – شباط']].map(([p,w,m,r])=>`<button data-w="${w.replace(' / ',', or ')}"><span class="o">${p}</span><span lang="en">${w}</span><span>${m}</span><span style="font-weight:400;font-size:15px">${r}</span></button>`).join('');
+$('oi').innerHTML=[['on','لليوم والتاريخ المحدد','on Monday','يوم الاثنين','on May 5','في 5 أيار'],['in','للشهر والسنة والفصل','in May','في أيار','in 2026','في سنة 2026'],['at','للساعة، وتجد شرح الوقت في الدرس 7','at 7:00','في الساعة السابعة','at night','في الليل']].map(([h,t,a,b,c,d])=>`<article><h3 lang="en">${h}</h3><p>${t}</p><div class="row">${[[a,b],[c,d]].map(([w,m])=>`<button data-w="${{'on May 5':'on May fifth','in 2026':'in twenty twenty-six','at 7:00':"at seven o'clock"}[w]||w}"><span lang="en">${w}</span><span>${m}</span></button>`).join('')}</div></article>`).join('');
+$('sim').innerHTML=[['Tuesday','الثلاثاء','Thursday','الخميس','الأول يبدأ بصوت التاء، والثاني بصوت الثاء.'],['June','حزيران','July','تموز','ينتهي الأول بالنون، وينتهي الثاني بصوت «آي».'],['Wednesday','الأربعاء','February','شباط','لا نلفظ حرف <span lang="en">d</span> الأول في الأربعاء، وكثيرون لا يلفظون <span lang="en">r</span> الأول في شباط.']].map(([a,b,c,d,t])=>`<article><h3 lang="en">${a} / ${c}</h3><p>${t}</p><div class="row">${[[a,b],[c,d]].map(([w,m])=>`<button data-w="${w}"><span lang="en" style="font-size:19px">${w}</span><span>${m}</span></button>`).join('')}</div></article>`).join('');
+$('sea').onclick=$('oi').onclick=$('sim').onclick=$('pairs').onclick;
+const mkDays=()=>{const ds=mix(DY.keys()),ms=mix(MO.keys()),ps=mix(['on|Monday','on|Friday','on|May 5','on|July 20','in|March','in|2026','in|summer','in|October']);
+const o4=(L,i,f,nr=[])=>mix([i,...mix(nr.filter(x=>x!==i)),...mix(L.keys()).filter(x=>x!==i&&!nr.includes(x))].slice(0,4)).map(x=>f(L[x]));
+const w=x=>x.w,m=x=>x.m,nd={2:[4],4:[2]},nm={5:[6],6:[5],0:[1],1:[0],2:[4],4:[2]};
+return(voice?['hd','dm','next','hm','mw','num','p','p']:['dm','next','dw','mw','num','mm','p','p']).map(K=>{
+if(K==='p'){const[k,x]=ps.pop().split('|');return{t:'اختر الكلمة المناسبة للفراغ.',a:en('___ '+x),z:en(k+' '+x),o:mix(['on','in','at','to']),k,r:'p',rl:k+' '+x}}
+if(['hd','dm','dw','next'].includes(K)){const i=ds.pop(),d=DY[i],n=(i+1)%7,b={r:'d'+i,rl:d.w,long:1};
+if(K==='next')return{...b,t:'ما اليوم الذي يأتي بعد هذا اليوم؟',a:en(d.w),o:o4(DY,n,w,[(i+6)%7,(i+2)%7,(i+3)%7]),k:DY[n].w};
+return{...b,t:{hd:'أي يوم تسمع؟',dm:'ما معنى هذه الكلمة؟',dw:'كيف نقول هذا اليوم بالإنكليزية؟'}[K],a:K==='dw'?d.m:en(d.w),s:K==='hd'?d.w:'',o:o4(DY,i,K==='dm'?m:w,nd[i]),k:K==='dm'?d.m:d.w}}
+const i=ms.pop(),d=MO[i],ar=K==='mm';return{t:{hm:'أي شهر تسمع؟',mw:'كيف نقول هذا الشهر بالإنكليزية؟',mm:'ما معنى هذه الكلمة؟',num:`ما اسم الشهر رقم ${i+1}؟`}[K],a:K==='mw'?d.m:K==='num'?en(i+1):en(d.w),s:K==='hm'?d.w:'',o:o4(MO,i,ar?m:w,nm[i]),k:ar?d.m:d.w,long:1,r:'m'+i,rl:d.w}})};
+const draw3=quiz('box3',mkDays,r=>{const i=+r.slice(1);if(r==='p')return to('on-in');if(r[0]==='d'){day(i);to('days')}else{M=i;cal();to('months')}},'جاهز؟ راجع الأيام والأشهر أولًا إذا كانت جديدة عليك.');
+const F=`grandfather|الجد|جدي|گراندفاذَر|👴|m
+grandmother|الجدة|جدتي|گراندمَذَر|👵|f
+father|الأب|أبي|فاذَر|👨|m
+mother|الأم|أمي|مَذَر|👩|f
+uncle|العم أو الخال|عمي أو خالي|أَنكِل|🧔|m
+aunt|العمة أو الخالة|عمتي أو خالتي|آنت|👩‍🦱|f
+brother|الأخ|أخي|بْرَذَر|👦|m
+sister|الأخت|أختي|سِستَر|👧|f
+husband|الزوج|زوجي|هَزبَند|🤵|m
+wife|الزوجة|زوجتي|وايف|👰|f
+cousin|ابن العم أو بنت الخالة|ابن عمي|كَزِن|🧑|m
+son|الابن|ابني|سَن|🧒|m
+daughter|الابنة|ابنتي|دوتَر، بلا لفظ gh|👱‍♀️|f`.split('\n').map(l=>{const[w,m,my,s,p,g]=l.split('|');return{w,m,my,s,p,g}});
+const R=[['bedroom','غرفة النوم','بِدروم','bed|سرير|🛏️|beds|pr,lamp|مصباح|💡|lamps|,mirror|مرآة|🪞|mirrors|p,window|نافذة|🪟|windows|p,alarm clock|منبّه|⏰|alarm clocks|p,clothes|ملابس|👕|*|'],['bathroom','الحمّام','باثروم','shower|دُش|🚿|showers|pr,bathtub|حوض الاستحمام|🛁|bathtubs|pr,toilet|مرحاض|🚽|toilets|pr,soap|صابون|🧼||p,toothbrush|فرشاة أسنان|🪥|toothbrushes|pr,toilet paper|ورق الحمّام|🧻||p'],['living room','غرفة المعيشة','لِڤِنگ روم','sofa|أريكة|🛋️|sofas|pr,TV|تلفاز|📺|TVs|p,chair|كرسي|🪑|chairs|p,picture|صورة|🖼️|pictures|p,door|باب|🚪|doors|p,plant|نبتة|🪴|plants|p'],['kitchen','المطبخ','كِتشِن','spoon|ملعقة|🥄|spoons|pr,knife|سكين|🔪|knives|pr,plate|طبق|🍽️|plates|r,pan|مقلاة|🍳|pans|r,teapot|إبريق الشاي|🫖|teapots|pr,cup|فنجان|☕|cups|p'],['garden','الحديقة','گاردِن','tree|شجرة|🌳|trees|pr,flower|زهرة|🌷|flowers|p,grass|عشب|🌱||r,bird|طائر|🐦|birds|p,bicycle|دراجة|🚲|bicycles|p,ball|كرة|⚽|balls|p']].map(([w,m,s,t])=>({w,m,s,it:t.split(',').map(x=>{const[w,m,p,pl,f]=x.split('|');return{w,m,p,pl,f}})}));
+const hsaw=k=>{if(!hseen.includes(k))hseen.push(k);try{localStorage.setItem('en-home-1',JSON.stringify(hseen))}catch{}badge()};
+$('tree').innerHTML=[['الأجداد','g2',[0,1]],['الوالدان وإخوتهما','',[5,2,3,4]],['جيلي','g6',[6,7,-1,8,9,10]],['الأبناء','g2',[11,12]]].map(([h,c,l])=>`<p>${h}</p><div class="${c}">${l.map(i=>i<0?'<button disabled class="on" style="background:#6ee7a8;color:#1d1440"><span class="e">🙂</span><span lang="en">me</span><span>أنا</span></button>':`<button data-i="${i}"><span class="e">${F[i].p}</span><span lang="en">${F[i].w}</span><span>${{4:'عم / خال',5:'عمة / خالة',10:'ابن العم'}[i]||F[i].m}</span></button>`).join('')}</div>`).join('');
+const fsent=d=>`This is my ${d.w}. ${d.g==='m'?'His name is Ali':'Her name is Sara'}.`,fsar=d=>d.g==='m'?`هذا ${d.my}. اسمه علي.`:`هذه ${d.my}. اسمها سارة.`;
+const fam=i=>{fi=i;const d=F[i];$('fp').textContent=d.p;$('fw').textContent=d.w;$('fm').textContent=d.m;$('fs').textContent='اللفظ التقريبي: '+d.s;$('fx').textContent=fsent(d);$('fa').textContent=fsar(d);hsaw('f'+i);document.querySelectorAll('#tree [data-i]').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.i===i);b.classList.toggle('seen',hseen.includes('f'+b.dataset.i))})};
+$('tree').onclick=e=>{const b=e.target.closest('[data-i]');if(b){fam(+b.dataset.i);say(F[fi].w)}};
+$('fh').onclick=()=>say(F[fi].w);$('fxh').onclick=()=>say(fsent(F[fi]));
+$('fnote').innerHTML=[['كلمة واحدة لعدة أقارب','<span lang="en">uncle</span> للعم والخال، و<span lang="en">aunt</span> للعمة والخالة. و<span lang="en">cousin</span> لكل أبناء وبنات الأعمام والعمات والأخوال والخالات.',[['uncle','عم أو خال'],['cousin','ابن عم، بنت خالة…']]],['أقارب الزواج','أضف <span lang="en">in-law</span> بعد الكلمة، فتصبح القرابة من جهة الزوج أو الزوجة.',[['mother-in-law','حماة'],['brother-in-law','صهر، أو أخو الزوج']]],['في الكلام اليومي','يقول الناس <span lang="en">Dad</span> و<span lang="en">Mom</span> كما نقول بابا وماما. وفي بريطانيا يقولون <span lang="en">Mum</span>.',[['Dad','بابا'],['Mom','ماما']]],].map(([h,t,l])=>`<article><h3>${h}</h3><p>${t}</p><div class="row">${l.map(([w,m])=>`<button data-w="${w}"><span lang="en" style="font-size:19px">${w}</span><span>${m}</span></button>`).join('')}</div></article>`).join('');
+// the house, drawn once; each room is a button
+const K='stroke="#1d1440" stroke-width="4" stroke-linejoin="round"',room=(i,x,y,fill,cx,cy,art)=>`<g data-i="${i}" role="button" tabindex="0" aria-label="${R[i].w} ${R[i].m}">${x===null?fill:`<rect class="wall" x="${x}" y="${y}" width="230" height="115" fill="${fill}"/>`}${art}<text x="${cx}" y="${cy}">${R[i].w}</text></g>`;
+$('hsvg').innerHTML=`<rect width="640" height="420" fill="#d8f3ff"/><circle cx="60" cy="58" r="28" fill="#ffd23f" ${K}/><rect y="378" width="640" height="42" fill="#6ee7a8"/><path d="M0 378H640" ${K}/>`
++room(4,null,0,'<rect class="wall" x="5" y="205" width="130" height="173" fill="#bdf5d3"/>',70,235,`<rect x="60" y="312" width="14" height="66" fill="#85512c" ${K}/><circle cx="67" cy="290" r="35" fill="#22a04b" ${K}/><path d="M112 378v-24" ${K}/><circle cx="112" cy="348" r="9" fill="#ff5d8f" ${K}/><path d="M22 378v-20" ${K}/><circle cx="22" cy="352" r="8" fill="#ff8a1f" ${K}/>`)
++`<rect x="520" y="52" width="34" height="70" fill="#ff9b85" ${K}/><path d="M140 148L385 32L630 148z" fill="#ff5d8f" ${K}/><circle cx="385" cy="100" r="19" fill="#d8f3ff" ${K}/><path d="M385 81v38M366 100h38" ${K}/>`
++room(0,155,148,'#e3d9ff',270,178,`<path d="M180 263v-62M180 246h130v17M310 263v-22" fill="none" ${K}/><rect x="182" y="226" width="128" height="22" rx="6" fill="#8ce8e0" ${K}/><rect x="186" y="212" width="34" height="16" rx="6" fill="#fff" ${K}/><path d="M350 263v-34" ${K}/><path d="M334 229l7-20h18l7 20z" fill="#ff8a1f" ${K}/>`)
++room(1,385,148,'#c9efff',500,178,`<path d="M410 226h100v12q0 18-18 18h-64q-18 0-18-18z" fill="#fff" ${K}/><path d="M420 226v-26h16" fill="none" ${K}/><rect x="556" y="190" width="38" height="28" rx="6" fill="#d8dce6" ${K}/><path d="M550 232h50l-8 14h-34zM575 246v17" fill="#fff" ${K}/>`)
++room(2,155,263,'#ffe9b0',270,293,`<path d="M180 340q0-22 16-22h78q16 0 16 22v26H180z" fill="#ff5d8f" ${K}/><path d="M172 342h16v26h94v-26h16v34H172z" fill="#ff86bd" ${K}/><rect x="314" y="312" width="58" height="38" rx="5" fill="#1d1440" ${K}/><path d="M343 350v16M322 376v-10h42v10" fill="none" ${K}/>`)
++room(3,385,263,'#ffd0bf',500,293,`<rect x="402" y="304" width="44" height="74" rx="6" fill="#fff" ${K}/><path d="M402 330h44M438 312v10M438 338v14" ${K}/><rect x="466" y="332" width="50" height="46" fill="#949aa3" ${K}/><rect x="476" y="346" width="30" height="20" fill="#1d1440"/><path d="M476 330v-12h30v12M506 322h14" fill="#ffd23f" ${K}/><path d="M540 338h62M550 338v40M592 338v40" ${K}/><circle cx="571" cy="327" r="9" fill="#e5342b" ${K}/>`);
+const art=w=>/^[aeiou]/.test(w)?'an ':'a ',TWO=x=>x.pl&&x.pl!=='*';
+const inR=r=>`in the ${R[r].w}.`,s1=(x,r)=>x.pl==='*'?`There are ${x.w} ${inR(r)}`:`There is ${x.pl?art(x.w):''}${x.w} ${inR(r)}`,s2=(x,r)=>TWO(x)?`There are two ${x.pl} ${inR(r)}`:'';
+const hs=(r,i)=>{ri=r;ii=i;const o=R[r],x=o.it[i];hsaw('r'+r);hsaw('r'+r+'i'+i);$('rw').textContent=o.w;$('rm').textContent=`${o.m}. اللفظ التقريبي: ${o.s}`;$('i1').textContent=s1(x,r);$('ia').textContent=`في ${o.m} ${x.m}.`;$('i2').textContent=s2(x,r);
+document.querySelectorAll('#hsvg [data-i]').forEach(g=>g.setAttribute('aria-pressed',+g.dataset.i===r));
+$('items').innerHTML=o.it.map((y,j)=>`<button data-i="${j}" class="${hseen.includes('r'+r+'i'+j)?'seen':''}" aria-pressed="${j===i}"><span class="e">${y.p}</span><span lang="en">${y.w}</span><span>${y.m}</span></button>`).join('')};
+const enter=e=>{const g=e.target.closest('[data-i]');if(g){hs(+g.dataset.i,0);say(R[ri].w)}};
+$('hsvg').onclick=enter;$('hsvg').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter(e)}};
+$('items').onclick=e=>{const b=e.target.closest('button');if(b){hs(ri,+b.dataset.i);$('items').children[ii].focus({preventScroll:true});say(R[ri].it[ii].w)}};
+$('rh').onclick=()=>say(R[ri].w);$('ih').onclick=()=>say($('i1').textContent+' '+$('i2').textContent);
+$('poss').innerHTML=[['my','بيتي'],['your','بيتك'],['his','بيته'],['her','بيتها'],['our','بيتنا'],['their','بيتهم']].map(([w,m])=>`<button data-w="${w} house"><span class="o" lang="en">${w}</span><span lang="en">${w} house</span><span>${m}</span></button>`).join('');
+$('mxs').innerHTML=[['house','البيت كمبنى','home','البيت حيث تعيش','نشتري <span lang="en">house</span>، ونعود إلى <span lang="en">home</span>. الشقة قد تكون <span lang="en">home</span> لك، لكنها ليست <span lang="en">house</span>.'],['kitchen','مطبخ','chicken','دجاج','ترتيب الأصوات معكوس: الأولى تبدأ بالكاف، والثانية تبدأ بصوت «چ».'],['aunt','عمة أو خالة','uncle','عم أو خال','الأولى للنساء والثانية للرجال، من جهة الأب أو الأم.']].map(([a,b,c,d,t])=>`<article><h3 lang="en">${a} / ${c}</h3><p>${t}</p><div class="row">${[[a,b],[c,d]].map(([w,m])=>`<button data-w="${w}"><span lang="en">${w}</span><span>${m}</span></button>`).join('')}</div></article>`).join('');
+$('fnote').onclick=$('poss').onclick=$('mxs').onclick=$('pairs').onclick;
+const mkHome=()=>{const fs=mix(F.keys()),all=R.flatMap((r,ri)=>r.it.map((x,j)=>({...x,ri,j}))),used=new Set(),take=f=>{const x=mix(all).find(x=>f(x)&&!used.has(x.w));used.add(x.w);return x};
+const opt=(L,k,f)=>mix([k,...mix(L.filter(x=>x!==k)).slice(0,3)]).map(f),W0=x=>x.w,M0=x=>x.m,own=x=>({r:`r${x.ri}i${x.j}`,rl:x.w}),pair=i=>i===10?0:i<10?i^1:i===11?12:11;
+return(voice?['hf','fw','pic','where','hh','be','hi','fm']:['fm','fw','pic','where','hh','be','im','fm']).map(K=>{
+if(['hf','fm','fw'].includes(K)){const i=fs.pop(),d=F[i],p=pair(i),o=mix([i,p,...mix(F.keys()).filter(x=>x!==i&&x!==p)].slice(0,4)),ar=K==='fm';return{t:{hf:'أي كلمة تسمع؟',fm:'ما معنى هذه الكلمة؟',fw:'كيف نقول هذه الكلمة بالإنكليزية؟'}[K],a:K==='fw'?d.m:en(d.w),s:K==='hf'?d.w:'',o:o.map(x=>ar?F[x].m:F[x].w),k:ar?d.m:d.w,long:1,r:'f'+i,rl:d.w}}
+if(K==='hh'){const i=fs.splice(fs.findIndex(x=>x!==10),1)[0],d=F[i],k=d.g==='m'?'His':'Her',a=fsent(d);return{t:'أكمل الجملة: '+fsar(d),a:`<span class="ln">${en(a.replace(/(His|Her) /,'___ '))}</span>`,z:`<span class="ln">${en(a)}</span>`,o:mix(['His','Her','My','Your']),k,long:1,r:'w',rl:k.toLowerCase()+' name'}}
+if(K==='be'){const x=take(TWO),n=Math.random()<.5,a=n?s1(x,x.ri):s2(x,x.ri);return{t:'اختر الكلمة المناسبة للفراغ.',a:`<span class="ln">${en(a.replace(/ (is|are) /,' ___ '))}</span>`,z:`<span class="ln">${en(a)}</span>`,o:mix(['is','are','am','be']),k:n?'is':'are',...own(x)}}
+if(K==='where'){const x=take(x=>x.f.includes('r')),r=R[x.ri];return{t:'أين نجد هذا الشيء عادةً؟',a:x.p+' '+en(x.w),o:opt(R,r,W0),k:r.w,long:1,...own(x)}}
+const x=take(x=>K!=='pic'||x.f.includes('p')),ar=K==='im';return{t:{pic:'ما اسم هذا الشيء؟',im:'ما معنى هذه الكلمة؟',hi:'أي كلمة تسمع؟'}[K],a:K==='pic'?x.p:en(x.w),s:K==='hi'?x.w:'',o:opt(all,all.find(y=>y.w===x.w),ar?M0:W0),k:ar?x.m:x.w,long:1,...own(x)}})};
+const draw4=quiz('box4',mkHome,r=>{if(r==='w')return to('whose');if(r[0]==='f'){fam(+r.slice(1));to('family')}else{hs(+r[1],+r[3]);to('house')}},'جاهز؟ راجع كلمات العائلة والبيت أولًا إذا كانت جديدة عليك.');
+/* Lessons 5 and up are plain data (see the add(...) calls); this part draws them. */
+const LES={1:{st:0,i:'🔤',t:'الحروف'},2:{st:0,i:'🔢',t:'الأرقام والألوان'},3:{st:0,i:'📅',t:'الأيام والأشهر'},4:{st:1,i:'🏠',t:'العائلة والبيت'}};
+const G={},SEC={};let slow=false;
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const best=load('en-best',{}),rows=t=>t.trim().split('\n').map(l=>l.split('|').map(x=>x.trim()));
+const add=(n,o)=>{LES[n]=o;o.s.forEach((s,i)=>{s.id=`s${n}-${i}`;SEC[s.id]=s;for(const k of ['w','lines','q','items'])if(typeof s[k]==='string')s[k]=rows(s[k]);G[s.id]={}})};
+const plain=t=>t.replace(/<[^>]+>/g,'').replace(/ → /g,', ');
+const sayAll=l=>{if(!syn)return;syn.cancel();for(const[t,p]of l){const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=slow?.65:.9;u.pitch=p||1;syn.speak(u)}};
+const btn=(a,t,c='')=>`<button data-a="${a}" class="${c}">${t}</button>`,hear=(w,x='اسمع')=>`<button data-w="${w}">${x}</button>`;
+const slowB=()=>`<button data-a="slow" class="q" aria-pressed="${slow}">${slow?'الصوت بطيء':'الصوت عادي'}</button>`;
+const SUB=['I','You','He','She','We','They'];
+const short=s=>s.replace(/\bcannot\b/g,"can't").replace(/\bwill not\b/g,"won't").replace(/\b(do|does|did|have|has|was|were|should) not\b/g,"$1n't").replace(/\bI am\b/g,"I'm").replace(/\b(He|She|It) is (?!not)/g,"$1's ").replace(/\b(We|You|They) are (?!not)/g,"$1're ").replace(/\b(is|are) not\b/g,"$1n't").replace(/\b(I|You|He|She|We|They) will\b/g,"$1'll").replace(/\b(I|You|We|They) have (?!not)/g,"$1've ").replace(/\b(He|She) has (?!not)/g,"$1's ");
+const VB=[['drink','drinks','drinking','drank','drunk','tea','الشاي','أشرب تشرب يشرب تشرب نشرب يشربون','شربت شربت شرب شربت شربنا شربوا'],['read','reads','reading','read','read','the news','الأخبار','أقرأ تقرأ يقرأ تقرأ نقرأ يقرؤون','قرأت قرأت قرأ قرأت قرأنا قرؤوا'],['play','plays','playing','played','played','football','كرة القدم','ألعب تلعب يلعب تلعب نلعب يلعبون','لعبت لعبت لعب لعبت لعبنا لعبوا'],['study','studies','studying','studied','studied','English','الإنكليزية','أدرس تدرس يدرس تدرس ندرس يدرسون','درست درست درس درست درسنا درسوا'],['watch','watches','watching','watched','watched','TV','التلفاز','أشاهد تشاهد يشاهد تشاهد نشاهد يشاهدون','شاهدت شاهدت شاهد شاهدت شاهدنا شاهدوا']].map(([b,s,g,p,pp,o,ao,pr,pa])=>({b,s,g,p,pp,o,ao,pr:pr.split(' '),pa:pa.split(' ')}));
+const TN={ps:['المضارع البسيط','للعادات والحقائق'],pc:['المضارع المستمر','لما يحدث الآن'],pa:['الماضي البسيط','لما انتهى في وقت معروف'],wi:['will','لقرار الآن أو توقع أو وعد'],go:['going to','لخطة قررتها من قبل'],pf:['المضارع التام','لما حدث وأثره باقٍ الآن']};
+const verbLine=(t,si,v,f)=>{const S=SUB[si],s3=si===2||si===3,be=si===0?'am':s3?'is':'are',low=S==='I'?'I':S.toLowerCase(),hv=s3?'has':'have',ds=s3?'does':'do',cap=x=>x[0].toUpperCase()+x.slice(1);
+const pr=v.pr[si],ju=pr.replace(/ون$/,'وا'),pa=v.pa[si],o=v.o,a=v.ao;let e,r;
+if(t==='ps'){e=[`${S} ${s3?v.s:v.b} ${o} every day.`,`${S} ${ds} not ${v.b} ${o} every day.`,`${cap(ds)} ${low} ${v.b} ${o} every day?`];r=[`${pr} ${a} كل يوم.`,`لا ${pr} ${a} كل يوم.`,`هل ${pr} ${a} كل يوم؟`]}
+if(t==='pc'){e=[`${S} ${be} ${v.g} ${o} now.`,`${S} ${be} not ${v.g} ${o} now.`,`${cap(be)} ${low} ${v.g} ${o} now?`];r=[`${pr} ${a} الآن.`,`لا ${pr} ${a} الآن.`,`هل ${pr} ${a} الآن؟`]}
+if(t==='pa'){e=[`${S} ${v.p} ${o} yesterday.`,`${S} did not ${v.b} ${o} yesterday.`,`Did ${low} ${v.b} ${o} yesterday?`];r=[`${pa} ${a} أمس.`,`لم ${ju} ${a} أمس.`,`هل ${pa} ${a} أمس؟`]}
+if(t==='wi'){e=[`${S} will ${v.b} ${o} tomorrow.`,`${S} will not ${v.b} ${o} tomorrow.`,`Will ${low} ${v.b} ${o} tomorrow?`];r=[`س${pr} ${a} غدًا.`,`لن ${ju} ${a} غدًا.`,`هل س${pr} ${a} غدًا؟`]}
+if(t==='go'){const n=['أنوي','تنوي','ينوي','تنوي','ننوي','ينوون'][si];e=[`${S} ${be} going to ${v.b} ${o} tomorrow.`,`${S} ${be} not going to ${v.b} ${o} tomorrow.`,`${cap(be)} ${low} going to ${v.b} ${o} tomorrow?`];r=[`${n} أن ${ju} ${a} غدًا.`,`لا ${n} أن ${ju} ${a} غدًا.`,`هل ${n} أن ${ju} ${a} غدًا؟`]}
+if(t==='pf'){e=[`${S} ${hv} already ${v.pp} ${o}.`,`${S} ${hv} not ${v.pp} ${o} yet.`,`${cap(hv)} ${low} ${v.pp} ${o} yet?`];r=[`لقد ${pa} ${a}.`,`لم ${ju} ${a} بعد.`,`هل ${pa} ${a} حتى الآن؟`]}
+return[e[f],r[f]]};
+const CP=[['happy','سعيد سعيدة سعداء','سعيدًا سعيدة سعداء'],['tired','متعب متعبة متعبون','متعبًا متعبة متعبين'],['ready','جاهز جاهزة جاهزون','جاهزًا جاهزة جاهزين'],['at home','في_البيت في_البيت في_البيت','في_البيت في_البيت في_البيت']].map(([w,n,a])=>({w,n:n.split(' ').map(x=>x.replace('_',' ')),a:a.split(' ').map(x=>x.replace('_',' '))}));
+const beLine=(past,si,c,f)=>{const S=SUB[si],s3=si===2||si===3,be=past?(si===0||s3?'was':'were'):si===0?'am':s3?'is':'are',low=S==='I'?'I':S.toLowerCase(),g=si===3?1:si>3?2:0,ap=['أنا','أنت','هو','هي','نحن','هم'][si],kn=['كنت','كنت','كان','كانت','كنا','كانوا'][si],ln=['لست','لست','ليس','ليست','لسنا','ليسوا'][si],nk=['أكن','تكن','يكن','تكن','نكن','يكونوا'][si],B=be[0].toUpperCase()+be.slice(1);
+return[[`${S} ${be} ${c.w}.`,`${S} ${be} not ${c.w}.`,`${B} ${low} ${c.w}?`][f],past?[`${kn} ${c.a[g]}.`,`لم ${nk} ${c.a[g]}.`,`هل ${kn} ${c.a[g]}؟`][f]:[`${ap} ${c.n[g]}.`,`${ln} ${c.a[g]}.`,`هل ${ap} ${c.n[g]}؟`][f]]};
+const pills=(a,l,v)=>`<div class="row pk">${l.map(([x,t],i)=>`<button data-a="${a}" data-v="${x}" class="q" ${/[a-z]/i.test(t)?'lang="en"':''} aria-pressed="${x===v}">${t}</button>`).join('')}</div>`;
+const HR=['الثانية عشرة','الواحدة','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة'],MA=['','وخمس دقائق','وعشر دقائق','والربع','والثلث','وخمس وعشرون دقيقة','والنصف','وخمس وثلاثون دقيقة','إلا ثلثًا','إلا ربعًا','إلا عشر دقائق','إلا خمس دقائق'];
+const clockT=(h,m)=>{const H=x=>W((x+11)%12+1),q=x=>x===15?'a quarter':W(x);return[m===0?`It is ${H(h)} o'clock.`:m===30?`It is half past ${H(h)}.`:m<30?`It is ${q(m)} past ${H(h)}.`:`It is ${q(60-m)} to ${H(h+1)}.`,`الساعة ${HR[(m>39?h+1:h)%12]}${m?' '+MA[m/5]:' تمامًا'}.`]};
+const listEn=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l.at(-1);
+const DR={
+words(s,g){const i=g.i??0,x=s.w[i],seen=load('en-w-'+s.id,[]);if(!seen.includes(i)){seen.push(i);save('en-w-'+s.id,seen)}
+return`<div class="stage wd"><div class="bigp">${x[2]}</div><div class="info n"><div class="word" lang="en">${x[0]}</div><p>${x[1]}</p><hr><div class="word sm" lang="en">${x[3]}</div><p>${x[4]}</p><div class="row">${hear(x[0],'اسمع الكلمة')}${hear(x[3],'اسمع الجملة')}</div></div></div><div class="cols">${s.w.map((y,j)=>`<button data-a="pick" data-v="${j}" class="${seen.includes(j)?'seen':''}" aria-pressed="${j===i}"><span class="e">${y[2]}</span><span lang="en">${y[0]}</span><span>${y[1]}</span></button>`).join('')}</div>`},
+cards(s){return`<div class="grid">${s.c.map(([h,t,l])=>`<article><h3 ${/^[\w\s'’/,.+?-]+$/.test(h)?'lang="en"':''}>${h}</h3><p>${t}</p>${l?`<div class="ex">${rows(l).map(([w,m])=>`<button data-w="${plain(w)}"><span lang="en">${w}</span><span>${m}</span></button>`).join('')}</div>`:''}</article>`).join('')}</div>`},
+dialog(s,g){return`<div class="box dl">${s.lines.map(([w,e,a],i)=>{const me=w==='B',hid=g.role&&me&&!g['o'+i];return`<button class="ln2 ${me?'me':''}" data-a="line" data-v="${i}"><small>${s.who[me?1:0]}</small>${hid?`<span class="hid">قلها بالإنكليزية، ثم اضغط لترى الجواب</span>`:`<span lang="en">${e}</span>`}<span class="ar">${a}</span></button>`}).join('')}<div class="row" style="margin-top:18px">${btn('playall','اسمع المحادثة كلها')}${btn('role',g.role?'أظهر كل الجمل':'تدرّب على دورك','q')}${slowB()}</div></div>`},
+story(s,g){return`<div class="box st"><div class="sth"><span class="e">${s.e}</span><b lang="en">${s.title}</b></div><div lang="en" class="tx">${s.lines.map(([e],i)=>e==='-'?'<span class="gap"></span>':`<button data-a="line" data-v="${i}" aria-pressed="${g.i===i}">${e}</button>`).join(' ')}</div><p class="tr" role="status">${g.all?s.lines.map(l=>l[1]||'').join(' '):g.i!=null?s.lines[g.i][1]:'اضغط على أي جملة لتسمعها وترى معناها.'}</p><div class="row">${btn('playall','اسمع النص كله')}${btn('all',g.all?'أخفِ الترجمة':'أظهر الترجمة كلها','q')}${slowB()}</div></div>`},
+verbs(s,g){const t=g.t??s.t[0],i=g.s??0,v=g.v??0,f=g.f??0,[e,a]=verbLine(t,i,VB[v],f),k=short(e);return mach(e,a,k,(s.t.length>1?`<b>الزمن</b>${pills('t',s.t.map(x=>[x,TN[x][0]]),t)}`:'')+`<b>الفاعل</b>${pills('s',SUB.map((x,j)=>[j,x]),i)}<b>الفعل</b>${pills('v',VB.map((x,j)=>[j,x.b]),v)}<b>نوع الجملة</b>${pills('f',[[0,'إثبات'],[1,'نفي'],[2,'سؤال']],f)}`,`${TN[t][0]}: ${TN[t][1]}`)},
+be(s,g){const i=g.s??0,v=g.v??0,f=g.f??0,[e,a]=beLine(s.past,i,CP[v],f);return mach(e,a,short(e),`<b>الفاعل</b>${pills('s',SUB.map((x,j)=>[j,x]),i)}<b>الوصف</b>${pills('v',CP.map((x,j)=>[j,x.w]),v)}<b>نوع الجملة</b>${pills('f',[[0,'إثبات'],[1,'نفي'],[2,'سؤال']],f)}`,s.past?'was / were':'am / is / are')},
+clock(s,g){const h=g.h??7,m=g.m??15,[e,a]=clockT(h,m),A=(m*6-90)*Math.PI/180,B=((h%12)*30+m/2-90)*Math.PI/180;
+return`<div class="stage ck"><svg viewBox="0 0 300 300" role="img" aria-label="ساعة"><circle cx="150" cy="150" r="128" fill="var(--c)" stroke="var(--ink)" stroke-width="6"/><circle cx="150" cy="150" r="108" fill="#fff" stroke="#1d1440" stroke-width="4"/>${Array.from({length:12},(_,j)=>{const t=(j*30-60)*Math.PI/180;return`<text x="${150+86*Math.cos(t)}" y="${158+86*Math.sin(t)}" text-anchor="middle" font-size="24" font-weight="700" font-family="Andika,Verdana,sans-serif" fill="#1d1440">${j+1}</text>`}).join('')}<path d="M150 150L${150+50*Math.cos(B)} ${150+50*Math.sin(B)}" stroke="#1d1440" stroke-width="11" stroke-linecap="round"/><path d="M150 150L${150+74*Math.cos(A)} ${150+74*Math.sin(A)}" stroke="#4a2fe0" stroke-width="7" stroke-linecap="round"/><circle cx="150" cy="150" r="8" fill="#ff5d8f"/></svg>
+<div class="info n"><div class="pic" lang="en" style="direction:ltr;text-align:right;font-weight:700">${h}:${String(m).padStart(2,'0')}</div><div class="word sm" lang="en" aria-live="polite">${e}</div><p>${a}</p><div class="row">${hear(e,'اسمع الوقت')}</div><div class="row">${btn('h-','الساعة −','q')}${btn('h+','الساعة +','q')}</div><div class="row">${btn('m-','الدقائق −','q')}${btn('m+','الدقائق +','q')}</div></div></div>`},
+menu(s,g){const n=g.n||(g.n={0:2,3:1}),on=s.items.map((x,i)=>[x,n[i]||0]).filter(x=>x[1]),tot=on.reduce((a,[x,c])=>a+x[4]*c,0),d=Math.floor(tot),c=Math.round((tot-d)*100);
+const e=on.length?`I would like ${listEn(on.map(([x,c])=>c===1?(/^[aeiou]/.test(x[0])?'an ':'a ')+x[0]:W(c)+' '+x[1]))}, please.`:'',t=`That is ${W(d)} dollar${d===1?'':'s'}${c?` and ${W(c)} cents`:''}.`;
+return`<div class="box mn">${s.items.map((x,i)=>`<div class="mi"><span class="e">${x[3]}</span><span><b lang="en">${x[0]}</b><br>${x[2]}</span><b lang="en" class="pr">$${(+x[4]).toFixed(2)}</b><span class="stp"><button data-a="dec" data-v="${i}" class="q" aria-label="أقل" ${n[i]?'':'disabled'}>−</button><b>${n[i]||0}</b><button data-a="inc" data-v="${i}" class="q" aria-label="أكثر" ${(n[i]||0)>8?'disabled':''}>+</button></span></div>`).join('')}<hr>${on.length?`<p>تقول أنت:</p><div class="word sm" lang="en">${e}</div><p style="margin-top:12px">ويقول البائع:</p><div class="word sm" lang="en">${t}</div><p>المجموع $${tot.toFixed(2)}.</p><div class="row">${hear(e,'اسمع طلبك')}${hear(t,'اسمع الحساب')}</div>`:'<p>اضغط على + لتبدأ طلبك.</p>'}</div>`},
+order(s,g){const k=g.k??0,[e,a]=s.items[k],w=e.split(' ');if(!g.mix)g.mix=mix(w.keys());const p=g.p||(g.p=[]),full=p.length===w.length,ok=full&&p.map(i=>w[i]).join(' ')===e;
+return`<div class="box od"><div>الجملة ${k+1} من ${s.items.length}</div><b>${a}</b><div class="slot" lang="en">${p.map((i,j)=>`<button data-a="un" data-v="${j}" ${ok?'disabled':''}>${w[i]}</button>`).join('')||'<i></i>'}</div><div class="slot pool" lang="en">${g.mix.filter(i=>!p.includes(i)).map(i=>`<button class="q" data-a="put" data-v="${i}">${w[i]}</button>`).join('')}</div><div class="fb ${ok?'g':'b'}" role="status">${full?(ok?'جملة صحيحة':'الترتيب غير صحيح. اضغط على كلمة لتعيدها.'):''}</div><div class="row">${ok?hear(e,'اسمع الجملة')+btn('nx',k+1<s.items.length?'الجملة التالية':'ابدأ من جديد'):btn('sol','أظهر الحل','q')}</div></div>`},
+write(s){const d=load('en-t-'+s.id,'');return`<div class="box wr"><p><b>${s.task}</b></p><ul>${s.tips.map(t=>`<li>${t}</li>`).join('')}</ul><label for="t${s.id}">نصّك بالإنكليزية</label><textarea id="t${s.id}" dir="ltr" lang="en" rows="8" data-t="${s.id}">${d.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</textarea><div class="row"><span class="wc">${wc(d)}</span>${btn('model',G[s.id].m?'أخفِ النموذج':'قارن مع نموذج','q')}</div>${G[s.id].m?`<div class="model" lang="en">${s.model}</div>`:''}<p style="margin:12px 0 0">يبقى نصّك محفوظًا في هذا الجهاز فقط، ولا يصححه أحد. قارنه بالنموذج بنفسك.</p></div>`},
+table(s){return`<div class="box tb">${s.r.map(([a,b,c])=>`<button class="tr2" data-w="${plain(b)}"><span lang="en">${a}</span><span class="aw">←</span><span lang="en"><b>${b}</b></span><span class="ar">${c}</span></button>`).join('')}</div>`}};
+const wc=t=>`عدد الكلمات: ${(t.trim().match(/\S+/g)||[]).length}`;
+const mach=(e,a,k,ctl,note)=>`<div class="box mc"><div class="mo"><small ${/[a-z]/.test(note)&&!/[ء-ي]/.test(note)?'lang="en"':''}>${note}</small><div class="word" lang="en" aria-live="polite">${e}</div><p>${a}</p>${k!==e?`<p>في الكلام اليومي: <span lang="en"><b>${k}</b></span></p>`:''}<div class="row">${hear(e,'اسمع الجملة')}</div></div><div class="ct">${ctl}</div></div>`;
+const paint=id=>{const s=SEC[id],b=$(id).querySelector('.bd');b.innerHTML=DR[s.k](s,G[id])};
+const CL=['c1','c3','c7','c2','c5','c1','c3','c7'],DQ={};
+const mkQ=n=>()=>{const L=LES[n].s,A=[],B=[];for(const s of L){
+if(s.q)for(const[t,a,k,x,y,z,e]of s.q)A.push({t,a:a?`<span class="ln" ${/[ء-ي]/.test(a)?'style="direction:rtl"':'lang="en"'}>${a}</span>`:'',z:a.includes('___')?`<span class="ln" lang="en">${a.replace('___',`<b>${k}</b>`)}</span>`:'',o:mix([k,x,y,z].filter(Boolean)),k,e,long:Math.max(...[k,x,y,z].map(v=>(v||'').length))>4,r:s.id,rl:k});
+if(s.k==='words')for(const i of mix(s.w.keys()).slice(0,4)){const x=s.w[i],K=mix(['m','w',...(voice?['h']:[])])[0],c=K==='m'?1:0;B.push({t:{m:'ما معنى هذه الكلمة؟',w:'كيف نقولها بالإنكليزية؟',h:'أي كلمة تسمع؟'}[K],a:K==='m'?en(x[0]):K==='w'?x[1]:'',s:K==='h'?x[0]:'',o:mix([x,...mix(s.w.filter(y=>y!==x&&y[c]!==x[c])).slice(0,3)]).map(y=>y[c]),k:x[c],long:1,r:s.id+':'+i,rl:x[0]})}}
+const a=mix(A),b=mix(B),na=Math.max(10-b.length,b.length?6:10);return mix([...a.slice(0,na),...b.slice(0,10-Math.min(na,a.length))])};
+const build=n=>{const o=LES[n],R0=$('lesson-'+n);if(!o.s||R0.dataset.b)return;R0.dataset.b=1;
+R0.innerHTML=o.s.map((s,i)=>`<section class="band ${CL[i]}" id="${s.id}"><div class="in"><h2>${s.h}</h2><p>${s.p}</p><div class="bd"></div>${s.after?`<p style="margin-top:24px">${s.after}</p>`:''}</div></section>`).join('')+`<section class="band c4" id="s${n}-q"><div class="in"><h2>اختبر نفسك</h2><p>عشرة أسئلة، وتتغير في كل مرة.</p><div class="box" id="bx${n}"></div></div></section>`;
+o.s.forEach(s=>paint(s.id));
+DQ[n]=quiz('bx'+n,mkQ(n),r=>{const[id,i]=r.split(':');if(i){G[id].i=+i;paint(id)}to(id)},'جاهز؟ راجع الدرس أولًا إذا كان جديدًا عليك.');DQ[n]()};
+const acts={pick(s,g,v){g.i=v;return s.w[v][0]},line(s,g,v){g.i=v;g['o'+v]=1;sayAll([[s.lines[v][s.k==='story'?0:1],s.lines[v][0]==='B'?1.15:.9]])},
+playall(s){sayAll(s.lines.filter(l=>l[0]!=='-').map(l=>s.k==='story'?[l[0],1]:[l[1],l[0]==='B'?1.15:.85]))},role(s,g){const r=!g.role;for(const k in g)delete g[k];g.role=r},all(s,g){g.all=!g.all},slow(){slow=!slow},model(s,g){g.m=!g.m},
+'s'(s,g,v){g.s=v},v(s,g,v){g.v=v},f(s,g,v){g.f=v},t(s,g,v){g.t=v},
+'h-'(s,g){g.h=((g.h??7)+10)%12+1},'h+'(s,g){g.h=(g.h??7)%12+1},'m-'(s,g){g.m=((g.m??15)+55)%60},'m+'(s,g){g.m=((g.m??15)+5)%60},
+inc(s,g,v){g.n[v]=(g.n[v]||0)+1},dec(s,g,v){g.n[v]--},
+put(s,g,v){g.p.push(v)},un(s,g,v){g.p.splice(v,1)},sol(s,g){const w=s.items[g.k??0][0].split(' ');g.p=[...w.keys()]},nx(s,g){g.k=((g.k??0)+1)%s.items.length;g.p=[];g.mix=null}};
+document.addEventListener('click',e=>{const b=e.target.closest('#new button');if(!b||b.closest('[id^=bx]'))return;if(b.dataset.w)return say(b.dataset.w);const a=b.dataset.a;if(!a)return;const id=b.closest('section').id,v=b.dataset.v,s=SEC[id];
+const w=acts[a](s,G[id],/^\d+$/.test(v)?+v:v);if(a==='slow')for(const x of b.closest('[id^=lesson-]').querySelectorAll('section'))SEC[x.id]&&paint(x.id);else paint(id);if(w)say(w);badge();
+const q=`[data-a="${a}"]${v!=null?`[data-v="${v}"]`:''}`;$(id).querySelector(q)?.focus({preventScroll:true})});
+document.addEventListener('input',e=>{const t=e.target.dataset?.t;if(t){save('en-t-'+t,e.target.value);e.target.closest('.box').querySelector('.wc').textContent=wc(e.target.value)}});
+const ST=[['الأساس','الحروف وأصواتها، الأرقام، الألوان، الأيام والأشهر'],['الكلمات','العائلة، البيت، الطعام، الملابس، العمل، السفر'],['الجمل والقواعد','من <span lang="en">I am</span> إلى الأزمنة والجمل الطويلة'],['المحادثة','في المطعم، في المطار، عند الطبيب، في مقابلة العمل'],['القراءة والاستماع والكتابة','قصص ونصوص تزداد صعوبة خطوة بعد خطوة'],['المستوى المتقدم','التعابير الشائعة، الإنكليزية الرسمية، التحضير لاختبار <span lang="en">IELTS</span>']];
+const plan=()=>{const ks=Object.keys(LES).map(Number);$('plan').innerHTML=ST.map(([a,b],i)=>{const l=ks.filter(k=>LES[k].st===i);return`<article><h3>${a}</h3><p>${b}</p>${l.length?`<div class="ll">${l.map(k=>`<a href="#lesson-${k}" ${k===les?'aria-current="true"':''}><span>${LES[k].i} ${k}. ${LES[k].t}</span>${best[k]?`<b>${best[k]}</b>`:''}</a>`).join('')}</div>`:'<i>قريبًا</i>'}</article>`}).join('')};
+const secs=n=>n<5?null:[...LES[n].s.map((s,i)=>[CL[i],s.id,s.n]),['c6',`s${n}-q`,'✏️ الاختبار']];
+
+add(5,{st:1,i:'🍎',t:'الطعام',s:[
+{k:'words',n:'🍎 الطعام والشراب',h:'الطعام والشراب',p:'اضغط على أي صورة لترى الكلمة في جملة.',w:`bread|خبز|🍞|We buy bread every morning.|نشتري الخبز كل صباح.
+rice|رز|🍚|I like rice with chicken.|أحب الرز مع الدجاج.
+meat|لحم|🥩|She does not eat meat.|هي لا تأكل اللحم.
+chicken|دجاج|🍗|The chicken is very hot.|الدجاج ساخن جدًا.
+fish|سمك|🐟|My father cooks fish on Friday.|يطبخ أبي السمك يوم الجمعة.
+egg|بيضة|🥚|I eat an egg for breakfast.|آكل بيضة في الفطور.
+cheese|جبن|🧀|I want bread and cheese.|أريد خبزًا وجبنًا.
+salad|سلطة|🥗|This salad is fresh.|هذه السلطة طازجة.
+soup|حساء|🍲|The soup is hot.|الحساء ساخن.
+tomato|طماطم|🍅|I need two tomatoes.|أحتاج إلى حبتي طماطم.
+potato|بطاطا|🥔|These potatoes are cheap.|هذه البطاطا رخيصة.
+apple|تفاحة|🍎|He eats an apple every day.|يأكل تفاحة كل يوم.
+dates|تمر|🌴|Iraqi dates are famous.|التمر العراقي مشهور.
+water|ماء|💧|Can I have some water?|هل يمكنني أن أحصل على بعض الماء؟
+tea|شاي|🍵|I drink tea with sugar.|أشرب الشاي مع السكر.
+coffee|قهوة|☕|She drinks coffee without sugar.|تشرب القهوة بلا سكر.
+milk|حليب|🥛|The milk is in the fridge.|الحليب في الثلاجة.
+juice|عصير|🧃|I would like orange juice.|أودّ عصير برتقال.`},
+{k:'menu',n:'🧾 اطلب واحسب',h:'اطلب واحسب',p:'اختر ما تريده من القائمة، وشاهد كيف تطلبه وكم يكون الحساب. الأسعار للتدريب فقط.',items:`coffee|coffees|قهوة|☕|2.50
+tea|teas|شاي|🍵|1.75
+orange juice|orange juices|عصير برتقال|🧃|3.25
+sandwich|sandwiches|شطيرة|🥪|5.50
+salad|salads|سلطة|🥗|4.75
+soup|soups|حساء|🍲|4.25`,q:`كيف تسأل عن سعر شيء واحد؟||How much is it?|How many is it?|How old is it?|How far is it?|نسأل عن السعر بـ How much.
+اختر الطلب المهذّب.||I would like a tea, please.|Give me tea.|I tea want.|Tea now.|عبارة I would like أكثر تهذيبًا من I want.`},
+{k:'cards',n:'🔢 نعدّه أو لا نعدّه',h:'نعدّه أو لا نعدّه؟',p:'بعض الطعام نعدّه بالحبة، وبعضه لا نعدّه، وهذا يغيّر الكلمة التي نستعملها معه.',c:[['نعدّه','نضع <span lang="en">a</span> أو <span lang="en">an</span> للواحد، ونسأل بـ<span lang="en">How many</span>.','an apple|تفاحة\nHow many eggs?|كم بيضة؟'],['لا نعدّه','لا نضع <span lang="en">a</span>، ونسأل بـ<span lang="en">How much</span>.','some water|بعض الماء\nHow much rice?|كم مقدار الرز؟'],['some و any','نستعمل <span lang="en">some</span> في الإثبات، و<span lang="en">any</span> في النفي ومعظم الأسئلة.','I have some bread.|عندي بعض الخبز.\nI do not have any milk.|ليس عندي حليب.']],q:`اختر الكلمة المناسبة للفراغ.|How ___ water do you drink?|much|many|old|any|الماء لا يُعدّ، فنسأل بـ How much.
+اختر الكلمة المناسبة للفراغ.|How ___ apples do you want?|many|much|some|a|التفاح يُعدّ، فنسأل بـ How many.
+اختر الكلمة المناسبة للفراغ.|I eat ___ egg every morning.|an|a|two|any|كلمة egg تبدأ بصوت علة، فنضع an.
+اختر الكلمة المناسبة للفراغ.|We do not have ___ bread.|any|some|a|an|في النفي نستعمل any.
+اختر الكلمة المناسبة للفراغ.|There is ___ cheese in the fridge.|some|a|many|any|في الإثبات نستعمل some، والجبن هنا لا يُعدّ.`},
+{k:'cards',n:'🍽️ الوجبات',h:'الوجبات والطعم',p:'كلمات تحتاج إليها عندما تتحدث عن الأكل.',c:[['الوجبات','لا نضع <span lang="en">the</span> قبل أسماء الوجبات في الكلام العام.','breakfast|الفطور\nlunch|الغداء\ndinner|العشاء'],['الطعم','نقول <span lang="en">It is</span> ثم الوصف.','It is delicious.|إنه لذيذ.\nIt is too salty.|إنه مالح أكثر من اللازم.\nIt is sweet.|إنه حلو.'],['جوعان أو عطشان','في الإنكليزية نستعمل <span lang="en">am</span>، لا <span lang="en">have</span>.','I am hungry.|أنا جائع.\nI am thirsty.|أنا عطشان.\nI am full.|شبعت.']],q:`كيف تقول «أنا جائع»؟||I am hungry.|I have hungry.|I hungry.|I am hungary.|نستعمل am مع الوصف. وHungary بحرف a اسم دولة هنغاريا.
+ما الوجبة التي نأكلها في الصباح؟||breakfast|lunch|dinner|dessert|`},
+{k:'cards',n:'👂 كلمات متشابهة',h:'كلمات يسهل الخلط بينها',p:'اضغط واستمع إلى الفرق.',c:[['soup / soap','الأولى طعام والثانية للغسل. صوت الأولى واو طويلة.','soup|حساء\nsoap|صابون'],['dessert / desert','في الأولى نضغط على آخر الكلمة، وفي الثانية على أولها.','dessert|حلوى بعد الطعام\ndesert|صحراء'],['cook / chef','<span lang="en">chef</span> هو الطاهي المحترف، و<span lang="en">cooker</span> ليس شخصًا، بل جهاز الطبخ في بريطانيا.','a good cook|شخص يجيد الطبخ\na chef|طاهٍ محترف']],q:`ما معنى soap؟||صابون|حساء|سلطة|صحراء|`}]});
+add(6,{st:1,i:'👕',t:'الملابس والتسوق',s:[
+{k:'words',n:'👕 الملابس',h:'الملابس',p:'اضغط على أي قطعة لترى الكلمة في جملة.',w:`shirt|قميص|👔|This shirt is too small.|هذا القميص صغير أكثر من اللازم.
+T-shirt|قميص قصير الكم|👕|I want a white T-shirt.|أريد قميصًا أبيض قصير الكم.
+trousers|بنطال|👖|These trousers are long.|هذا البنطال طويل.
+dress|فستان|👗|Her dress is beautiful.|فستانها جميل.
+coat|معطف|🧥|Wear your coat. It is cold.|البس معطفك، فالجو بارد.
+shoes|حذاء|👞|Where are my shoes?|أين حذائي؟
+trainers|حذاء رياضي|👟|I wear trainers to run.|ألبس حذاءً رياضيًا للجري.
+socks|جوارب|🧦|I need new socks.|أحتاج إلى جوارب جديدة.
+hat|قبعة|👒|She has a yellow hat.|عندها قبعة صفراء.
+scarf|وشاح|🧣|This scarf is warm.|هذا الوشاح دافئ.
+gloves|قفازات|🧤|My gloves are in the car.|قفازاتي في السيارة.
+glasses|نظارة|👓|I cannot read without my glasses.|لا أستطيع القراءة بلا نظارتي.
+bag|حقيبة|👜|How much is this bag?|كم سعر هذه الحقيبة؟
+ring|خاتم|💍|The ring is gold.|الخاتم من الذهب.`,after:'كلمات مثل <span lang="en">trousers</span> و<span lang="en">glasses</span> تأتي دائمًا بصيغة الجمع، فنقول <span lang="en">These trousers are</span>، لا <span lang="en">This trousers is</span>. والأمريكيون يسمون البنطال <span lang="en">pants</span>، والحذاء الرياضي <span lang="en">sneakers</span>.'},
+{k:'cards',n:'👉 هذا وهذه',h:'هذا وهذه وتلك',p:'تعتمد الكلمة على أمرين: هل الشيء قريب؟ وهل هو واحد؟',c:[['قريب','<span lang="en">this</span> للواحد، و<span lang="en">these</span> لأكثر من واحد.','this shirt|هذا القميص\nthese shirts|هذه القمصان'],['بعيد','<span lang="en">that</span> للواحد، و<span lang="en">those</span> لأكثر من واحد.','that bag|تلك الحقيبة\nthose bags|تلك الحقائب'],['السعر','يتغير السؤال مع الجمع.','How much is this?|كم سعر هذا؟\nHow much are these?|كم سعر هذه الأشياء؟']],q:`اختر الكلمة المناسبة للفراغ.|How much ___ these shoes?|are|is|am|be|كلمة shoes جمع.
+اختر الكلمة المناسبة للفراغ.|I like ___ shirt. It is in my hand.|this|these|those|they|الشيء واحد وقريب.
+اختر الكلمة المناسبة للفراغ.|Look at ___ bags over there.|those|this|that|it|الحقائب جمع وبعيدة.
+اختر الكلمة المناسبة للفراغ.|These trousers ___ too long.|are|is|am|has|كلمة trousers تأتي دائمًا بصيغة الجمع.`},
+{k:'dialog',n:'🛍️ في المتجر',h:'في المتجر',p:'اقرأ المحادثة واستمع إليها، ثم خذ دور الزبون.',who:['البائع','الزبون'],lines:`A|Hello. Can I help you?|مرحبًا. هل يمكنني مساعدتك؟
+B|Yes, please. I am looking for a coat.|نعم، من فضلك. أبحث عن معطف.
+A|What size are you?|ما مقاسك؟
+B|Medium. Do you have it in black?|متوسط. هل هو متوفر باللون الأسود؟
+A|Yes, here you are.|نعم، تفضل.
+B|Can I try it on?|هل يمكنني أن أجربه؟
+A|Of course. The fitting room is over there.|بالطبع. غرفة القياس هناك.
+B|It fits well. How much is it?|مقاسه مناسب. كم سعره؟
+A|It is sixty dollars.|ستون دولارًا.
+B|I will take it. Can I pay by card?|سآخذه. هل يمكنني الدفع بالبطاقة؟
+A|Yes. Here is your receipt.|نعم. هذا وصل الشراء.
+B|Thank you. Goodbye.|شكرًا. مع السلامة.`,q:`ماذا تقول إذا أردت أن تقيس القطعة؟||Can I try it on?|Can I eat it?|Can I turn it on?|Can I call it?|عبارة try on تعني أن تقيس الملابس.
+ماذا تقول إذا قررت أن تشتري القطعة؟||I will take it.|I am taking off.|I will break it.|I took a bus.|
+ما معنى receipt؟||وصل الشراء|وصفة طبخ|غرفة القياس|المقاس|لا نلفظ حرف p في هذه الكلمة.`},
+{k:'cards',n:'📏 المقاس والسعر',h:'المقاس والسعر',p:'كلمات تساعدك على اختيار القطعة المناسبة.',c:[['المقاس','الأحرف <span lang="en">S, M, L</span> هي بداية هذه الكلمات.','small|صغير\nmedium|متوسط\nlarge|كبير'],['غير مناسب','<span lang="en">too</span> قبل الوصف تعني «أكثر من اللازم».','It is too big.|إنه كبير أكثر من اللازم.\nIt is too tight.|إنه ضيق أكثر من اللازم.'],['المقارنة','نضيف <span lang="en">er</span> إلى الوصف القصير، ونضع <span lang="en">more</span> قبل الوصف الطويل.','cheaper|أرخص\nmore expensive|أغلى\nthe cheapest|الأرخص']],q:`اختر الكلمة المناسبة للفراغ.|This bag is ___ than that one.|cheaper|cheap|cheapest|more cheap|للمقارنة بين اثنين نضيف er إلى الوصف القصير.
+اختر الكلمة المناسبة للفراغ.|This ring is ___ expensive than the hat.|more|most|er|much|الوصف الطويل نضع قبله more.
+القميص كبير جدًا عليك. ماذا تقول؟||It is too big.|It is two big.|It is to big.|It is big too.|نكتب too بحرفي o عندما تعني «أكثر من اللازم».`},
+{k:'cards',n:'👂 كلمات متشابهة',h:'كلمات يسهل الخلط بينها',p:'اضغط واستمع إلى الفرق.',c:[['clothes / cloths','الأولى الملابس، والثانية قطع قماش.','clothes|ملابس\ncloths|قطع قماش'],['wear / put on','<span lang="en">wear</span> أن تكون القطعة عليك، و<span lang="en">put on</span> لحظة لبسها.','I wear glasses.|ألبس نظارة دائمًا.\nPut on your coat.|البس معطفك الآن.'],['fit / suit','<span lang="en">fit</span> للمقاس، و<span lang="en">suit</span> للشكل.','It fits you.|مقاسه مناسب لك.\nIt suits you.|يليق بك.']],q:`المقاس مناسب تمامًا. ماذا تقول؟||It fits me.|It suits.|It feeds me.|It wears me.|الفعل fit للمقاس، والفعل suit للشكل.`}]});
+add(7,{st:1,i:'💼',t:'العمل والوقت',s:[
+{k:'words',n:'💼 المهن',h:'المهن',p:'قبل اسم المهنة نضع <span lang="en">a</span> أو <span lang="en">an</span>: نقول <span lang="en">I am a teacher</span>، لا <span lang="en">I am teacher</span>.',w:`teacher|معلّم|🧑‍🏫|My sister is a teacher.|أختي معلّمة.
+doctor|طبيب|🧑‍⚕️|The doctor is with a patient.|الطبيب مع مريض.
+engineer|مهندس|👷|He is an engineer.|هو مهندس.
+driver|سائق|🚕|The driver knows the road.|السائق يعرف الطريق.
+farmer|مزارع|🧑‍🌾|The farmer gets up early.|يستيقظ المزارع مبكرًا.
+cook|طبّاخ|🧑‍🍳|She works as a cook.|تعمل طبّاخة.
+police officer|شرطي|👮|Ask the police officer.|اسأل الشرطي.
+firefighter|رجل إطفاء|🧑‍🚒|The firefighter is brave.|رجل الإطفاء شجاع.
+mechanic|ميكانيكي|🧑‍🔧|The mechanic fixed my car.|أصلح الميكانيكي سيارتي.
+pilot|طيّار|🧑‍✈️|The pilot speaks English.|الطيّار يتكلم الإنكليزية.
+programmer|مبرمج|🧑‍💻|The programmer works from home.|يعمل المبرمج من البيت.
+judge|قاضٍ|🧑‍⚖️|The judge asked a question.|سأل القاضي سؤالًا.`},
+{k:'clock',n:'🕐 كم الساعة؟',h:'كم الساعة؟',p:'حرّك الساعة وشاهد كيف نقرأ الوقت. السؤال هو <span lang="en">What time is it?</span>',after:'قبل النصف نقول <span lang="en">past</span>، أي بعد الساعة. وبعد النصف نقول <span lang="en">to</span>، أي الباقي للساعة التالية. ويمكنك دائمًا أن تقرأ الأرقام كما هي: <span lang="en">seven fifteen</span>. ونكتب <span lang="en">a.m.</span> قبل الظهر، و<span lang="en">p.m.</span> بعده.',q:`كيف نقرأ هذا الوقت؟|3:30|half past three|half to three|three past half|half past four|half past three تعني مرّ نصف ساعة بعد الثالثة.
+كيف نقرأ هذا الوقت؟|8:45|a quarter to nine|a quarter past eight|a quarter to eight|half past nine|بقي ربع ساعة للتاسعة.
+كيف نقرأ هذا الوقت؟|6:10|ten past six|ten to six|six past ten|ten to seven|
+كيف نقرأ هذا الوقت؟|11:55|five to twelve|five past eleven|five to eleven|twelve to five|بقيت خمس دقائق للثانية عشرة.
+كيف نكتب «التاسعة صباحًا»؟||9 a.m.|9 p.m.|9 o.m.|9 past|حرفا a.m. لما قبل الظهر.`},
+{k:'cards',n:'🌅 يومي في العمل',h:'يومي في العمل',p:'جمل تصف يومًا عاديًا. اضغط على الجملة لتسمعها.',c:[['الصباح','مع الساعة نستعمل <span lang="en">at</span>.','I get up at six.|أستيقظ في السادسة.\nI go to work by bus.|أذهب إلى العمل بالحافلة.\nI start at eight.|أبدأ في الثامنة.'],['في العمل','كلمات تتكرر كل يوم.','I have a meeting.|عندي اجتماع.\nI answer emails.|أجيب عن رسائل البريد.\nI take a break at noon.|آخذ استراحة عند الظهر.'],['المساء','<span lang="en">go home</span> بلا <span lang="en">to</span>.','I finish at four.|أنتهي في الرابعة.\nI go home.|أعود إلى البيت.\nI go to bed at eleven.|أذهب إلى النوم في الحادية عشرة.']],q:`اختر الكلمة المناسبة للفراغ.|I start work ___ eight o'clock.|at|in|on|to|مع الساعة نستعمل at.
+أي جملة صحيحة؟||I go home at four.|I go to home at four.|I going home at four.|I go at home four.|نقول go home بلا to.
+أي جملة صحيحة؟||He is an engineer.|He is engineer.|He is a engineer.|He an engineer.|نضع an قبل engineer لأنها تبدأ بصوت علة.
+اختر الكلمة المناسبة للفراغ.|I go to work ___ bus.|by|with|in|on a|مع وسيلة النقل نقول by.`},
+{k:'dialog',n:'💬 ما عملك؟',h:'ما عملك؟',p:'محادثة قصيرة بين شخصين يتعارفان.',who:['سام','أنت'],lines:`A|What do you do?|ما عملك؟
+B|I am an engineer. I work for a small company.|أنا مهندس. أعمل في شركة صغيرة.
+A|Do you like your job?|هل تحب عملك؟
+B|Yes, but the days are long. What about you?|نعم، لكن الأيام طويلة. وأنت؟
+A|I am a student. I want to be a doctor.|أنا طالب. أريد أن أكون طبيبًا.
+B|That is great. Good luck!|هذا رائع. حظًا سعيدًا!`,after:'السؤال <span lang="en">What do you do?</span> معناه «ما عملك؟»، لا «ماذا تفعل الآن؟». والسؤال عن هذه اللحظة هو <span lang="en">What are you doing?</span>',q:`ما معنى What do you do?||ما عملك؟|ماذا تفعل الآن؟|كيف حالك؟|أين تسكن؟|أما What are you doing فتسأل عن هذه اللحظة.`},
+{k:'cards',n:'👂 كلمات متشابهة',h:'كلمات يسهل الخلط بينها',p:'اضغط واستمع إلى الفرق.',c:[['work / job','<span lang="en">job</span> وظيفة نعدّها، و<span lang="en">work</span> العمل بشكل عام ولا نعدّه.','I have a new job.|عندي وظيفة جديدة.\nI have a lot of work.|عندي عمل كثير.'],['work / walk','الأولى قريبة من «وِيرك»، والثانية «ووك» بلا لفظ حرف <span lang="en">l</span>.','I work.|أعمل.\nI walk.|أمشي.'],['cook / cooker','الطبّاخ <span lang="en">cook</span>، و<span lang="en">cooker</span> جهاز الطبخ في بريطانيا.','He is a cook.|هو طبّاخ.\nThe cooker is hot.|جهاز الطبخ ساخن.']],q:`اختر الكلمة المناسبة للفراغ.|She has a new ___.|job|work|works|working|نعدّ job ولا نعدّ work، فنقول a job.`}]});
+add(8,{st:1,i:'✈️',t:'السفر والاتجاهات',s:[
+{k:'words',n:'✈️ كلمات السفر',h:'كلمات السفر',p:'اضغط على أي صورة لترى الكلمة في جملة.',w:`passport|جواز سفر|🛂|Can I see your passport?|هل يمكنني أن أرى جواز سفرك؟
+ticket|تذكرة|🎫|I have two tickets.|عندي تذكرتان.
+suitcase|حقيبة سفر|🧳|My suitcase is heavy.|حقيبة سفري ثقيلة.
+plane|طائرة|✈️|The plane leaves at nine.|تغادر الطائرة في التاسعة.
+train|قطار|🚆|The train is late.|القطار متأخر.
+bus|حافلة|🚌|This bus goes to the city centre.|تذهب هذه الحافلة إلى وسط المدينة.
+taxi|سيارة أجرة|🚕|Let's take a taxi.|لنأخذ سيارة أجرة.
+hotel|فندق|🏨|The hotel is near the beach.|الفندق قريب من الشاطئ.
+map|خريطة|🗺️|I cannot find it on the map.|لا أجده على الخريطة.
+beach|شاطئ|🏖️|We went to the beach.|ذهبنا إلى الشاطئ.
+bridge|جسر|🌉|Go over the bridge.|اعبر الجسر.
+mosque|مسجد|🕌|The mosque is very old.|المسجد قديم جدًا.
+hospital|مستشفى|🏥|Is there a hospital near here?|هل يوجد مستشفى قريب من هنا؟
+bank|مصرف|🏦|The bank opens at nine.|يفتح المصرف في التاسعة.`},
+{k:'words',n:'🧭 الاتجاهات',h:'الاتجاهات',p:'هذه العبارات تكفي لتسأل عن الطريق وتفهم الجواب.',w:`turn left|انعطف يسارًا|⬅️|Turn left at the bank.|انعطف يسارًا عند المصرف.
+turn right|انعطف يمينًا|➡️|Turn right after the bridge.|انعطف يمينًا بعد الجسر.
+go straight|اذهب مستقيمًا|⬆️|Go straight for five minutes.|اذهب مستقيمًا خمس دقائق.
+go back|ارجع|↩️|Go back to the traffic lights.|ارجع إلى إشارة المرور.
+stop|قف|🛑|Stop here, please.|قف هنا من فضلك.
+traffic lights|إشارة المرور|🚦|Wait at the traffic lights.|انتظر عند إشارة المرور.`},
+{k:'cards',n:'📍 أين المكان؟',h:'أين المكان؟',p:'كلمات تصف موقع الشيء بالنسبة إلى شيء آخر.',c:[['قريب وبعيد','نقول <span lang="en">near</span> بلا <span lang="en">to</span>، و<span lang="en">far from</span> مع <span lang="en">from</span>.','It is near the hotel.|إنه قريب من الفندق.\nIt is far from here.|إنه بعيد من هنا.'],['بجانب ومقابل','<span lang="en">opposite</span> لا يأتي بعدها حرف جر.','next to the bank|بجانب المصرف\nopposite the park|مقابل الحديقة'],['بين وخلف','<span lang="en">between</span> لشيئين.','between the bank and the school|بين المصرف والمدرسة\nbehind the mosque|خلف المسجد\nin front of the hotel|أمام الفندق']],q:`اختر الكلمة المناسبة للفراغ.|The bank is ___ the school and the hotel.|between|next|opposite|far|بين شيئين نقول between.
+اختر الكلمة المناسبة للفراغ.|The airport is far ___ the city.|from|to|of|than|نقول far from.
+اختر الكلمة المناسبة للفراغ.|The hotel is next ___ the park.|to|from|of|at|نقول next to.
+أي جملة صحيحة؟||It is near the hotel.|It is near from the hotel.|It near the hotel.|It is nearly the hotel.|لا نضع from بعد near.`},
+{k:'dialog',n:'💬 اسأل عن الطريق',h:'اسأل عن الطريق',p:'استمع، ثم خذ دور المسافر.',who:['أحد المارّة','المسافر'],lines:`B|Excuse me. How do I get to the train station?|عفوًا، كيف أصل إلى محطة القطار؟
+A|Go straight and turn left at the bank.|اذهب مستقيمًا وانعطف يسارًا عند المصرف.
+B|Is it far?|هل هي بعيدة؟
+A|No, it is about ten minutes on foot.|لا، نحو عشر دقائق مشيًا.
+B|Can you show me on the map?|هل يمكنك أن تريني على الخريطة؟
+A|Sure. We are here, and the station is there.|بالتأكيد. نحن هنا، والمحطة هناك.
+B|Thank you very much.|شكرًا جزيلًا.
+A|You are welcome.|على الرحب والسعة.`,q:`كيف تبدأ سؤالك لشخص لا تعرفه؟||Excuse me.|Hey you.|You are welcome.|Good night.|عبارة Excuse me تعني «عفوًا» قبل السؤال.
+ما معنى on foot؟||مشيًا|على قدمي ألم|بالسيارة|بسرعة|`},
+{k:'cards',n:'👂 كلمات متشابهة',h:'كلمات يسهل الخلط بينها',p:'اضغط واستمع إلى الفرق.',c:[['travel / trip','<span lang="en">travel</span> السفر بشكل عام، و<span lang="en">trip</span> رحلة واحدة نعدّها.','I love travel.|أحب السفر.\nHave a nice trip.|رحلة سعيدة.'],['left / lift','الأولى يسار، والثانية مصعد في بريطانيا. الأمريكيون يقولون <span lang="en">elevator</span>.','on the left|على اليسار\nin the lift|في المصعد'],['excuse me / sorry','<span lang="en">excuse me</span> قبل أن تطلب، و<span lang="en">sorry</span> عندما تعتذر.','Excuse me, where is the bank?|عفوًا، أين المصرف؟\nSorry, I am late.|آسف، تأخرت.']],q:`اختر الكلمة المناسبة للفراغ.|Have a nice ___!|trip|travel|travels|travelling|الرحلة الواحدة trip.`}]});
+
+add(9,{st:2,i:'🙂',t:'أنا وأنت: am, is, are',s:[
+{k:'be',n:'🧩 كوّن جملة',h:'كوّن جملة',p:'في العربية نقول «أنا سعيد» بلا فعل. في الإنكليزية لا بد من فعل بين الاسم والوصف: <span lang="en">am</span> أو <span lang="en">is</span> أو <span lang="en">are</span>. اختر وشاهد.',q:`اختر الكلمة المناسبة للفراغ.|She ___ tired.|is|am|are|be|مع he وshe وit نستعمل is.
+اختر الكلمة المناسبة للفراغ.|They ___ at home.|are|is|am|be|مع you وwe وthey نستعمل are.
+اختر الكلمة المناسبة للفراغ.|I ___ ready.|am|is|are|be|مع I نستعمل am فقط.
+كيف تسأل: «هل أنت جاهز؟»||Are you ready?|You are ready.|Is you ready?|Do you ready?|في السؤال يأتي الفعل قبل الفاعل.
+أي جملة صحيحة؟||He is happy.|He happy.|He are happy.|He am happy.|لا تكتمل الجملة الإنكليزية بلا فعل.
+ما الشكل القصير من They are not؟||They aren't|They amn't|They don't|They isn't|`},
+{k:'cards',n:'👤 الضمائر',h:'الضمائر',p:'الضمير يحل محل الاسم. وفي الإنكليزية لا نحذفه من أول الجملة كما نفعل في العربية.',c:[['للأشخاص','كلمة <span lang="en">you</span> للمفرد والجمع، وللمذكر والمؤنث.','I|أنا\nyou|أنت، أنتم\nhe|هو\nshe|هي'],['للأشياء والجمع','نستعمل <span lang="en">it</span> للشيء والحيوان والطقس، لا <span lang="en">he</span> أو <span lang="en">she</span>.','it|هو أو هي لغير الإنسان\nwe|نحن\nthey|هم، هن، هي للأشياء'],['لا تكرر الفاعل','اختر الاسم أو الضمير، لا الاثنين معًا.','My brother is tall.|أخي طويل.\nHe is tall.|هو طويل.']],q:`أي جملة صحيحة؟||My brother is tall.|My brother he is tall.|My brother tall.|Is tall my brother.|لا نضع الضمير بعد الاسم مباشرة.
+أي ضمير نستعمله للطقس؟|___ is cold today.|It|He|She|They|الطقس نشير إليه بـ it.`},
+{k:'cards',n:'❓ أسئلة أساسية',h:'كلمات السؤال',p:'كلمة السؤال تأتي أولًا، ثم الفعل، ثم الفاعل.',c:[['من وماذا؟','','Who is he?|من هو؟\nWhat is this?|ما هذا؟'],['أين ومتى؟','','Where are you from?|من أين أنت؟\nWhen is the meeting?|متى الاجتماع؟'],['كيف ولماذا؟','','How are you?|كيف حالك؟\nWhy are you late?|لماذا أنت متأخر؟\nHow old are you?|كم عمرك؟']],q:`كيف تسأل عن العمر؟||How old are you?|How many years you?|What old are you?|How age are you?|والجواب: I am twenty.
+كيف تقول «عمري عشرون سنة»؟||I am twenty.|I have twenty.|I have twenty years.|My old is twenty.|نستعمل am للعمر، لا have.
+اختر الكلمة المناسبة للفراغ.|___ are you from? I am from Iraq.|Where|Who|When|Why|`},
+{k:'order',n:'🔀 رتّب الجملة',h:'رتّب الجملة',p:'اضغط على الكلمات بالترتيب الصحيح.',items:`I am from Baghdad.|أنا من بغداد.
+Are you ready now?|هل أنت جاهز الآن؟
+She is not at home.|هي ليست في البيت.
+Where is my phone?|أين هاتفي؟
+We are very happy today.|نحن سعداء جدًا اليوم.`}]});
+add(10,{st:2,i:'🔁',t:'المضارع: كل يوم والآن',s:[
+{k:'verbs',t:['ps','pc'],n:'🧩 آلة الجمل',h:'آلة الجمل',p:'المضارع في الإنكليزية نوعان: واحد لما تفعله عادةً، وواحد لما تفعله الآن. غيّر الاختيارات وقارن بينهما.',q:`اختر الكلمة المناسبة للفراغ.|He ___ tea every day.|drinks|drink|drinking|is drink|مع he وshe وit نضيف s إلى الفعل.
+اختر الكلمة المناسبة للفراغ.|They ___ football now.|are playing|plays|play|is playing|كلمة now تدل على ما يحدث الآن.
+اختر الكلمة المناسبة للفراغ.|She ___ not read the news.|does|do|is|are|مع she نستعمل does not، والفعل بعدها بلا s.
+اختر الكلمة المناسبة للفراغ.|___ you study English?|Do|Does|Are|Is|نبدأ السؤال بـ Do مع you.
+أي جملة صحيحة؟||She does not drink tea.|She does not drinks tea.|She do not drink tea.|She not drink tea.|بعد does يعود الفعل إلى شكله الأصلي.
+أي جملة صحيحة؟||I am studying now.|I studying now.|I am study now.|I studies now.|المستمر يحتاج إلى am أو is أو are قبل الفعل.`},
+{k:'cards',n:'✍️ كتابة s وing',h:'كيف نضيف s وing؟',p:'معظم الأفعال نضيف إليها الحرف كما هو، وبعضها يتغير قليلًا.',c:[['إضافة es','بعد <span lang="en">sh, ch, s, x, o</span>.','watch → watches|يشاهد\ngo → goes|يذهب'],['من y إلى ies','عندما يكون قبلها حرف ساكن.','study → studies|يدرس\nplay → plays|يلعب، قبلها حرف علة فلا تتغير'],['قبل ing','نحذف <span lang="en">e</span> الأخيرة، ونكرر الحرف في كلمات قصيرة.','write → writing|يكتب\nrun → running|يركض']],q:`ما الكتابة الصحيحة؟|He (study) English.|studies|studys|studyes|studyies|تتحول y إلى ies لأن قبلها حرفًا ساكنًا.
+ما الكتابة الصحيحة؟|She is (write) a letter.|writing|writeing|writting|writes|نحذف e قبل ing.
+ما الكتابة الصحيحة؟|He (go) to work.|goes|gos|goies|going|بعد o نضيف es.`},
+{k:'table',n:'📊 كم مرة؟',h:'كم مرة؟',p:'هذه الكلمات تأتي قبل الفعل الرئيسي، وبعد <span lang="en">am</span> و<span lang="en">is</span> و<span lang="en">are</span>. وهي مرتبة من الأكثر إلى الأقل.',r:[['always','I always drink tea.','أشرب الشاي دائمًا.'],['usually','I usually walk to work.','أمشي إلى العمل عادةً.'],['often','I often read at night.','أقرأ كثيرًا في الليل.'],['sometimes','I sometimes cook.','أطبخ أحيانًا.'],['rarely','I rarely watch TV.','نادرًا ما أشاهد التلفاز.'],['never','I never drink coffee.','لا أشرب القهوة أبدًا.']],q:`أي جملة صحيحة؟||I always drink tea.|I drink always tea.|Always I tea drink.|I am always drink tea.|كلمة always تأتي قبل الفعل الرئيسي.
+أي جملة صحيحة؟||She is never late.|She never is late.|She is late never.|Never she is late.|كلمة never تأتي بعد is.
+ما معنى rarely؟||نادرًا|دائمًا|أحيانًا|عادةً|`},
+{k:'cards',n:'🧠 أفعال لا تستمر',h:'أفعال لا تأخذ ing عادةً',p:'أفعال الشعور والمعرفة نقولها بالمضارع البسيط، حتى لو كنا نقصد الآن.',c:[['المعرفة','','I know him.|أعرفه.\nI understand now.|أفهم الآن.'],['الرغبة والحب','','I want some water.|أريد بعض الماء.\nI like this song.|تعجبني هذه الأغنية.'],['الحاجة والملك','','I need help.|أحتاج إلى مساعدة.\nI have a car.|عندي سيارة.']],q:`أي جملة صحيحة؟||I want tea now.|I am wanting tea now.|I wanting tea now.|I am want tea now.|الفعل want لا يأخذ ing عادةً.`},
+{k:'order',n:'🔀 رتّب الجملة',h:'رتّب الجملة',p:'اضغط على الكلمات بالترتيب الصحيح.',items:`He does not eat meat.|هو لا يأكل اللحم.
+What are you doing now?|ماذا تفعل الآن؟
+My sister works in a bank.|تعمل أختي في مصرف.
+Do you speak English?|هل تتكلم الإنكليزية؟
+They are waiting for the bus.|ينتظرون الحافلة.`}]});
+add(11,{st:2,i:'⏪',t:'الماضي: ما حدث أمس',s:[
+{k:'verbs',t:['pa'],n:'🧩 آلة الجمل',h:'آلة الجمل',p:'في الماضي شكل الفعل واحد مع كل الضمائر. وفي النفي والسؤال نستعمل <span lang="en">did</span>، ويعود الفعل إلى شكله الأصلي.',q:`اختر الكلمة المناسبة للفراغ.|We ___ football yesterday.|played|play|plays|playing|كلمة yesterday تدل على الماضي.
+اختر الكلمة المناسبة للفراغ.|She did not ___ TV.|watch|watched|watches|watching|بعد did يعود الفعل إلى شكله الأصلي.
+اختر الكلمة المناسبة للفراغ.|___ they study last night?|Did|Do|Was|Are|السؤال عن الماضي يبدأ بـ Did.
+أي جملة صحيحة؟||Did you see him?|Did you saw him?|Do you saw him?|You did saw him?|لا نجمع did مع فعل ماضٍ.`},
+{k:'table',n:'📋 أفعال تتغير',h:'أفعال شائعة تتغير في الماضي',p:'معظم الأفعال نضيف إليها <span lang="en">ed</span>، مثل <span lang="en">worked</span>. لكن أكثر الأفعال استعمالًا لها شكل خاص يُحفظ. اضغط لتسمع.',r:[['go','went','ذهب'],['come','came','جاء'],['see','saw','رأى'],['eat','ate','أكل'],['have','had','كان عنده'],['do','did','فعل'],['say','said','قال، ويُلفظ «سِد»'],['get','got','حصل على'],['take','took','أخذ'],['give','gave','أعطى'],['buy','bought','اشترى'],['make','made','صنع'],['write','wrote','كتب'],['speak','spoke','تكلم'],['leave','left','غادر'],['think','thought','فكّر']],q:`ما ماضي هذا الفعل؟|go|went|goed|gone|going|
+ما ماضي هذا الفعل؟|buy|bought|buyed|brought|boat|أما brought فهو ماضي bring.
+ما ماضي هذا الفعل؟|take|took|taked|taken|token|
+ما ماضي هذا الفعل؟|leave|left|leaved|lived|leaf|أما lived فهو ماضي live.
+ما ماضي هذا الفعل؟|see|saw|seed|seen|sew|
+اختر الكلمة المناسبة للفراغ.|I ___ a letter last week.|wrote|write|written|writed|`},
+{k:'be',past:1,n:'🕰️ كنت وكانت',h:'كنت، كان، كانت',p:'ماضي <span lang="en">am</span> و<span lang="en">is</span> هو <span lang="en">was</span>، وماضي <span lang="en">are</span> هو <span lang="en">were</span>. ولا نستعمل معهما <span lang="en">did</span>.',q:`اختر الكلمة المناسبة للفراغ.|They ___ at home last night.|were|was|are|did|مع they نستعمل were.
+اختر الكلمة المناسبة للفراغ.|I ___ very tired yesterday.|was|were|am|did|مع I نستعمل was.
+كيف تسأل: «هل كنت في البيت؟»||Were you at home?|Did you at home?|Was you at home?|Did you were at home?|لا نستعمل did مع was وwere.`},
+{k:'cards',n:'🔊 لفظ ed',h:'ثلاثة أصوات لـ ed',p:'نكتبها دائمًا <span lang="en">ed</span>، لكن صوتها يتغير بحسب ما قبلها.',c:[['صوت t','بعد أصوات مثل <span lang="en">k, p, s, sh, ch</span>.','worked|عمل\nwatched|شاهد'],['صوت d','بعد الأصوات التي تهتز معها الحنجرة وحروف العلة.','played|لعب\nopened|فتح'],['صوت «إد»','بعد <span lang="en">t</span> و<span lang="en">d</span> فقط.','wanted|أراد\nneeded|احتاج']],q:`في أي كلمة نلفظ ed مقطعًا كاملًا؟||wanted|worked|played|watched|نلفظها «إد» بعد t وd فقط.`},
+{k:'cards',n:'📆 متى حدث؟',h:'متى حدث؟',p:'هذه الكلمات تخبر السامع بأنك تتكلم عن الماضي.',c:[['last','بلا <span lang="en">the</span> وبلا حرف جر.','last night|الليلة الماضية\nlast week|الأسبوع الماضي'],['ago','تأتي بعد المدة، لا قبلها كما في العربية.','two days ago|قبل يومين\na year ago|قبل سنة'],['when','لحدثين في الماضي.','I was asleep when you called.|كنت نائمًا عندما اتصلت.']],q:`كيف تقول «قبل يومين»؟||two days ago|ago two days|before two days|last two days|كلمة ago تأتي بعد المدة.`},
+{k:'order',n:'🔀 رتّب الجملة',h:'رتّب الجملة',p:'اضغط على الكلمات بالترتيب الصحيح.',items:`We went to Basra last summer.|ذهبنا إلى البصرة الصيف الماضي.
+Did you sleep well?|هل نمت جيدًا؟
+I did not see your message.|لم أر رسالتك.
+She bought a new phone.|اشترت هاتفًا جديدًا.
+Where were you this morning?|أين كنت هذا الصباح؟`}]});
+add(12,{st:2,i:'⏩',t:'المستقبل والقدرة والنصيحة',s:[
+{k:'verbs',t:['wi','go'],n:'🧩 آلة الجمل',h:'آلة الجمل',p:'للمستقبل طريقتان شائعتان. <span lang="en">will</span> لقرار تتخذه الآن أو توقع أو وعد، و<span lang="en">going to</span> لخطة قررتها من قبل.',q:`رنّ الهاتف وقررت الآن أن تجيب. ماذا تقول؟||I will answer it.|I answered it.|I am going to answered it.|I answer it yesterday.|القرار في اللحظة نفسها نقوله بـ will.
+اختر الكلمة المناسبة للفراغ.|We are ___ to travel next month.|going|go|will|gone|
+اختر الكلمة المناسبة للفراغ.|She will ___ you tomorrow.|call|calls|calling|to call|بعد will يأتي الفعل بشكله الأصلي.
+ما الشكل القصير من will not؟||won't|willn't|don't|wasn't|`},
+{k:'cards',n:'💪 أستطيع ويجب',h:'أستطيع، يجب، من الأفضل',p:'بعد هذه الكلمات يأتي الفعل بشكله الأصلي، بلا <span lang="en">to</span> وبلا <span lang="en">s</span>.',c:[['can','للقدرة والإذن. ونفيها <span lang="en">can\'t</span>.','I can swim.|أستطيع السباحة.\nCan I sit here?|هل يمكنني الجلوس هنا؟'],['could','ماضي <span lang="en">can</span>، وهي أيضًا طلب أكثر تهذيبًا.','I could not sleep.|لم أستطع النوم.\nCould you help me?|هل يمكنك مساعدتي؟'],['should','للنصيحة.','You should rest.|من الأفضل أن ترتاح.\nYou should not smoke.|من الأفضل ألا تدخن.'],['must / have to','لما هو ضروري.','You must stop here.|يجب أن تقف هنا.\nI have to work today.|عليّ أن أعمل اليوم.'],['must not / do not have to','الأولى ممنوع، والثانية غير ضروري. والفرق كبير.','You must not park here.|ممنوع أن توقف سيارتك هنا.\nYou do not have to come.|لست مضطرًا إلى المجيء.'],['may / might','لما قد يحدث.','It may rain today.|قد تمطر اليوم.\nI might be late.|قد أتأخر.']],q:`أي جملة صحيحة؟||She can swim.|She cans swim.|She can swims.|She can to swim.|لا نضيف s ولا to مع can.
+صديقك مريض. ما النصيحة المناسبة؟||You should see a doctor.|You should to see a doctor.|You must not see a doctor.|You can saw a doctor.|بعد should يأتي الفعل بلا to.
+ما معنى You do not have to pay؟||لست مضطرًا إلى الدفع|ممنوع أن تدفع|يجب أن تدفع|لا تستطيع الدفع|أما «ممنوع» فهي must not.
+ما الطلب الأكثر تهذيبًا؟||Could you help me?|Help me.|You help me.|I want help now.|
+اختر الكلمة المناسبة للفراغ.|Take a coat. It ___ rain.|might|must not|cannot|did|نستعمل might لما قد يحدث.`},
+{k:'dialog',n:'💬 خطة لنهاية الأسبوع',h:'خطة لنهاية الأسبوع',p:'لاحظ متى يستعمل كل شخص <span lang="en">going to</span>، ومتى يستعمل <span lang="en">will</span>.',who:['ليلى','أنت'],lines:`A|What are you going to do this weekend?|ماذا تنوي أن تفعل في نهاية هذا الأسبوع؟
+B|I am going to visit my uncle. What about you?|أنوي أن أزور عمي. وأنتِ؟
+A|I have to study. I have an exam on Sunday.|عليّ أن أدرس. عندي امتحان يوم الأحد.
+B|You should take a break. We might go to the park.|من الأفضل أن تأخذي استراحة. قد نذهب إلى الحديقة العامة.
+A|That sounds nice. I will call you on Friday.|فكرة جميلة. سأتصل بك يوم الجمعة.
+B|Great. I will wait for your call.|رائع. سأنتظر اتصالك.`,q:`اختر الكلمة المناسبة للفراغ.|I have ___ study tonight.|to|for|at|a|نقول have to قبل الفعل.`},
+{k:'order',n:'🔀 رتّب الجملة',h:'رتّب الجملة',p:'اضغط على الكلمات بالترتيب الصحيح.',items:`I will call you tomorrow.|سأتصل بك غدًا.
+You should drink more water.|من الأفضل أن تشرب ماءً أكثر.
+We are going to buy a house.|ننوي أن نشتري بيتًا.
+Can you speak more slowly?|هل يمكنك أن تتكلم أبطأ؟
+He does not have to work today.|ليس مضطرًا إلى العمل اليوم.`}]});
+add(13,{st:2,i:'✅',t:'المضارع التام',s:[
+{k:'verbs',t:['pf','pa'],n:'🧩 آلة الجمل',h:'آلة الجمل',p:'المضارع التام يربط الماضي بالحاضر: الشيء حدث، والمهم نتيجته الآن. نكوّنه من <span lang="en">have</span> أو <span lang="en">has</span> ثم الشكل الثالث للفعل. قارنه بالماضي البسيط.',q:`اختر الكلمة المناسبة للفراغ.|She ___ already read the news.|has|have|is|did|مع he وshe وit نستعمل has.
+اختر الكلمة المناسبة للفراغ.|I have not ___ tea yet.|drunk|drank|drink|drinking|بعد have يأتي الشكل الثالث: drink, drank, drunk.
+اختر الكلمة المناسبة للفراغ.|We ___ football yesterday.|played|have played|has played|play|مع وقت انتهى مثل yesterday نستعمل الماضي البسيط.
+أي جملة صحيحة؟||I saw him last week.|I have seen him last week.|I have saw him last week.|I seen him last week.|عبارة last week وقت انتهى، فلا نستعمل معها المضارع التام.`},
+{k:'table',n:'📋 الشكل الثالث',h:'الشكل الثالث للفعل',p:'في الأفعال المنتظمة هو نفسه الماضي: <span lang="en">worked, worked</span>. وهذه أفعال يختلف فيها. تجد هنا الماضي أولًا، ثم الشكل الثالث في جملة.',r:[['went','I have gone home.','ذهبت إلى البيت.'],['saw','I have seen this film.','رأيت هذا الفيلم.'],['ate','I have eaten.','أكلت.'],['did','I have done my work.','أنجزت عملي.'],['took','I have taken my medicine.','تناولت دوائي.'],['wrote','I have written to her.','كتبت إليها.'],['gave','I have given him the key.','أعطيته المفتاح.'],['spoke','I have spoken to the doctor.','تكلمت مع الطبيب.'],['broke','I have broken a glass.','كسرت كوبًا.'],['forgot','I have forgotten his name.','نسيت اسمه.'],['was','I have been busy.','كنت مشغولًا، وما زلت.'],['bought','I have bought a car.','اشتريت سيارة.']],q:`ما الشكل الثالث لهذا الفعل؟|see, saw, ...|seen|saw|sawn|seeing|
+ما الشكل الثالث لهذا الفعل؟|write, wrote, ...|written|wrote|writed|writing|
+ما الشكل الثالث لهذا الفعل؟|eat, ate, ...|eaten|ate|eated|eating|
+ما الشكل الثالث لهذا الفعل؟|be, was, ...|been|being|were|am|`},
+{k:'cards',n:'⏳ كلمات ترافقه',h:'كلمات ترافق المضارع التام',p:'هذه الكلمات علامة جيدة تدلك على الزمن المناسب.',c:[['ever / never','للتجربة في حياتك كلها.','Have you ever been to Erbil?|هل زرت أربيل من قبل؟\nI have never seen snow.|لم أر الثلج في حياتي.'],['for / since','<span lang="en">for</span> مع المدة، و<span lang="en">since</span> مع نقطة البداية.','I have lived here for ten years.|أسكن هنا منذ عشر سنوات.\nI have lived here since 2016.|أسكن هنا منذ سنة 2016.'],['just / already / yet','<span lang="en">yet</span> تأتي في آخر النفي والسؤال.','He has just left.|غادر قبل لحظات.\nHave you finished yet?|هل انتهيت؟']],q:`اختر الكلمة المناسبة للفراغ.|I have worked here ___ 2020.|since|for|from|ago|مع نقطة البداية نستعمل since.
+اختر الكلمة المناسبة للفراغ.|She has lived here ___ five years.|for|since|ago|at|مع المدة نستعمل for.
+اختر الكلمة المناسبة للفراغ.|Have you ___ eaten sushi?|ever|never|yet|ago|كلمة ever للسؤال عن التجربة.
+اختر الكلمة المناسبة للفراغ.|I have not finished ___.|yet|already|just|ever|كلمة yet تأتي في آخر جملة النفي.`},
+{k:'cards',n:'🚪 gone أم been؟',h:'gone أم been؟',p:'كلتاهما عن الذهاب إلى مكان، لكن الفرق مهم.',c:[['ذهب ولم يعد','ما زال هناك.','He has gone to Basra.|ذهب إلى البصرة وهو هناك.'],['زار وعاد','هي تجربة سابقة.','He has been to Basra.|زار البصرة من قبل.']],q:`سافر أخوك إلى أربيل وهو هناك الآن. ماذا تقول؟||He has gone to Erbil.|He has been to Erbil.|He has go to Erbil.|He goes to Erbil yesterday.|كلمة gone تعني أنه لم يعد بعد.`},
+{k:'order',n:'🔀 رتّب الجملة',h:'رتّب الجملة',p:'اضغط على الكلمات بالترتيب الصحيح.',items:`I have never been to London.|لم أزر لندن من قبل.
+Have you finished your work yet?|هل أنهيت عملك؟
+She has just sent the email.|أرسلت البريد قبل لحظات.
+We have known him for years.|نعرفه منذ سنوات.`}]});
+add(14,{st:2,i:'🔗',t:'الجمل الطويلة',s:[
+{k:'table',n:'🔗 كلمات الربط',h:'كلمات الربط',p:'بهذه الكلمات تصنع من جملتين قصيرتين جملة واحدة. اضغط لتسمع.',r:[['and','I called and he answered.','اتصلت فأجاب.'],['but','It is old but strong.','إنه قديم لكنه قوي.'],['because','I stayed because it was raining.','بقيت لأنها كانت تمطر.'],['so','It was raining, so I stayed.','كانت تمطر، لذلك بقيت.'],['although','Although it was late, we walked.','مشينا مع أن الوقت كان متأخرًا.'],['when','Call me when you arrive.','اتصل بي عندما تصل.'],['before','Wash your hands before you eat.','اغسل يديك قبل أن تأكل.'],['while','He read while I cooked.','كان يقرأ بينما كنت أطبخ.'],['unless','We will go unless it rains.','سنذهب إلا إذا أمطرت.']],q:`اختر الكلمة المناسبة للفراغ.|I am tired ___ I worked all day.|because|so|but|although|نستعمل because قبل السبب.
+اختر الكلمة المناسبة للفراغ.|I was sick, ___ I did not go.|so|because|although|unless|نستعمل so قبل النتيجة.
+اختر الكلمة المناسبة للفراغ.|___ he is rich, he is not happy.|Although|Because|So|Unless|نستعمل although عندما تكون النتيجة عكس المتوقع.
+أي جملة صحيحة؟||Although it was cold, we went out.|Although it was cold, but we went out.|But it was cold, although we went out.|Although was cold we went out.|لا نجمع although مع but.`},
+{k:'cards',n:'🔀 جمل if',h:'إذا ولو',p:'شكل الفعل يخبرنا هل الأمر ممكن أم خيال.',c:[['حقيقة دائمة','المضارع في الجزأين.','If you heat ice, it melts.|إذا سخّنت الثلج ذاب.'],['ممكن في المستقبل','المضارع بعد <span lang="en">if</span>، و<span lang="en">will</span> في الجزء الآخر.','If it rains, I will stay home.|إذا أمطرت فسأبقى في البيت.'],['خيال الآن','الماضي بعد <span lang="en">if</span>، و<span lang="en">would</span> في الجزء الآخر.','If I had a million dollars, I would travel.|لو كان عندي مليون دولار لسافرت.\nIf I were you, I would wait.|لو كنت مكانك لانتظرت.'],['فات وقته','<span lang="en">had</span> مع الشكل الثالث، ثم <span lang="en">would have</span>.','If I had studied, I would have passed.|لو درست لنجحت.']],q:`اختر الكلمة المناسبة للفراغ.|If it rains, we ___ at home.|will stay|stayed|would stayed|staying|
+اختر الكلمة المناسبة للفراغ.|If I ___ time, I will help you.|have|will have|had have|having|لا نضع will بعد if في هذا النوع.
+اختر الكلمة المناسبة للفراغ.|If I ___ you, I would say yes.|were|am|will be|been|للخيال نقول If I were you.
+ما معنى If I had studied, I would have passed؟||لم أدرس ولم أنجح|درست ونجحت|سأدرس غدًا|أدرس الآن|الجملة عن شيء فات ولم يحدث.`},
+{k:'cards',n:'👤 الذي والتي',h:'الذي والتي',p:'هذه الكلمات تضيف معلومة عن الشخص أو الشيء.',c:[['who','للأشخاص.','the man who called me|الرجل الذي اتصل بي'],['which / that','للأشياء. وتُستعمل <span lang="en">that</span> للأشخاص أيضًا.','the car which I bought|السيارة التي اشتريتها\nthe book that I read|الكتاب الذي قرأته'],['where','للأماكن.','the house where I grew up|البيت الذي نشأت فيه'],['لا تكرر الضمير','في العربية نقول «اشتريتها». في الإنكليزية نحذف هذا الضمير.','the car that I bought|لا نقول: the car that I bought it']],q:`اختر الكلمة المناسبة للفراغ.|The woman ___ lives here is a doctor.|who|which|where|what|للأشخاص نستعمل who.
+أي عبارة صحيحة؟||the book that I bought|the book that I bought it|the book who I bought|the book where I bought it|لا نكرر الضمير it.
+اختر الكلمة المناسبة للفراغ.|This is the school ___ I studied.|where|which|who|what|للمكان نستعمل where.`},
+{k:'cards',n:'🔄 المبني للمجهول',h:'المبني للمجهول',p:'نستعمله عندما يكون الشيء أهم ممن فعله. نكوّنه من <span lang="en">be</span> والشكل الثالث للفعل.',c:[['الحاضر','','English is spoken here.|يُتكلم بالإنكليزية هنا.'],['الماضي','','The bridge was built in 1950.|بُني الجسر سنة 1950.'],['ذكر الفاعل','نذكره بعد <span lang="en">by</span> إذا كان مهمًا.','The window was broken by the wind.|كسرت الريح النافذة.']],q:`اختر الكلمة المناسبة للفراغ.|The house ___ built in 1990.|was|did|has|were|البيت مفرد، والزمن ماضٍ.
+اختر الكلمة المناسبة للفراغ.|The letter was ___ by my father.|written|wrote|writing|write|المبني للمجهول يحتاج إلى الشكل الثالث.`},
+{k:'order',n:'🔀 رتّب الجملة',h:'رتّب الجملة',p:'اضغط على الكلمات بالترتيب الصحيح.',items:`If I were you, I would wait.|لو كنت مكانك لانتظرت.
+The man who called is my uncle.|الرجل الذي اتصل هو عمي.
+This book was written by a doctor.|كتب هذا الكتاب طبيب.
+Although he was tired, he continued.|استمر مع أنه كان متعبًا.`}]});
+
+add(15,{st:3,i:'🍽️',t:'في المطعم',s:[
+{k:'dialog',n:'💬 من الباب إلى الطلب',h:'من الباب إلى الطلب',p:'استمع إلى المحادثة، ثم اضغط على «تدرّب على دورك» وقل جملك قبل أن تراها.',who:['النادل','أنت'],lines:`A|Good evening. Do you have a reservation?|مساء الخير. هل لديك حجز؟
+B|No. A table for two, please.|لا. طاولة لشخصين من فضلك.
+A|This way, please. Here is the menu.|من هنا، تفضل. هذه قائمة الطعام.
+B|Thank you. What do you recommend?|شكرًا. بماذا تنصح؟
+A|The grilled fish is very good.|السمك المشوي جيد جدًا.
+B|I will have the fish, please. Does it come with rice?|سآخذ السمك من فضلك. هل يأتي معه رز؟
+A|Yes, it does. Anything to drink?|نعم. هل تريد شيئًا للشرب؟
+B|Just water, please.|ماء فقط من فضلك.`,q:`كيف تطلب طاولة لشخصين؟||A table for two, please.|Two tables, please.|A table to two, please.|I am two tables.|نقول for قبل عدد الأشخاص.
+سألك النادل: What would you like? ما الجواب المناسب؟||I will have the soup.|I am a soup.|I like the weather.|Yes, I would.|عبارة I will have شائعة جدًا عند الطلب.
+ما معنى Do you have a reservation?||هل لديك حجز؟|هل لديك طعام؟|هل تريد الحساب؟|هل أنت وحدك؟|`},
+{k:'dialog',n:'🧾 مشكلة ثم الحساب',h:'مشكلة ثم الحساب',p:'أحيانًا يصل الطلب خطأ. هكذا تقول ذلك بتهذيب.',who:['النادل','أنت'],lines:`B|Excuse me. I think there is a mistake.|عفوًا، أظن أن هناك خطأ.
+A|Oh, what is the problem?|ما المشكلة؟
+B|I ordered fish, but this is chicken.|طلبت سمكًا، لكن هذا دجاج.
+A|I am so sorry. I will change it right away.|أعتذر بشدة. سأبدّله حالًا.
+B|No problem. Thank you.|لا مشكلة. شكرًا.
+A|Was everything all right?|هل كان كل شيء على ما يرام؟
+B|Yes, it was delicious. Can we have the bill, please?|نعم، كان لذيذًا. هل يمكننا الحصول على الحساب من فضلك؟
+A|Of course. Cash or card?|بالطبع. نقدًا أم بالبطاقة؟
+B|Card, please.|بالبطاقة من فضلك.`,after:'في أمريكا يقولون <span lang="en">the check</span> بدل <span lang="en">the bill</span>.',q:`كيف تطلب الحساب؟||Can we have the bill, please?|Can we have the bell, please?|Give the money.|Where is the price?|وفي أمريكا يقولون the check.
+كيف تبدأ شكواك بتهذيب؟||I think there is a mistake.|You are wrong.|This is bad.|Take it.|عبارة I think تجعل الكلام ألطف.
+ما معنى right away؟||حالًا|على اليمين|بعيدًا|غدًا|`},
+{k:'cards',n:'⚠️ الحساسية والمكونات',h:'اسأل عن المكونات',p:'هذه الجمل مهمة إذا كنت لا تأكل شيئًا معينًا.',c:[['الحساسية','نستعمل <span lang="en">allergic to</span>.','I am allergic to nuts.|عندي حساسية من المكسرات.\nDoes this have milk in it?|هل يحتوي هذا على حليب؟'],['اللحم الحلال','','Is the meat halal?|هل اللحم حلال؟\nI do not eat pork.|لا آكل لحم الخنزير.\nNo alcohol, please.|بلا كحول من فضلك.'],['كما تحب','','not too spicy|ليس حارًا أكثر من اللازم\nwithout onions|بلا بصل\nwell done|مطبوخ جيدًا']],q:`اختر الكلمة المناسبة للفراغ.|I am allergic ___ eggs.|to|from|of|with|نقول allergic to.
+كيف تطلب الطعام بلا بصل؟||without onions, please|with onions, please|out onions, please|no have onions|`},
+{k:'table',n:'🎩 قلها بلطف',h:'قلها بلطف',p:'المعنى نفسه، لكن الجملة الثانية أكثر تهذيبًا. اضغط لتسمع.',r:[['I want water.','Could I have some water, please?','هل يمكنني الحصول على ماء؟'],['What?','Sorry, could you repeat that?','عفوًا، هل يمكنك أن تعيد؟'],['Bring the menu.','Could we see the menu, please?','هل يمكننا رؤية القائمة؟'],['This is cold.','I am afraid this is cold.','للأسف هذا بارد.']],q:`لم تفهم ما قاله النادل. ماذا تقول؟||Sorry, could you repeat that?|What you say?|Say again now.|I am repeat.|
+في هذه الجملة، ما معنى I am afraid؟|I am afraid this is cold.|للأسف|أنا خائف|أنا جائع|أنا متأكد|هي هنا مقدمة مهذبة لخبر غير جيد.`}]});
+add(16,{st:3,i:'🛫',t:'في المطار',s:[
+{k:'dialog',n:'🧳 تسليم الحقائب',h:'عند مكتب الخطوط',p:'أول محطة في المطار. استمع ثم خذ دور المسافر.',who:['الموظف','أنت'],lines:`A|Good morning. Passport and ticket, please.|صباح الخير. جواز السفر والتذكرة من فضلك.
+B|Here you are.|تفضل.
+A|How many bags are you checking in?|كم حقيبة تريد أن تسلّم؟
+B|One suitcase. This small bag is my hand luggage.|حقيبة سفر واحدة. وهذه الحقيبة الصغيرة سأحملها معي.
+A|Window or aisle?|بجانب النافذة أم الممر؟
+B|A window seat, please.|مقعد بجانب النافذة من فضلك.
+A|Your gate is B12. Boarding starts at ten.|بوابتك B12. يبدأ الصعود إلى الطائرة في العاشرة.
+B|Is the flight on time?|هل الرحلة في موعدها؟
+A|Yes, it is. Have a good flight.|نعم. رحلة موفقة.`,after:'كلمة <span lang="en">aisle</span> تُلفظ «آيل»، بلا <span lang="en">s</span>.',q:`ما معنى aisle seat؟||مقعد بجانب الممر|مقعد بجانب النافذة|مقعد في الخلف|مقعد محجوز|
+ما معنى hand luggage؟||حقيبة تحملها معك في الطائرة|حقيبة يد نسائية|حقيبة ضائعة|حقيبة ثقيلة|
+ماذا تقول عندما تعطي الموظف جواز سفرك؟||Here you are.|There are you.|Here are me.|Take you.|`},
+{k:'dialog',n:'🛂 ضابط الجوازات',h:'عند ضابط الجوازات',p:'أسئلة قصيرة تتكرر في معظم المطارات. أجب باختصار وبصدق.',who:['الضابط','أنت'],lines:`A|What is the purpose of your visit?|ما الغرض من زيارتك؟
+B|I am here on holiday.|جئت في إجازة.
+A|How long are you staying?|كم ستبقى؟
+B|For ten days.|عشرة أيام.
+A|Where are you staying?|أين ستقيم؟
+B|At a hotel in the city centre. Here is my booking.|في فندق وسط المدينة. وهذا حجزي.
+A|Do you have a return ticket?|هل لديك تذكرة عودة؟
+B|Yes. I fly back on the twentieth.|نعم. أعود في العشرين من الشهر.
+A|Thank you. Enjoy your stay.|شكرًا. إقامة سعيدة.`,q:`ما معنى What is the purpose of your visit?||ما الغرض من زيارتك؟|ما عنوانك؟|كم عمرك؟|متى تعود؟|
+سألك الضابط: How long are you staying? ما الجواب المناسب؟||For ten days.|I am tall.|At a hotel.|Ten years old.|السؤال عن المدة، لا عن المكان.
+اختر الكلمة المناسبة للفراغ.|I am here ___ holiday.|on|at|in|for a|نقول on holiday، و on business للعمل.`},
+{k:'words',n:'🪧 لافتات المطار',h:'لافتات المطار',p:'كلمات ستراها على اللوحات. اضغط لتعرف معناها.',w:`Departures|المغادرون|🛫|Go to Departures on the second floor.|اذهب إلى قسم المغادرين في الطابق الثاني.
+Arrivals|القادمون|🛬|I will meet you at Arrivals.|سألتقي بك عند القادمين.
+Baggage claim|استلام الحقائب|🧳|Baggage claim is downstairs.|استلام الحقائب في الطابق السفلي.
+Customs|الجمارك|🛃|We walked through customs.|مررنا بالجمارك.
+Exit|مخرج|🚪|The exit is on the right.|المخرج على اليمين.
+Delayed|متأخرة|⏳|The flight is delayed by two hours.|الرحلة متأخرة ساعتين.
+Cancelled|ملغاة|❌|Our flight was cancelled.|أُلغيت رحلتنا.
+Toilets|دورات المياه|🚻|Where are the toilets?|أين دورات المياه؟`},
+{k:'cards',n:'🆘 عند المشكلات',h:'إذا حدثت مشكلة',p:'جمل قصيرة تنقذك في موقف صعب.',c:[['حقيبة ضائعة','','My suitcase did not arrive.|حقيبتي لم تصل.\nIt is black with a red strap.|إنها سوداء وعليها شريط أحمر.'],['رحلة فائتة','','I missed my flight.|فاتتني رحلتي.\nWhen is the next flight?|متى الرحلة التالية؟'],['لم تفهم','','Could you speak more slowly, please?|هل يمكنك أن تتكلم أبطأ من فضلك؟\nIs there anyone who speaks Arabic?|هل يوجد أحد يتكلم العربية؟']],q:`فاتتك الطائرة. ماذا تقول؟||I missed my flight.|I lost my flight.|I miss you flight.|My flight is lost me.|نقول miss a flight، لا lose a flight.
+اختر الكلمة المناسبة للفراغ.|My suitcase did not ___.|arrive|arrived|arrives|arriving|بعد did not يأتي الفعل بشكله الأصلي.
+كيف تطلب من شخص أن يبطئ كلامه؟||Could you speak more slowly, please?|Could you speak more slow you?|Speak less me.|Do you slow?|`}]});
+add(17,{st:3,i:'🩺',t:'عند الطبيب',s:[
+{k:'words',n:'🧍 أجزاء الجسم',h:'أجزاء الجسم',p:'هذه الكلمات تساعدك على أن تخبر الطبيب أين الألم.',w:`eye|عين|👁️|My left eye is red.|عيني اليسرى حمراء.
+ear|أذن|👂|I have a pain in my ear.|عندي ألم في أذني.
+nose|أنف|👃|My nose is blocked.|أنفي مسدود.
+tooth|سن|🦷|This tooth hurts.|هذا السن يؤلمني.
+hand|يد|✋|I cut my hand.|جرحت يدي.
+arm|ذراع|💪|I cannot move my arm.|لا أستطيع تحريك ذراعي.
+leg|ساق|🦵|My leg is broken.|ساقي مكسورة.
+foot|قدم|🦶|My foot hurts when I walk.|تؤلمني قدمي عندما أمشي.
+heart|قلب|🫀|My heart is beating fast.|قلبي ينبض بسرعة.
+lungs|الرئتان|🫁|Smoking damages the lungs.|التدخين يضر الرئتين.
+bone|عظم|🦴|The bone is not broken.|العظم غير مكسور.
+brain|دماغ|🧠|Sleep is good for the brain.|النوم مفيد للدماغ.`,after:'جمع <span lang="en">tooth</span> هو <span lang="en">teeth</span>، وجمع <span lang="en">foot</span> هو <span lang="en">feet</span>.',q:`ما جمع tooth؟||teeth|tooths|teeths|toothes|ومثلها foot وجمعها feet.`},
+{k:'dialog',n:'💬 في العيادة',h:'في العيادة',p:'استمع ثم خذ دور المريض. هذه المحادثة لتعلم اللغة، وليست نصيحة طبية.',who:['الطبيب','أنت'],lines:`A|What seems to be the problem?|ما المشكلة؟
+B|I have a headache and a fever.|عندي صداع وحمّى.
+A|How long have you had them?|منذ متى؟
+B|For three days.|منذ ثلاثة أيام.
+A|Are you taking any medicine?|هل تتناول أي دواء؟
+B|No. But I am allergic to penicillin.|لا. لكن عندي حساسية من البنسلين.
+A|Thank you for telling me. Open your mouth, please.|شكرًا لأنك أخبرتني. افتح فمك من فضلك.
+B|Is it serious?|هل الأمر خطير؟
+A|No. Take this medicine twice a day after food.|لا. تناول هذا الدواء مرتين في اليوم بعد الطعام.
+B|Should I come back?|هل أعود إليك؟
+A|Yes, if you do not feel better in three days.|نعم، إذا لم تتحسن خلال ثلاثة أيام.`,q:`ما معنى twice a day؟||مرتين في اليوم|كل يومين|مرة في اليوم|يومان|once مرة، وtwice مرتان، ثم three times.
+سألك الطبيب: How long have you had it? ما الجواب؟||For three days.|Three o'clock.|It is long.|In my head.|السؤال عن المدة منذ بداية الألم.
+كيف تخبر الطبيب بأن عندك حساسية؟||I am allergic to penicillin.|I am penicillin.|I hate penicillin.|I have penicillin.|`},
+{k:'cards',n:'🤒 صف ما تشعر به',h:'صف ما تشعر به',p:'ثلاث طرق بسيطة تكفي لوصف معظم الآلام.',c:[['I have a...','للمرض والعَرَض.','I have a cold.|عندي زكام.\nI have a cough.|عندي سعال.\nI have a stomach ache.|عندي ألم في البطن.'],['My ... hurts','للمكان الذي يؤلمك.','My back hurts.|ظهري يؤلمني.\nMy knees hurt.|ركبتاي تؤلمانني.'],['I feel...','للإحساس العام.','I feel dizzy.|أشعر بدوار.\nI feel sick.|أشعر بغثيان.\nI feel better.|أشعر بتحسن.'],['للطوارئ','رقم الطوارئ يختلف من بلد إلى آخر، فاعرفه قبل أن تسافر.','Call an ambulance!|اتصل بالإسعاف!\nI need a doctor.|أحتاج إلى طبيب.\nHe cannot breathe.|لا يستطيع التنفس.']],q:`اختر الكلمة المناسبة للفراغ.|My back ___.|hurts|hurt|is hurt me|pain|الظهر مفرد، فنضيف s.
+أي جملة صحيحة؟||I have a headache.|I have headache me.|My head is ache.|I am headache.|
+ما معنى I feel dizzy؟||أشعر بدوار|أشعر بالبرد|أشعر بالجوع|أشعر بتحسن|
+كيف تطلب الإسعاف؟||Call an ambulance!|Call a policy!|Call an umbrella!|Call the ambition!|`},
+{k:'dialog',n:'💊 في الصيدلية',h:'في الصيدلية',p:'محادثة قصيرة بعد زيارة الطبيب.',who:['الصيدلي','أنت'],lines:`B|Hello. I have a prescription.|مرحبًا. عندي وصفة طبية.
+A|Thank you. It will take five minutes.|شكرًا. ستستغرق خمس دقائق.
+B|How should I take it?|كيف أتناوله؟
+A|One tablet in the morning and one at night.|حبة في الصباح وحبة في الليل.
+B|Before or after food?|قبل الطعام أم بعده؟
+A|After food, with water.|بعد الطعام، مع الماء.
+B|Does it have any side effects?|هل له آثار جانبية؟
+A|It may make you sleepy, so do not drive.|قد يسبب لك النعاس، فلا تقد السيارة.`,q:`ما معنى prescription؟||وصفة طبية|وصل الشراء|وصفة طبخ|موعد|أما وصفة الطبخ فهي recipe، ووصل الشراء receipt.
+ما معنى side effects؟||آثار جانبية|جوانب الطريق|مواعيد|نتائج الفحص|`}]});
+add(18,{st:3,i:'🤝',t:'مقابلة العمل',s:[
+{k:'dialog',n:'💬 المقابلة',h:'المقابلة',p:'استمع إلى المقابلة كاملة، ثم خذ دور المتقدم. غيّر التفاصيل لتناسبك.',who:['المدير','أنت'],lines:`A|Thank you for coming. Please have a seat.|شكرًا لحضورك. تفضل بالجلوس.
+B|Thank you for inviting me.|شكرًا لدعوتي.
+A|Tell me about yourself.|حدثني عن نفسك.
+B|I am an accountant with five years of experience.|أنا محاسب عندي خبرة خمس سنوات.
+A|Why do you want to work here?|لماذا تريد أن تعمل هنا؟
+B|Your company is growing, and I want to grow with it.|شركتكم تنمو، وأريد أن أنمو معها.
+A|What is your greatest strength?|ما أقوى صفاتك؟
+B|I am organized, and I always meet deadlines.|أنا منظم، وألتزم دائمًا بالمواعيد النهائية.
+A|What is your weakness?|ما نقطة ضعفك؟
+B|I used to do everything alone. Now I ask for help.|كنت أفعل كل شيء وحدي. الآن أطلب المساعدة.
+A|When can you start?|متى يمكنك أن تبدأ؟
+B|I can start next month.|يمكنني أن أبدأ الشهر القادم.
+A|Do you have any questions?|هل لديك أسئلة؟
+B|Yes. What does a normal day look like?|نعم. كيف يكون يوم العمل العادي؟`,q:`قال لك المدير: Please have a seat. ماذا يقصد؟||تفضل بالجلوس|خذ الكرسي معك|قف من فضلك|اشترِ كرسيًا|
+ما معنى meet deadlines؟||ألتزم بالمواعيد النهائية|أقابل الناس|أموت من التعب|أحضر الاجتماعات|كلمة deadline هي آخر موعد لتسليم العمل.
+ما أفضل جواب عن Tell me about yourself؟||I am a nurse with three years of experience.|I am fine, thank you.|I do not know.|My brother is a nurse.|تحدث عن عملك وخبرتك باختصار.`},
+{k:'table',n:'📈 جمل أقوى',h:'جمل أقوى',p:'المعنى متقارب، لكن الجملة الثانية أوضح وأكثر مهنية. ولا تكتب إلا ما هو صحيح عنك.',r:[['I did sales.','I managed a team of six.','أدرت فريقًا من ستة أشخاص.'],['I am good.','I solve problems quickly.','أحل المشكلات بسرعة.'],['I know Excel.','I use Excel every day for reports.','أستعمل Excel كل يوم لإعداد التقارير.'],['I need money.','I am looking for a new challenge.','أبحث عن تحدٍّ جديد.']],q:`أي جملة أنسب للمقابلة؟||I solve problems quickly.|I am good, trust me.|I need money.|I do not like my boss.|اذكر ما تفعله، لا رأيك في نفسك فقط.
+اختر الكلمة المناسبة للفراغ.|I managed a team ___ six.|of|from|with|by|نقول a team of six.
+ما معنى a new challenge؟||تحدٍّ جديد|تغيير جديد|قناة جديدة|شيك جديد|`},
+{k:'cards',n:'🧠 نظّم جوابك',h:'أجب بمثال',p:'عندما يقول المدير <span lang="en">Tell me about a time when...</span> فهو يريد قصة قصيرة. قسّمها إلى أربع جمل.',c:[['الموقف','أين كنت؟ وما الذي حدث؟','Our system stopped on a busy day.|توقف نظامنا في يوم مزدحم.'],['مهمتك','ما المطلوب منك؟','I had to help the customers.|كان عليّ أن أساعد الزبائن.'],['ما فعلته','ابدأ بـ<span lang="en">I</span>، لا بـ<span lang="en">we</span>.','I wrote the orders on paper.|كتبت الطلبات على الورق.'],['النتيجة','اذكر رقمًا إن وجد.','We did not lose any orders.|لم نفقد أي طلب.']],q:`في جواب المثال، بأي ضمير تتحدث عما فعلته أنت؟||I|We|They|It|المدير يريد أن يعرف دورك أنت.
+ما آخر جزء في جواب المثال؟||النتيجة|الموقف|المهمة|السؤال|الترتيب: الموقف، المهمة، ما فعلته، النتيجة.`},
+{k:'order',n:'🔀 رتّب الجملة',h:'رتّب الجملة',p:'جمل جاهزة للمقابلة. اضغط على الكلمات بالترتيب الصحيح.',items:`I have three years of experience.|عندي خبرة ثلاث سنوات.
+I am looking for a new job.|أبحث عن وظيفة جديدة.
+When will I hear from you?|متى سأسمع منكم؟
+Thank you for your time today.|شكرًا على وقتكم اليوم.`,q:`اختر الكلمة المناسبة للفراغ.|I have three years ___ experience.|of|from|in the|with|نقول years of experience.
+اختر الكلمة المناسبة للفراغ.|I am looking ___ a new job.|for|after|at|on|نقول look for أي يبحث عن.
+سألك المدير: Do you have any questions? ما أفضل جواب؟||Yes. What does a normal day look like?|No, I want to go home.|Questions about what?|Yes, I am a question.|السؤال الجيد يدل على اهتمامك بالوظيفة.`},
+{k:'write',n:'✍️ عرّف نفسك',h:'عرّف نفسك',p:'اكتب تعريفًا قصيرًا بنفسك، ثم اقرأه بصوت عالٍ عدة مرات.',task:'اكتب من 40 إلى 60 كلمة جوابًا عن: Tell me about yourself.',tips:['ابدأ بعملك أو دراستك الآن.','اذكر خبرتك بجملة واحدة فيها رقم.','اختم بسبب اهتمامك بهذه الوظيفة.'],model:`I am a sales assistant with four years of experience in a busy shop. I help about fifty customers every day, and I also train new staff. My English is good, and I enjoy working with people. I am now looking for a job where I can lead a small team and learn more about management.`}]});
+
+add(19,{st:4,i:'📖',t:'قصص سهلة',s:[
+{k:'story',e:'🐈',title:'The Cat on the Roof',n:'🐈 القصة الأولى',h:'القصة الأولى',p:'جمل قصيرة بالمضارع. اقرأ أولًا، ثم استمع، ثم افتح الترجمة إذا احتجت إليها.',lines:`Noor has a small white cat.|عند نور قطة بيضاء صغيرة.
+Its name is Snow.|اسمها سنو.
+Every morning, Snow drinks milk in the kitchen.|كل صباح تشرب سنو الحليب في المطبخ.
+But today, Snow is not in the kitchen.|لكن سنو اليوم ليست في المطبخ.
+-
+Noor looks under the bed.|تنظر نور تحت السرير.
+She looks behind the sofa.|وتنظر خلف الأريكة.
+She looks in the garden.|وتنظر في الحديقة.
+No cat!|لا توجد قطة!
+-
+Then she hears a sound.|ثم تسمع صوتًا.
+Snow is on the roof, and she cannot come down.|سنو على السطح، ولا تستطيع النزول.
+Noor's father brings a ladder.|يُحضر والد نور سلّمًا.
+He goes up slowly and takes the cat.|يصعد ببطء ويأخذ القطة.
+Noor is happy, and Snow is hungry.|نور سعيدة، وسنو جائعة.`,q:`أين كانت القطة؟||on the roof|under the bed|behind the sofa|in the kitchen|
+من أنزل القطة؟||Noor's father|Noor|Noor's brother|Nobody|
+ما معنى ladder؟||سلّم|حليب|سطح|صوت|
+ما لون القطة؟||white|black|brown|gray|`},
+{k:'story',e:'🚌',title:'The Wrong Bus',n:'🚌 القصة الثانية',h:'القصة الثانية',p:'هذه القصة بالماضي. لاحظ الأفعال: <span lang="en">got, was, asked, laughed</span>.',lines:`Last Sunday, Karim got on a bus to work.|يوم الأحد الماضي صعد كريم إلى حافلة متجهة إلى العمل.
+He was tired, so he closed his eyes.|كان متعبًا، فأغمض عينيه.
+After thirty minutes, he opened them.|وبعد ثلاثين دقيقة فتحهما.
+He did not know the street.|لم يعرف الشارع.
+-
+"Excuse me," he asked the driver. "Where are we?"|سأل السائق: عفوًا، أين نحن؟
+"We are near the river," said the driver.|قال السائق: نحن قرب النهر.
+Karim was on the wrong bus!|كان كريم في الحافلة الخطأ!
+-
+He called his manager and said sorry.|اتصل بمديره واعتذر.
+His manager laughed.|ضحك مديره.
+"Do not worry," she said. "The office is closed today. It is a holiday!"|قالت: لا تقلق، المكتب مغلق اليوم. إنه يوم عطلة!
+So Karim bought some tea and sat by the river.|فاشترى كريم الشاي وجلس قرب النهر.
+It was the best morning of his week.|كان أجمل صباح في أسبوعه.`,q:`لماذا أغمض كريم عينيه؟||He was tired.|He was angry.|He was sick.|He was scared.|
+أين كان كريم عندما فتح عينيه؟||near the river|at the office|at home|at the station|
+لماذا ضحكت المديرة؟||The office was closed.|Karim told a joke.|The bus was red.|She was on the bus.|كان اليوم عطلة، فلا عمل فيه.
+ما ماضي buy في القصة؟|So Karim ___ some tea.|bought|buyed|buys|brought|`},
+{k:'words',n:'🔤 كلمات القصتين',h:'كلمات القصتين',p:'راجع هذه الكلمات قبل القراءة أو بعدها.',w:`roof|سطح|🏠|The bird is on the roof.|الطائر على السطح.
+ladder|سلّم|🪜|He needs a ladder.|يحتاج إلى سلّم.
+river|نهر|🏞️|We walked by the river.|مشينا قرب النهر.
+wrong|خطأ|❌|This is the wrong answer.|هذه الإجابة خطأ.
+closed|مغلق|🔒|The shop is closed today.|المتجر مغلق اليوم.
+laugh|يضحك|😂|The children laugh a lot.|يضحك الأطفال كثيرًا.`},
+{k:'order',n:'🔀 رتّب الجملة',h:'رتّب الجملة',p:'جمل من القصتين. اضغط على الكلمات بالترتيب الصحيح.',items:`She looks in the garden.|تنظر في الحديقة.
+He did not know the street.|لم يعرف الشارع.
+Karim was on the wrong bus.|كان كريم في الحافلة الخطأ.
+The office is closed today.|المكتب مغلق اليوم.`}]});
+add(20,{st:4,i:'📚',t:'قراءة أطول',s:[
+{k:'story',e:'🔑',title:'The Old Key',n:'🔑 قصة أطول',h:'قصة أطول',p:'مستوى متوسط. لا تتوقف عند كل كلمة لا تعرفها، بل حاول أن تفهم المعنى العام أولًا.',lines:`When her grandfather died, Huda found a small box in his desk.|عندما توفي جدها، وجدت هدى صندوقًا صغيرًا في مكتبه.
+Inside the box, there was an old key and a piece of paper.|كان في الصندوق مفتاح قديم وورقة.
+On the paper, he had written only three words: "Ask Abu Salim."|كان قد كتب على الورقة ثلاث كلمات فقط: اسألي أبا سالم.
+-
+Huda had never heard this name before.|لم تكن هدى قد سمعت هذا الاسم من قبل.
+She asked her mother, who thought for a while.|سألت أمها، ففكرت قليلًا.
+"There was a bookseller with that name," she said, "but that was forty years ago."|قالت: كان هناك بائع كتب بهذا الاسم، لكن ذلك كان قبل أربعين سنة.
+-
+The next day, Huda walked through the old market, asking everyone she met.|في اليوم التالي مشت هدى في السوق القديم وسألت كل من قابلته.
+At last, a young man smiled when he saw the key.|وأخيرًا ابتسم شاب عندما رأى المفتاح.
+"Abu Salim was my grandfather," he said. "I have been waiting for someone to bring this."|قال: كان أبو سالم جدي. كنت أنتظر أن يأتي أحد بهذا المفتاح.
+-
+He took her to a small room behind the shop.|أخذها إلى غرفة صغيرة خلف المتجر.
+The key opened a wooden cupboard full of books.|فتح المفتاح خزانة خشبية مليئة بالكتب.
+Her grandfather had bought one every month, and he had written her name in each of them.|كان جدها قد اشترى كتابًا كل شهر، وكتب اسمها في كل واحد منها.`,q:`ماذا وجدت هدى في الصندوق؟||a key and a piece of paper|a book|some money|a photo|
+من كان أبو سالم؟||a bookseller|a doctor|Huda's grandfather|a driver|
+ماذا فتح المفتاح؟||a cupboard full of books|a car|the front door|a box of gold|
+لمن كانت الكتب؟||Huda|her mother|the young man|the market|كتب جدها اسمها في كل كتاب.
+ما معنى at last؟||أخيرًا|أولًا|الأسبوع الماضي|على الأقل|أما «على الأقل» فهي at least.`},
+{k:'story',e:'😴',title:'Why Do We Need Sleep?',n:'😴 مقال قصير',h:'مقال قصير',p:'المقال يختلف عن القصة: لكل فقرة فكرة واحدة، وغالبًا تجدها في الجملة الأولى.',lines:`Many people think that sleep is a waste of time.|يظن كثير من الناس أن النوم مضيعة للوقت.
+In fact, the brain is very busy while we sleep.|في الواقع يكون الدماغ مشغولًا جدًا في أثناء نومنا.
+It sorts the information of the day and helps us remember what we learned.|فهو يرتب معلومات اليوم ويساعدنا على تذكر ما تعلمناه.
+-
+Sleep is also important for the body.|والنوم مهم للجسم أيضًا.
+Children grow while they sleep, and the body repairs itself.|ينمو الأطفال في أثناء النوم، ويصلح الجسم نفسه.
+Most adults need at least seven hours a night.|يحتاج معظم البالغين إلى سبع ساعات على الأقل في الليلة.
+-
+However, many of us look at our phones in bed.|لكن كثيرًا منا ينظرون إلى هواتفهم في السرير.
+This can make it harder to fall asleep.|وهذا قد يجعل النوم أصعب.
+A simple solution is to leave the phone in another room.|والحل البسيط أن تترك الهاتف في غرفة أخرى.`,q:`ما الفكرة الرئيسية للمقال؟||Sleep is important.|Phones are expensive.|Children are busy.|Work is a waste of time.|
+كم يحتاج معظم البالغين من النوم بحسب المقال؟||at least seven hours|three hours|exactly ten hours|one hour|
+ما وظيفة كلمة However؟||تقدّم فكرة معاكسة|تذكر السبب|تعطي مثالًا|تختم النص|معناها «لكن» أو «ومع ذلك».
+ما الحل الذي يقترحه المقال؟||Leave the phone in another room.|Buy a new phone.|Sleep in the kitchen.|Drink coffee.|`},
+{k:'cards',n:'🧭 كيف تقرأ أفضل',h:'كيف تقرأ أفضل؟',p:'أربع خطوات تنفع مع أي نص.',c:[['انظر قبل أن تقرأ','العنوان والصورة يخبرانك بالموضوع قبل أول جملة.'],['اقرأ مرتين','الأولى للفكرة العامة بلا توقف، والثانية للتفاصيل.'],['خمّن الكلمة','انظر إلى ما قبلها وما بعدها قبل أن تفتح القاموس.','The room was tiny, with space for only one chair.|كلمة tiny: صغيرة جدًا، لأن الغرفة لا تتسع إلا لكرسي واحد.'],['تابع كلمات الربط','تدلك على اتجاه الكلام.','However|لكن، فكرة معاكسة\nTherefore|لذلك، نتيجة\nFor example|مثلًا']],q:`خمّن معنى enormous من الجملة.|The house was enormous. It had twenty rooms.|ضخم جدًا|قديم جدًا|صغير جدًا|رخيص جدًا|عشرون غرفة تدل على الكبر.
+خمّن معنى exhausted من الجملة.|She worked all night and was exhausted.|متعبة جدًا|سعيدة جدًا|جائعة|غنية|العمل طول الليل يسبب التعب.
+ماذا تقدّم كلمة Therefore؟||نتيجة|سببًا|مثالًا|فكرة معاكسة|معناها «لذلك».`}]});
+add(21,{st:4,i:'✍️',t:'الكتابة خطوة بخطوة',s:[
+{k:'cards',n:'📝 قواعد الكتابة',h:'قواعد صغيرة تصنع فرقًا',p:'معظم أخطاء المبتدئين في الكتابة من هذه الأمور البسيطة.',c:[['الحرف الكبير','أول الجملة، والأسماء، وكلمة <span lang="en">I</span>.','I live in Baghdad.|أسكن في بغداد.'],['النقطة والفاصلة','الفاصلة الإنكليزية <span lang="en">,</span> عكس العربية. وبعدها مسافة، لا قبلها.','I like tea, coffee and juice.|أحب الشاي والقهوة والعصير.'],['جملة واحدة لفكرة واحدة','العربية تربط الجمل بالواو. في الإنكليزية ضع نقطة وابدأ من جديد.','I got up late. I missed the bus.|استيقظت متأخرًا، وفاتتني الحافلة.'],['كلمات متشابهة','نلفظها بالطريقة نفسها، ونكتبها بشكل مختلف.','Your phone is here.|هاتفك هنا.\nYou\'re late.|أنت متأخر.\nTheir car is over there.|سيارتهم هناك.']],q:`أي جملة مكتوبة بطريقة صحيحة؟||I live in Baghdad.|i live in Baghdad.|I live in baghdad.|I Live in baghdad.|الحرف الكبير لأول الجملة ولاسم المدينة.
+اختر الكلمة المناسبة للفراغ.|___ very kind. Thank you.|You're|Your|Yours|You|هي اختصار You are.
+اختر الكلمة المناسبة للفراغ.|They lost ___ keys.|their|there|they're|they|كلمة their للملكية.
+أي ترقيم صحيح؟||tea, coffee and juice|tea ,coffee and juice|tea،coffee and juice|tea , coffee and juice|الفاصلة تلتصق بالكلمة التي قبلها، وبعدها مسافة.`},
+{k:'order',n:'🔀 رتّب الجملة',h:'رتّب الجملة',p:'ترتيب الجملة الإنكليزية: من؟ ماذا فعل؟ ماذا؟ أين؟ متى؟',items:`I met my friend at the park yesterday.|قابلت صديقي في الحديقة العامة أمس.
+She teaches English at a school.|تدرّس الإنكليزية في مدرسة.
+We had lunch at home today.|تناولنا الغداء في البيت اليوم.
+My family lives in a small town.|تسكن عائلتي في بلدة صغيرة.`,q:`أي ترتيب صحيح؟||I saw him at school yesterday.|I yesterday saw him at school.|I saw at school him yesterday.|Saw I him at school yesterday.|المكان قبل الزمان في الغالب.`},
+{k:'write',n:'💬 رسالة قصيرة',h:'رسالة قصيرة',p:'ابدأ بالأسهل: رسالة إلى صديق.',task:'ستتأخر عن موعد مع صديقك. اكتب له رسالة من 15 إلى 30 كلمة.',tips:['ابدأ بـ Hi واسم صديقك.','قل إنك ستتأخر، واذكر السبب.','اذكر متى ستصل.'],model:`Hi Ali,\nSorry, I am going to be late. The traffic is terrible. I will be there in about twenty minutes. Please order a coffee for me!`,q:`كيف تخبر صديقك بأنك ستتأخر؟||I am going to be late.|I was late tomorrow.|I am lately.|I late you.|كلمة lately معناها «مؤخرًا»، لا «متأخر».
+اختر الكلمة المناسبة للفراغ.|I will be there ___ twenty minutes.|in|at|on|since|المدة الباقية نقولها بـ in.`},
+{k:'write',n:'📄 فقرة',h:'فقرة كاملة',p:'الفقرة الجيدة ثلاثة أجزاء: جملة تقدّم الفكرة، وجمل تشرحها، وجملة تختمها.',task:'اكتب فقرة من 50 إلى 80 كلمة عن مدينتك.',tips:['الجملة الأولى: ما المدينة؟ وما الذي يميزها؟','الوسط: سببان أو ثلاثة، مع مثال.','الختام: رأيك في جملة واحدة.','راجع بعد الكتابة: الأحرف الكبيرة، والنقاط، وحرف s مع he وshe وit.'],model:`Mosul is a city in the north of Iraq, and it is famous for its long history. The Tigris River runs through it, and several bridges cross the river. People call it the city of two springs because its autumn is as pleasant as its spring. Many families go out to have picnics in the fields. I love my city because its people are generous and hard-working.`,q:`بماذا تبدأ الفقرة الجيدة؟||بجملة تقدّم الفكرة|بمثال طويل|بالختام|بسؤال لا جواب له|
+كلمة famous، بأي حرف جر ترتبط؟|The city is famous ___ its history.|for|with|by|of|نقول famous for.
+أي جملة تصلح بداية لفقرة عن مدينة؟||Mosul is famous for its long history.|For example, the river.|In conclusion, I love it.|Because it is big.|الجملة الأولى تقدّم المدينة وما يميزها.`}]});
+
+add(22,{st:5,i:'🗯️',t:'التعابير الشائعة',s:[
+{k:'words',n:'🎭 تعابير لا تُترجم حرفيًا',h:'تعابير لا تُترجم حرفيًا',p:'الصورة تمثل الكلمات، لكن المعنى مختلف تمامًا. لذلك نحفظ التعبير كاملًا.',w:`a piece of cake|سهل جدًا|🍰|The test was a piece of cake.|كان الاختبار سهلًا جدًا.
+break the ice|يكسر حاجز الصمت|🧊|He told a joke to break the ice.|قال نكتة ليكسر حاجز الصمت.
+under the weather|مريض قليلًا|🌧️|I feel a bit under the weather today.|أشعر بتوعك بسيط اليوم.
+once in a blue moon|نادرًا جدًا|🌕|We eat out once in a blue moon.|نادرًا جدًا ما نأكل خارج البيت.
+hit the sack|يذهب إلى النوم|🛏️|I am tired. I will hit the sack.|أنا متعب. سأذهب إلى النوم.
+spill the beans|يفشي السر|🫘|Who spilled the beans?|من أفشى السر؟
+cost an arm and a leg|غالٍ جدًا|💸|This car cost an arm and a leg.|كلفت هذه السيارة مبلغًا كبيرًا جدًا.
+call it a day|ننهي العمل لليوم|🌇|It is six o'clock. Let's call it a day.|الساعة السادسة. لننهِ العمل لليوم.
+keep an eye on|يراقب ويعتني|👀|Can you keep an eye on my bag?|هل يمكنك أن تنتبه إلى حقيبتي؟
+on the same page|متفقان في الفهم|📄|Let's make sure we are on the same page.|لنتأكد أننا متفقون.`,after:'التعابير للكلام اليومي. ابدأ بفهمها عندما تسمعها، ثم استعمل القليل منها.'},
+{k:'table',n:'🔧 أفعال من كلمتين',h:'أفعال من كلمتين',p:'فعل صغير وكلمة بعده، والمعنى جديد. هذه من أكثرها استعمالًا.',r:[['find out','I found out the truth.','اكتشفت الحقيقة.'],['give up','Do not give up.','لا تستسلم.'],['look for','I am looking for my keys.','أبحث عن مفاتيحي.'],['look after','She looks after her mother.','تعتني بأمها.'],['turn on','Turn on the light, please.','أشعل الضوء من فضلك.'],['turn down','They turned down my offer.','رفضوا عرضي.'],['put off','We put off the meeting.','أجّلنا الاجتماع.'],['run out of','We ran out of milk.','نفد الحليب عندنا.'],['get along with','I get along with my brother.','أنسجم مع أخي.'],['pick up','I will pick you up at five.','سآتي لأخذك في الخامسة.']],q:`اختر الكلمة المناسبة للفراغ.|I am looking ___ my keys. Where are they?|for|after|on|up|نقول look for أي يبحث عن.
+ما معنى look after؟||يعتني بـ|يبحث عن|ينظر خلفه|يؤجل|
+ما معنى put off؟||يؤجل|يلبس|يطفئ|يرفض|
+اختر الكلمة المناسبة للفراغ.|We ran out ___ milk.|of|for|from|on|نقول run out of أي نفد.
+ما معنى Do not give up؟||لا تستسلم|لا تعطِ|لا تصعد|لا ترجع|`},
+{k:'dialog',n:'💬 تعابير في محادثة',h:'تعابير في محادثة',p:'حاول أن تفهم كل تعبير من الموقف قبل أن تنظر إلى الترجمة.',who:['ريم','أنت'],lines:`A|You look tired. Are you all right?|تبدو متعبًا. هل أنت بخير؟
+B|I am a bit under the weather.|أشعر بتوعك بسيط.
+A|Then let's put off the meeting.|إذن لنؤجل الاجتماع.
+B|No, it is fine. The report is almost done.|لا، لا بأس. التقرير شبه جاهز.
+A|How did you find it?|كيف وجدته؟
+B|The first part was a piece of cake.|كان الجزء الأول سهلًا جدًا.
+A|Great. Finish it, and then we will call it a day.|رائع. أكمله، ثم ننهي العمل لليوم.`,q:`قال صديقك: I am under the weather. ماذا تجيب؟||I hope you feel better soon.|Yes, it is raining.|Take an umbrella.|The weather is nice.|التعبير عن المرض، لا عن الطقس.
+قال المدير: Let's call it a day. ماذا يقصد؟||انتهى عمل اليوم|اتصل بي اليوم|اليوم جميل|سنعمل طول اليوم|`},
+{k:'cards',n:'🙊 كلمات تخدعك',h:'كلمات تخدعك',p:'نستعملها في العربية بمعنى، ومعناها في الإنكليزية مختلف.',c:[['mobile','في أمريكا يقولون <span lang="en">cell phone</span>. و<span lang="en">mobile</span> كلمة بريطانية.','my mobile phone|هاتفي المحمول'],['actually','لا تعني «حاليًا»، بل «في الحقيقة».','Actually, I am a teacher.|في الحقيقة أنا معلّم.\ncurrently|حاليًا'],['sensible / sensitive','','He is sensible.|هو عاقل.\nHe is sensitive.|هو حساس.']],q:`ما معنى actually؟||في الحقيقة|حاليًا|بسرعة|دائمًا|أما «حاليًا» فهي currently.
+ما معنى sensitive؟||حساس|عاقل|ذكي|قوي|أما «عاقل» فهي sensible.`}]});
+add(23,{st:5,i:'👔',t:'الإنكليزية الرسمية',s:[
+{k:'table',n:'🔁 من العادي إلى الرسمي',h:'من العادي إلى الرسمي',p:'في الرسائل الرسمية نتجنب الاختصارات مثل <span lang="en">I\'m</span>، ونختار كلمات أدق. اضغط لتسمع الصيغة الرسمية.',r:[['Hi','Dear Mr Hassan','السيد حسن المحترم'],['I want to ask','I would like to ask','أودّ أن أسأل'],['Sorry','I apologize for the delay','أعتذر عن التأخير'],['Can you send it?','Could you please send it?','هل يمكنكم إرساله من فضلكم؟'],['Tell me','Please let me know','يرجى إعلامي'],['I got your email','I received your email','استلمت رسالتكم'],['need','require','يتطلب'],['get in touch','contact','يتواصل مع'],['Thanks','Thank you for your help','شكرًا لمساعدتكم'],['Bye','Yours sincerely','مع خالص التقدير']],q:`ما الصيغة الرسمية من I want to ask؟||I would like to ask|I wanna ask|Let me ask|I ask you|
+ما الصيغة الرسمية من I got your email؟||I received your email|I took your email|I have email|I catch your email|
+أي ختام يناسب رسالة رسمية تعرف اسم مستلمها؟||Yours sincerely|See you|Love|Bye bye|وإذا لم تعرف الاسم وبدأت بـ Dear Sir or Madam، فالختام البريطاني التقليدي Yours faithfully.
+أي كلمة أكثر رسمية من need؟||require|want|like|get|`},
+{k:'story',e:'📧',title:'Subject: Request for a meeting',n:'📧 رسالة كاملة',h:'رسالة رسمية كاملة',p:'اقرأ الرسالة ولاحظ أجزاءها: التحية، والسبب، والطلب، والشكر، والختام.',lines:`Dear Ms Kareem,|السيدة كريم المحترمة،
+-
+I am writing to ask for a meeting about the new project.|أكتب إليكم لطلب اجتماع بشأن المشروع الجديد.
+We have finished the first stage, and we would like to discuss the next steps.|أنهينا المرحلة الأولى، ونودّ أن نناقش الخطوات التالية.
+-
+Would Tuesday at 10 a.m. be convenient for you?|هل يناسبكم يوم الثلاثاء في العاشرة صباحًا؟
+If not, please let me know which time suits you.|إذا لم يناسبكم، فيرجى إعلامي بالوقت الملائم.
+I have attached a short report.|أرفقت تقريرًا قصيرًا.
+-
+Thank you for your time. I look forward to hearing from you.|شكرًا على وقتكم. أتطلع إلى ردكم.
+-
+Yours sincerely,|مع خالص التقدير،
+Ahmed Ali|أحمد علي`,q:`ما سبب كتابة الرسالة؟||to ask for a meeting|to say sorry|to buy a report|to say goodbye|
+اختر الكلمة المناسبة للفراغ.|I look forward to ___ from you.|hearing|hear|heard|hears|بعد look forward to نستعمل ing.
+ما معنى I have attached a report؟||أرفقت تقريرًا|كتبت تقريرًا|قرأت تقريرًا|أضعت تقريرًا|
+كيف تسأل عن وقت مناسب بأسلوب رسمي؟||Would Tuesday be convenient for you?|You free Tuesday?|Come on Tuesday.|Tuesday OK?|`},
+{k:'cards',n:'🗣️ في الاجتماع',h:'في الاجتماع',p:'عبارات تجعلك تشارك وتخالف بأدب.',c:[['إبداء الرأي','','In my opinion, we should wait.|في رأيي، من الأفضل أن ننتظر.\nI would suggest a different plan.|أقترح خطة مختلفة.'],['الموافقة والمخالفة','','I agree with you.|أتفق معك.\nI see your point, but it is expensive.|أفهم وجهة نظرك، لكنه مكلف.'],['طلب التوضيح','','Could you explain that again?|هل يمكنك شرح ذلك مرة أخرى؟\nWhat do you mean by that?|ماذا تقصد بذلك؟']],q:`كيف تخالف زميلك بأدب؟||I see your point, but it is expensive.|You are wrong.|No way.|That is stupid.|نعترف برأيه أولًا، ثم نذكر رأينا.
+أي جملة صحيحة؟||I agree with you.|I am agree with you.|I agree you.|I agreeing with you.|كلمة agree فعل، فلا نضع قبلها am.`},
+{k:'write',n:'✍️ اكتب رسالة رسمية',h:'اكتب رسالة رسمية',p:'استعمل عبارات هذا الدرس، ثم قارن رسالتك بالنموذج.',task:'اكتب رسالة من 60 إلى 90 كلمة إلى معهد لغات تسأل فيها عن دورة مسائية.',tips:['لا تعرف اسم المستلم، فابدأ بـ Dear Sir or Madam.','اذكر سبب الكتابة في الجملة الأولى.','اسأل عن ثلاثة أمور: الموعد، والسعر، والمستوى.','لا تستعمل الاختصارات.'],model:`Dear Sir or Madam,\n\nI am writing to ask about your evening English courses. I work during the day, so I would like to study after 5 p.m.\n\nCould you please tell me when the next course starts and how much it costs? I would also like to know whether there is a test to find my level.\n\nThank you for your help. I look forward to hearing from you.\n\nYours faithfully,\nSara Jamal`}]});
+add(24,{st:5,i:'🎓',t:'التحضير لاختبار IELTS',s:[
+{k:'table',n:'📊 شكل الاختبار',h:'شكل الاختبار',p:'اختبار <span lang="en">IELTS</span> يقيس أربع مهارات. وله نوعان: الأكاديمي للدراسة الجامعية، والعام للعمل والهجرة. الاستماع والمحادثة واحدان في النوعين.',r:[['Listening','30 minutes, 40 questions','الاستماع: أربعة تسجيلات تُسمع مرة واحدة.'],['Reading','60 minutes, 40 questions','القراءة: تشمل الدقائق الستون كتابة الأجوبة.'],['Writing','60 minutes, 2 tasks','الكتابة: 150 كلمة على الأقل، ثم 250 كلمة على الأقل.'],['Speaking','11 to 14 minutes, 3 parts','المحادثة: مقابلة مع ممتحن.']],after:'الدرجة من 0 إلى 9، والنتيجة النهائية معدل المهارات الأربع. ولا يوجد نجاح أو رسوب، بل تحدد كل جامعة أو جهة الدرجة التي تطلبها. هذه المعلومات عامة، وقد تتغير المواعيد والأسعار والتفاصيل، فراجع الموقع الرسمي للاختبار قبل التسجيل.',q:`كم مهارة يقيس اختبار IELTS؟||أربع|ثلاث|خمس|اثنتان|الاستماع والقراءة والكتابة والمحادثة.
+كم مرة تسمع التسجيل في اختبار الاستماع؟||مرة واحدة|مرتين|ثلاث مرات|بلا حد|لذلك اقرأ الأسئلة قبل أن يبدأ التسجيل.
+كم كلمة على الأقل تكتب في المهمة الثانية من الكتابة؟||250|150|100|500|والمهمة الأولى 150 كلمة على الأقل.
+ما أعلى درجة في الاختبار؟||9|10|100|120|`},
+{k:'story',e:'🌳',title:'Trees in the City',n:'📖 تدريب على القراءة',h:'تدريب على القراءة',p:'سؤال مشهور في الاختبار: هل العبارة <span lang="en">True</span> أم <span lang="en">False</span> أم <span lang="en">Not Given</span>؟ الأخيرة تعني أن النص لا يذكر المعلومة. النص مكتوب للتدريب.',lines:`City streets are often hotter than the countryside around them.|كثيرًا ما تكون شوارع المدينة أشد حرارة من الريف المحيط بها.
+Roads and buildings store heat during the day and release it slowly at night.|تخزن الطرق والمباني الحرارة نهارًا وتطلقها ببطء ليلًا.
+Trees can reduce this effect.|يمكن للأشجار أن تقلل هذا الأثر.
+Their leaves give shade, and the water they release cools the air.|توفر أوراقها الظل، ويبرّد الماء الذي تطلقه الهواء.
+-
+However, young trees need regular watering, which is a challenge in dry regions.|لكن الأشجار الصغيرة تحتاج إلى ري منتظم، وهذا تحدٍّ في المناطق الجافة.
+For this reason, some experts advise planting local species that can survive with little water.|لذلك ينصح بعض الخبراء بزراعة أنواع محلية تعيش بماء قليل.`,q:`هل العبارة صحيحة بحسب النص؟|Buildings store heat during the day.|True|False|Not Given||النص يقول: Roads and buildings store heat during the day.
+هل العبارة صحيحة بحسب النص؟|Cities are usually cooler than the countryside.|False|True|Not Given||النص يقول إن شوارع المدينة أشد حرارة في كثير من الأحيان.
+هل العبارة صحيحة بحسب النص؟|Planting trees is cheaper than building parks.|Not Given|True|False||لا يذكر النص التكلفة أبدًا، فلا تجب من معلوماتك.
+هل العبارة صحيحة بحسب النص؟|Young trees do not need water.|False|True|Not Given||النص يقول إنها تحتاج إلى ري منتظم.
+ما الكلمة التي تعني «أنواع» في النص؟||species|regions|leaves|roads|`},
+{k:'cards',n:'🎤 تدريب على المحادثة',h:'المحادثة: لا تجب بكلمة واحدة',p:'الممتحن يريد أن يسمعك تتكلم. أجب، ثم اذكر السبب، ثم أعطِ مثالًا.',c:[['الجزء الأول','أسئلة عنك وعن حياتك. جملتان أو ثلاث تكفي.','Do you like cooking?|هل تحب الطبخ؟\nYes, I do, because it helps me relax. I often cook with my mother.|نعم، لأنه يساعدني على الاسترخاء. كثيرًا ما أطبخ مع أمي.'],['الجزء الثاني','تتكلم وحدك دقيقة أو دقيقتين عن موضوع، ولديك دقيقة للتحضير. اكتب كلمات لا جملًا.','I would like to talk about my first teacher.|أودّ أن أتكلم عن معلّمي الأول.'],['الجزء الثالث','أسئلة أعمق مرتبطة بالموضوع نفسه.','It depends on the situation.|يعتمد ذلك على الموقف.\nOn the one hand, it saves time.|من جهة، يوفر الوقت.\nOn the other hand, it is expensive.|ومن جهة أخرى، هو مكلف.'],['إذا لم تفهم','السؤال مرة أخرى أفضل من جواب عن شيء آخر.','Could you repeat the question, please?|هل يمكنك إعادة السؤال من فضلك؟\nLet me think about that.|دعني أفكر في ذلك.']],q:`ما أفضل جواب عن Do you like reading؟||Yes, because it helps me relax. I read every night.|Yes.|No.|Reading.|جواب وسبب ومثال.
+كم وقت التحضير في الجزء الثاني من المحادثة؟||دقيقة واحدة|عشر دقائق|نصف ساعة|لا يوجد|`},
+{k:'write',n:'✍️ تدريب على الكتابة',h:'مقال المهمة الثانية',p:'أربع فقرات تكفي: مقدمة فيها رأيك، وفقرتان لكل منهما سبب ومثال، وخاتمة. خصص للمهمة الثانية نحو 40 دقيقة من 60، لأن وزنها أكبر.',task:'<span lang="en">Some people think children should not have mobile phones. Do you agree or disagree?</span><br>اكتب 250 كلمة على الأقل.',tips:['المقدمة: أعد صياغة السؤال بكلماتك، ثم اذكر رأيك.','كل فقرة في الوسط: فكرة، ثم شرح، ثم مثال.','الخاتمة: لخّص رأيك بلا أفكار جديدة.','اترك خمس دقائق للمراجعة.'],model:`Mobile phones are now part of daily life, and many children have one at a young age. Some people believe that this should not be allowed. I partly agree with this view, because young children do not need a phone, but teenagers can benefit from one.\n\nThe main argument against phones is that they affect concentration and sleep. A child who can open a game at any moment will find it difficult to finish homework or read a book. In addition, many children use their phones in bed, so they arrive at school tired. For a child of seven or eight, who is almost always with a parent or a teacher, these problems are greater than any advantage.\n\nOn the other hand, the situation is different for teenagers. They often travel to school alone, and a phone allows them to call their parents if something goes wrong. Phones are also useful for learning. For example, a student can look up a new word, watch a science lesson or work with classmates on a project. If teenagers never use a phone, they may not learn how to use one responsibly.\n\nParents therefore have an important role. They can choose the right age, set clear limits and keep phones out of the bedroom at night. Schools can help as well by asking students to put their phones away during lessons.\n\nIn conclusion, I do not think that young children need mobile phones, because the risks are higher than the benefits. However, teenagers should be allowed to have them, as long as there are clear rules at home and at school.`},
+{k:'cards',n:'🏁 خطة للاستعداد',h:'خطة للاستعداد',p:'كلما كان تدريبك منتظمًا كان أنفع من ساعات طويلة في يوم واحد.',c:[['اعرف مستواك','ابدأ باختبار تجريبي كامل مع ضبط الوقت، وسجل درجتك في كل مهارة.'],['تدرّب كل يوم','نصف ساعة استماع أو قراءة، وعشر كلمات جديدة في جمل.'],['اكتب واطلب التصحيح','اعرض كتابتك على معلم أو شخص متمكن، فمن الصعب أن ترى أخطاءك بنفسك.'],['راجع أخطاءك','احتفظ بدفتر للأخطاء، واقرأه قبل كل تدريب.']]}]});
+
+$('new').innerHTML=Object.keys(LES).filter(k=>k>4).map(k=>`<div id="lesson-${k}" hidden></div>`).join('');
+const lesson=n=>{les=n;build(n);const L=LES[n],P=LES[n-1],X=LES[n+1];document.querySelectorAll('main [id^=lesson-]').forEach(e=>e.hidden=e.id!=='lesson-'+n);
+$('nr1').innerHTML=`<a class="c5" href="#steps">📚 كل الدروس</a><a class="les" aria-current="true" href="#lesson-${n}">${L.i} الدرس ${n}: ${L.t}</a>${X?`<a class="les" href="#lesson-${n+1}">التالي: ${X.t}</a>`:''}${P?`<a class="les" href="#lesson-${n-1}">السابق: ${P.t}</a>`:''}`;
+document.querySelectorAll('#nr2>[data-l]').forEach(a=>a.hidden=+a.dataset.l!==n);const x=secs(n);$('nx2').innerHTML=x?x.map(([c,id,t])=>`<a class="${c}" href="#${id}">${t}</a>`).join(''):'';$('nr1').scrollLeft=$('nr2').scrollLeft=0;plan();badge()};
+const route=()=>{const id=location.hash.slice(1),k=id.match(/^(?:lesson-|s)(\d+)/);if(k&&LES[k[1]]){if(+k[1]!==les||/^lesson/.test(id))lesson(+k[1])}const t=id&&$(id);if(!t)return;const p=t.closest('[id^=lesson-]');if(p&&p.hidden)lesson(+p.id.slice(7));/^lesson/.test(id)?scrollTo({top:0,behavior:'instant'}):t.scrollIntoView()};
+document.querySelector('nav').onclick=e=>{const a=e.target.closest('a');if(a&&a.hash===location.hash){e.preventDefault();route()}};
+addEventListener('hashchange',route);
+const start=s=>{s=s||{};Object.assign(Z,s.Z);col=s.col??0;cnt=s.cnt??3;if(s.any!=null)$('anyn').value=s.any;show(s.cur??0);num(s.nc??3);car();any();if(s.Y){Y=s.Y;M=s.M;A=s.A}day(s.dd??dd);cal();draw1();draw2();draw3();fam(s.fi??3);hs(s.ri??0,s.ii??0);draw4();if(s.G)for(const k in s.G)if(G[k])Object.assign(G[k],s.G[k]);lesson(s.les??1);if(s.les==null)route()};
+const h=window.claude?.hot;h?.snapshot?.(()=>({cur,nc,col,cnt,les,fi,ri,ii,dd,Y,M,A,any:$('anyn').value,Z,G}));h?.ready?h.ready(start):start(h?.data);
+}
+</script></body></html>
