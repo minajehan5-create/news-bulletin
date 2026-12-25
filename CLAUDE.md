@@ -37,6 +37,7 @@ Domain, certificate, nginx, the visitor counter, the fonts, and the program that
 - No sources are shown to readers. Keep the `<a class="go">` source link in `index.html` anyway: the build removes it from the public page, and it prevents duplicates.
 - Write in your own words, never copy or closely translate an article. Skip sites that refuse automated reading.
 - Title is only «شكو ماكو؟», with no line under it. Footer keeps "Designed by Mina Jehan". The header stays small.
+- Section «أخبار العراق» (`iraq`, right after the weather): news that affects people in Iraq, most important first. Government decisions, services, roads, health, and security events; neutral, no party quarrels, no rumours. It is a normal section, not an urgent bar.
 - No «عاجل» box, no dinners or desserts, Baghdad weather only, football only (365Scores first, then the Champions League and the famous clubs), crime news by country without names of victims or of people not convicted.
 - Share row: the word «مشاركة», WhatsApp, save as image. Nothing else.
 - Keep the design as it is unless asked: four columns on desktop, outlined numbers in the section colour, story opens in a bubble with ✕.
