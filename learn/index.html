@@ -108,7 +108,11 @@ nav{display:block}.nr{display:flex;flex-wrap:wrap;gap:8px}.nr+.nr{margin-top:12p
 .six{grid-template-columns:repeat(6,minmax(0,1fr))}
 @media(max-width:700px){nav{margin-inline:-16px;padding:0}.nr{flex-wrap:nowrap;overflow-x:auto;padding:4px 16px 8px;scrollbar-width:none}.nr+.nr{margin-top:2px}.tree{border-left:0;border-bottom:3px solid var(--ink)}.tree .g6{grid-template-columns:repeat(3,minmax(0,1fr))}.hs .info{border-inline-start:0;border-top:3px solid var(--ink)}.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:701px){.tree .g6{grid-template-columns:repeat(6,minmax(0,1fr))}}
-#nx2{display:contents}nav .les{--c:#fff}
+#nx2{display:contents}.nb{display:inline-block;min-width:28px;margin-inline-start:8px;padding:0 8px;border-radius:99px;background:#1d1440;color:#fff;text-align:center;line-height:28px}#nr1 [href="#review"][aria-current]{background:#ffd23f}
+#rbox{min-height:400px}#rbox a:not(.go2){color:inherit}.rh{display:block;font:800 27px/1.6 "Baloo Bhaijaan 2",sans-serif;margin-bottom:8px}.go2{display:inline-flex;align-items:center;min-height:46px;padding:4px 20px;border-radius:99px;border:2px solid #1d1440;background:var(--c);color:#1d1440;font-weight:700;text-decoration:none}
+.rcard{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;min-height:150px;margin:12px 0 16px}.rcard .word{overflow-wrap:anywhere}.rar{font-size:clamp(23px,3.4vw,30px);font-weight:700;line-height:1.5}.rx{margin-top:10px}.rx span{display:block}.rx [lang=en]{font-size:19px;text-align:right}
+.rq{font-weight:700;margin:20px 0 8px}.rg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:620px}.rg button{border-radius:18px;padding:8px 4px;line-height:1.4}.rg small{display:block;font:400 15px/1.5 "IBM Plex Sans Arabic",Tahoma,sans-serif}.g-hard{background:#ff9b85}.g-good{background:#ffd23f}.g-easy{background:#6ee7a8}
+nav .les{--c:#fff}
 .ll{display:grid;gap:8px;width:100%}.ll a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:46px;padding:4px 14px;border:2px solid var(--ink);border-radius:14px;color:var(--ink);text-decoration:none;font-weight:700}.ll a:hover,.ll [aria-current]{background:var(--c);color:#1d1440}.ll b{direction:ltr}
 .wd,.ck{overflow:hidden}.bigp{display:grid;place-items:center;min-height:clamp(170px,26vw,290px);font-size:clamp(96px,15vw,170px);line-height:1.2;border-inline-end:3px solid var(--ink);background:var(--c)}
 .cols .e{font-size:38px;line-height:1.3}.cols .seen{background:light-dark(#fff6d0,#3b3266)}.cols [aria-pressed=true]{background:#ffd23f;color:#1d1440}
@@ -146,6 +150,7 @@ article h3[lang=en]{text-align:right}.ex{display:grid;gap:8px;width:100%;margin-
 </svg>
 <nav aria-label="الدروس وأقسامها"><div class="nr" id="nr1"></div><div class="nr" id="nr2"><a class="c1" data-l="1" href="#letters">🔤 الحروف</a><a class="c2" data-l="1" href="#sounds">👂 الأصوات</a><a class="c3" data-l="1" href="#vowels">🗣️ حروف العلة</a><a class="c6" data-l="1" href="#quiz">✏️ الاختبار</a><a class="c1" data-l="2" href="#numbers">🔢 الأرقام</a><a class="c3" data-l="2" href="#any-number">🧮 أي رقم</a><a class="c2" data-l="2" href="#alike">👂 أرقام متشابهة</a><a class="c5" data-l="2" href="#order">🏅 الترتيب</a><a class="c7" data-l="2" href="#colours">🎨 الألوان</a><a class="c6" data-l="2" href="#quiz-2">✏️ الاختبار</a><a class="c1" data-l="3" href="#days">☀️ أيام الأسبوع</a><a class="c3" data-l="3" href="#months">📅 الأشهر والتاريخ</a><a class="c7" data-l="3" href="#seasons">🍂 الفصول</a><a class="c2" data-l="3" href="#on-in">📌 متى نقول on وin</a><a class="c5" data-l="3" href="#similar">👂 كلمات متشابهة</a><a class="c6" data-l="3" href="#quiz-3">✏️ الاختبار</a><a class="c1" data-l="4" href="#family">👪 العائلة</a><a class="c3" data-l="4" href="#house">🏠 البيت</a><a class="c7" data-l="4" href="#whose">🔑 بيتي وبيتك</a><a class="c2" data-l="4" href="#mixups">👂 كلمات متشابهة</a><a class="c6" data-l="4" href="#quiz-4">✏️ الاختبار</a><span id="nx2"></span></div></nav></div></header>
 <main>
+<div id="rev" hidden><section class="band c2" id="review"><div class="in"><h2>مراجعة اليوم</h2><p>تعود إليك كل كلمة قبل أن تنساها: الصعبة غدًا، والسهلة بعد أسبوع تقريبًا، ثم تطول المدة كلما تذكرتها.</p><div class="box" id="rbox"></div><p style="margin-top:24px">تُحفظ مراجعتك في هذا الجهاز فقط.</p></div></section></div>
 <div class="band" id="novb" hidden><p id="nov" class="in">جهازك لا يوفر صوتًا إنكليزيًا هنا، لذلك لن تعمل أزرار الاستماع. بقية الدروس تعمل كما هي.</p></div>
 <div id="lesson-1">
 <section class="band c1" id="letters"><div class="in"><h2>الحروف الإنكليزية</h2>
@@ -295,7 +300,7 @@ turquoise|فيروزي|فيروزية|#2ec9c0`.split('\n').map(l=>{const[w,m,f,h
 const KEY='en-letters-1',KEYN='en-numbers-1';let cur=0,seen=[],les=1,nc=1,nseen=[],col=0,cnt=3;const Z={};
 const T0=new Date();let dd=T0.getDay(),Y=T0.getFullYear(),M=T0.getMonth(),A=T0.getDate(),tseen=[];
 let fi=3,ri=0,ii=0,hseen=[];
-const badge=()=>$('count').textContent=les>4?(()=>{const w=LES[les].s.filter(x=>x.k==='words');return w.length?`شاهدت ${w.reduce((a,x)=>a+load('en-w-'+x.id,[]).length,0)} من ${w.reduce((a,x)=>a+x.w.length,0)}`:`الدرس ${les} من ${Object.keys(LES).length}`})():les===4?`شاهدت ${hseen.length} من ${F.length+R.length*7}`:les===3?`شاهدت ${tseen.length} من 19`:les===1?`شاهدت ${seen.length} من 26`:`شاهدت ${nseen.length} من ${N.length}`;
+const badge=()=>{enrol(seenKeys(les));if($('rev').hidden)badge0()};const badge0=()=>$('count').textContent=les>4?(()=>{const w=LES[les].s.filter(x=>x.k==='words');return w.length?`شاهدت ${w.reduce((a,x)=>a+load('en-w-'+x.id,[]).length,0)} من ${w.reduce((a,x)=>a+x.w.length,0)}`:`الدرس ${les} من ${Object.keys(LES).length}`})():les===4?`شاهدت ${hseen.length} من ${F.length+R.length*7}`:les===3?`شاهدت ${tseen.length} من 19`:les===1?`شاهدت ${seen.length} من 26`:`شاهدت ${nseen.length} من ${N.length}`;
 try{seen=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
 try{nseen=JSON.parse(localStorage.getItem(KEYN))||[]}catch{}
 try{tseen=JSON.parse(localStorage.getItem('en-days-1'))||[]}catch{}
@@ -339,7 +344,7 @@ if(S.n>=S.q.length){B.innerHTML=`<h2>نتيجتك ${S.ok} من ${S.q.length}</h2
 const q=S.q[S.n],done=S.ans!==null,good=S.ans===q.k,L=/[a-z\d]/i.test(q.k)?'lang="en"':'';
 B.innerHTML=`<div>السؤال ${S.n+1} من ${S.q.length}</div><b>${q.t}</b><div class="ask">${q.s?'<button data-do="play">شغّل الصوت</button>':done&&q.z||q.a}</div><div class="opts ${q.long?'long':''}">${q.o.map((v,j)=>`<button ${L} data-o="${j}" ${done?'disabled':''} class="q ${done?(v===q.k?'r':v===S.ans?'x':''):''}">${v}</button>`).join('')}</div><div class="fb ${good?'g':'b'}" role="status">${done?(good?'إجابة صحيحة':`الإجابة الصحيحة هي <span ${L}>${q.k}</span>`):''}</div>${done&&q.e?`<p>${q.e}</p>`:''}${done?`<button data-do="go">${S.n+1<S.q.length?'السؤال التالي':'اعرض النتيجة'}</button>`:''}`};
 B.onclick=e=>{const b=e.target.closest('button');if(!b)return;const S=Z[id],q=S?.q[S.n],a=b.dataset;
-const fin=S&&a.do==='go'&&S.n+1===S.q.length;if(fin){const n=id==='box'?1:+id.match(/\d+/)[0],o=parseInt(best[n])/(+(best[n]||'').split('/')[1]||1)||0;if(S.ok/S.q.length>=o&&S.ok){best[n]=S.ok+'/'+S.q.length;save('en-best',best);plan()}}
+const fin=S&&a.do==='go'&&S.n+1===S.q.length;if(fin){const n=id==='box'?1:+id.match(/\d+/)[0],o=parseInt(best[n])/(+(best[n]||'').split('/')[1]||1)||0;if(S.ok/S.q.length>=o&&S.ok){best[n]=S.ok+'/'+S.q.length;save('en-best',best);plan()}enrol(lessonKeys(n))}
 if(a.do==='new')Z[id]={n:0,ok:0,miss:[],ans:null,q:make()};else if(a.do==='play')return say(q.s);else if(a.do==='go'){S.n++;S.ans=null}
 else if(a.o){S.ans=q.o[+a.o];S.ans===q.k?S.ok++:S.miss.push(S.n)}
 else if(a.r)return back(S.q[+a.r].r);draw();B.querySelector('[data-do=go]')?.focus({preventScroll:true})};return draw};
@@ -1099,14 +1104,71 @@ For this reason, some experts advise planting local species that can survive wit
 {k:'write',n:'✍️ تدريب على الكتابة',h:'مقال المهمة الثانية',p:'أربع فقرات تكفي: مقدمة فيها رأيك، وفقرتان لكل منهما سبب ومثال، وخاتمة. خصص للمهمة الثانية نحو 40 دقيقة من 60، لأن وزنها أكبر.',task:'<span lang="en">Some people think children should not have mobile phones. Do you agree or disagree?</span><br>اكتب 250 كلمة على الأقل.',tips:['المقدمة: أعد صياغة السؤال بكلماتك، ثم اذكر رأيك.','كل فقرة في الوسط: فكرة، ثم شرح، ثم مثال.','الخاتمة: لخّص رأيك بلا أفكار جديدة.','اترك خمس دقائق للمراجعة.'],model:`Mobile phones are now part of daily life, and many children have one at a young age. Some people believe that this should not be allowed. I partly agree with this view, because young children do not need a phone, but teenagers can benefit from one.\n\nThe main argument against phones is that they affect concentration and sleep. A child who can open a game at any moment will find it difficult to finish homework or read a book. In addition, many children use their phones in bed, so they arrive at school tired. For a child of seven or eight, who is almost always with a parent or a teacher, these problems are greater than any advantage.\n\nOn the other hand, the situation is different for teenagers. They often travel to school alone, and a phone allows them to call their parents if something goes wrong. Phones are also useful for learning. For example, a student can look up a new word, watch a science lesson or work with classmates on a project. If teenagers never use a phone, they may not learn how to use one responsibly.\n\nParents therefore have an important role. They can choose the right age, set clear limits and keep phones out of the bedroom at night. Schools can help as well by asking students to put their phones away during lessons.\n\nIn conclusion, I do not think that young children need mobile phones, because the risks are higher than the benefits. However, teenagers should be allowed to have them, as long as there are clear rules at home and at school.`},
 {k:'cards',n:'🏁 خطة للاستعداد',h:'خطة للاستعداد',p:'كلما كان تدريبك منتظمًا كان أنفع من ساعات طويلة في يوم واحد.',c:[['اعرف مستواك','ابدأ باختبار تجريبي كامل مع ضبط الوقت، وسجل درجتك في كل مهارة.'],['تدرّب كل يوم','نصف ساعة استماع أو قراءة، وعشر كلمات جديدة في جمل.'],['اكتب واطلب التصحيح','اعرض كتابتك على معلم أو شخص متمكن، فمن الصعب أن ترى أخطاءك بنفسك.'],['راجع أخطاءك','احتفظ بدفتر للأخطاء، واقرأه قبل كل تدريب.']]}]});
 
+/* Daily review: every word or phrase the learner has opened comes back after growing gaps.
+   en-review = {c:{key:[step,dueDay,times]}, d:day, n:reviewed that day, x:extra asked for that day} */
+const GAP=[1,3,7,16,35,75,150],CAP=20,EXTRA=10,VOC={},VW={};
+const today=()=>{const t=new Date();return Math.round(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5)};
+const nAr=(n,[one,two,few,many])=>n===1?one:n===2?two:n%100>2&&n%100<11?`${n} ${few}`:`${n} ${many}`;
+const words=n=>nAr(n,['كلمة واحدة','كلمتان','كلمات','كلمة']),inDays=n=>n===1?'غدًا':'بعد '+nAr(n,['يوم','يومين','أيام','يومًا']);
+// one entry per word; the same word with the same meaning in two lessons is one entry
+const voc=(n,e,a,o={})=>{e=plain(e).trim();a=plain(a).trim();const same=Object.keys(VOC).find(k=>VOC[k].e===e&&VOC[k].a===a),k=same||n+':'+e;if(!same)VOC[k]={e,a,n,...o};VW[n+'|'+(o.w||e)]=k;return k};
+const KS={1:D.map(d=>voc(1,d.w,d.m,{p:d.p})),2:N.map(d=>voc(2,d.w,d.m,{p:en(d.n)})),
+3:Object.fromEntries([...DY.map((d,i)=>['d'+i,voc(3,d.w,d.m,{p:'📅'})]),...MO.map((d,i)=>['m'+i,voc(3,d.w,d.m,{p:'🗓️'})])]),
+4:Object.fromEntries([...F.map((d,i)=>['f'+i,voc(4,d.w,d.m,{p:d.p,x:fsent(d),y:fsar(d)})]),...R.flatMap((r,i)=>[['r'+i,voc(4,r.w,r.m,{p:'🏠'})],...r.it.map((x,j)=>[`r${i}i${j}`,voc(4,x.w,x.m,{p:x.p,x:s1(x,i),y:`في ${r.m} ${x.m}.`})])])])};
+const KC=C.map(c=>voc(2,c.w,c.m,{p:`<span class="sw2" style="background:${c.h}"></span>`}));
+for(const id of ['ord','sea','fnote'])for(const b of $(id).querySelectorAll('[data-w]')){const l=[...b.querySelectorAll('span')].filter(x=>x.className!=='o');voc(id==='ord'?2:id==='sea'?3:4,l[0].textContent,l[1].textContent,{w:b.dataset.w,p:id==='fnote'?'👪':b.querySelector('.o').textContent})}
+for(const n in LES)for(const s of LES[n].s||[]){
+if(s.k==='words')KS[s.id]=s.w.map(x=>voc(n,x[0],x[1],{p:x[2],x:x[3],y:x[4]}));
+if(s.k==='cards')for(const c of s.c)if(c[2])for(const[e,a]of rows(c[2]))if(!/لا نقول|^كلمة /.test(a))voc(n,e,a,{w:plain(e)});
+if(s.k==='table'&&s.id!=='s24-0')for(const[a,b,c]of s.r)s.id==='s11-1'?voc(n,a+' → '+b,c,{w:plain(b)}):voc(n,b,c,{w:plain(b)})}
+const seenKeys=n=>n===1?seen.map(i=>KS[1][i]):n===2?nseen.map(i=>KS[2][i]):n===3?tseen.map(i=>KS[3][i]):n===4?hseen.map(i=>KS[4][i]):LES[n].s.filter(s=>s.k==='words').flatMap(s=>load('en-w-'+s.id,[]).map(i=>KS[s.id][i]));
+let rv=null,rs={},last=null;
+const okRv=o=>o&&typeof o==='object'&&o.c&&typeof o.c==='object'&&!Array.isArray(o.c);
+const keep=()=>save('en-review',rv),fresh=()=>{const o=load('en-review',null);if(okRv(o))rv=o;if(rv.d!==today()){rv.d=today();rv.n=rv.x=0}};
+const enrol=(l,due)=>{if(!rv)return;fresh();let c=0;for(const k of l)if(VOC[k]&&!Array.isArray(rv.c[k])){rv.c[k]=[0,due??today()+1,0];c++}if(c)keep()};
+const lessonKeys=n=>[...new Set(Object.entries(VW).filter(([k])=>k.split('|')[0]==n).map(x=>x[1]))];
+// words already reviewed come before words that are still waiting for their first review
+const dueList=()=>{const t=today();return Object.keys(rv.c).filter(k=>VOC[k]&&rv.c[k][1]<=t).sort((a,b)=>{const x=rv.c[a],y=rv.c[b];return !x[2]-!y[2]||x[1]-y[1]||x[0]-y[0]})};
+const left=()=>{fresh();return Math.max(0,Math.min(dueList().length,CAP+(rv.x||0)-(rv.n||0)))};
+const initRv=()=>{const o=load('en-review',null);if(okRv(o)){rv=o;return}
+rv={c:{},d:today(),n:0,x:0};
+// first visit after this was added: what was learnt before is due today. Lessons 2-4 draw one example each on load, so those alone do not count.
+for(const n in LES)if(best[n])enrol(lessonKeys(n),today());else{const l=seenKeys(+n);if(l.length>({1:1,2:1,3:2,4:3}[n]||0))enrol(l,today())}keep()};
+initRv();
+const pill=()=>{const n=left();return`<a class="c2" href="#review" ${$('rev').hidden?'':'aria-current="true"'}>🔁 مراجعة اليوم${n?` <b class="nb">${n}</b>`:rv.n?' ✓':''}</a>`};
+const rpill=()=>{const a=$('nr1').querySelector('[href="#review"]');if(a)a.outerHTML=pill()};
+const drawR=()=>{const n=left(),B=$('rbox'),t=today(),all=Object.keys(rv.c).filter(k=>VOC[k]);rpill();
+const undo=last?'<button class="q" data-v="undo">تراجع عن آخر جواب</button>':'';
+if(!n){const wait=dueList().length,nx=Math.min(...all.map(k=>rv.c[k][1]).filter(d=>d>t));
+B.innerHTML=!all.length?`<b class="rh">لا توجد كلمات للمراجعة بعد</b><p>افتح أي درس واضغط على كلماته. ستجدها هنا غدًا.</p><div class="row"><a class="go2" href="#lesson-1">ابدأ بالدرس الأول</a></div>`
+:`<b class="rh">${rv.n?'🎉 انتهت مراجعة اليوم':'لا مراجعة اليوم'}</b><p>${rv.n?`راجعت اليوم ${words(rv.n).replace('كلمتان','كلمتين')}. `:''}${wait?`بقيت ${words(wait)} في الانتظار، وستجدها غدًا.`:isFinite(nx)?`المراجعة التالية ${inDays(nx-t)}.`:''}</p><p>في قائمتك الآن ${words(all.length)}. كل كلمة جديدة تفتحها في الدروس تنضم إليها.</p><div class="row">${wait?`<button data-v="more">راجع ${words(Math.min(wait,EXTRA)).replace('كلمتان','كلمتين')} الآن</button>`:''}${undo}</div>`;return}
+const k=rs.k&&dueList().includes(rs.k)?rs.k:(rs={k:dueList()[0]}).k,v=VOC[k],[st]=rv.c[k],ar=st>1,E=`<div class="word" lang="en">${v.e}</div>`,A=`<div class="rar">${v.a}</div>`;
+const g=(x,l,i)=>`<button data-v="${x}" class="g-${x}">${l}<small>${inDays(GAP[i])}</small></button>`,up=j=>Math.min(st+j,GAP.length-1);
+B.innerHTML=`<div>${n===1?'بقيت كلمة واحدة':n===2?'بقيت كلمتان':'بقيت '+words(n)}، من <a href="#lesson-${v.n}">الدرس ${v.n}: ${LES[v.n].t}</a></div><b>${ar?'كيف تقولها بالإنكليزية؟':'هل تتذكر المعنى؟'}</b>
+<div class="rcard">${rs.o?`${v.p?`<div class="pic">${v.p}</div>`:''}<div>${ar?A+E:E+A}${v.x?`<div class="rx"><span lang="en">${v.x}</span><span>${v.y}</span></div>`:''}</div>`:`<div>${ar?A:E}</div>`}</div>
+<div class="row">${rs.o||!ar?'<button class="q" data-v="say">اسمع</button>':''}${rs.o&&v.x?'<button class="q" data-v="sayx">اسمع الجملة</button>':''}${rs.o?'':'<button data-v="open">أظهر الجواب</button>'}</div>
+${rs.o?`<p class="rq">كيف كانت؟</p><div class="rg">${g('hard','نسيتها',0)}${g('good','تذكرتها',up(1))}${g('easy','سهلة',up(2))}</div>`:undo?`<div class="row" style="margin-top:18px">${undo}</div>`:''}`};
+$('rbox').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.v,k=rs.k,v=VOC[k];
+if(a==='say')return say(plain(v.e).replace(/ → /g,', '));if(a==='sayx')return say(v.x);
+fresh();
+if(a==='open')rs.o=1;
+else if(a==='more')rv.x=(rv.x||0)+Math.max(0,(rv.n||0)-CAP-(rv.x||0))+EXTRA,keep();
+else if(a==='undo'&&last){rv.c[last.k]=last.c;if(last.d===rv.d)rv.n=Math.max(0,rv.n-1);rs={k:last.k,o:1};last=null;keep()}
+else if(/hard|good|easy/.test(a)&&rs.o){const c=rv.c[k];last={k,c:[...c],d:rv.d};const s=a==='hard'?0:Math.min(c[0]+(a==='easy'?2:1),GAP.length-1);rv.c[k]=[s,today()+GAP[s],(c[2]||0)+1];rv.n=(rv.n||0)+1;rs={};keep()}
+drawR();(b.isConnected?b:$('rbox').querySelector(rs.o?'.g-good':'[data-v=open],[data-v=more],a.go2'))?.focus({preventScroll:true})};
+document.addEventListener('click',e=>{const b=e.target.closest('main [data-w],#cols button');if(!b||b.closest('#rev'))return;const k=b.dataset.w?VW[les+'|'+b.dataset.w]:KC[b.dataset.i];if(k)enrol([k])});
+addEventListener('storage',e=>{if(e.key==='en-review'||e.key===null)$('rev').hidden?rpill():drawR()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)$('rev').hidden?rpill():drawR()});
+const review=()=>{document.querySelectorAll('main [id^=lesson-]').forEach(e=>e.hidden=true);$('rev').hidden=false;last=null;rs={};$('nr2').hidden=true;$('nr1').querySelector('[aria-current]')?.removeAttribute('aria-current');drawR();$('nr1').scrollLeft=0;$('count').textContent=`في قائمتك ${words(Object.keys(rv.c).filter(k=>VOC[k]).length)}`};
+
 $('new').innerHTML=Object.keys(LES).filter(k=>k>4).map(k=>`<div id="lesson-${k}" hidden></div>`).join('');
-const lesson=n=>{les=n;build(n);const L=LES[n],P=LES[n-1],X=LES[n+1];document.querySelectorAll('main [id^=lesson-]').forEach(e=>e.hidden=e.id!=='lesson-'+n);
-$('nr1').innerHTML=`<a class="c5" href="#steps">📚 كل الدروس</a><a class="les" aria-current="true" href="#lesson-${n}">${L.i} الدرس ${n}: ${L.t}</a>${X?`<a class="les" href="#lesson-${n+1}">التالي: ${X.t}</a>`:''}${P?`<a class="les" href="#lesson-${n-1}">السابق: ${P.t}</a>`:''}`;
+const lesson=n=>{les=n;$('rev').hidden=true;$('nr2').hidden=false;build(n);const L=LES[n],P=LES[n-1],X=LES[n+1];document.querySelectorAll('main [id^=lesson-]').forEach(e=>e.hidden=e.id!=='lesson-'+n);
+$('nr1').innerHTML=pill()+`<a class="c5" href="#steps">📚 كل الدروس</a><a class="les" aria-current="true" href="#lesson-${n}">${L.i} الدرس ${n}: ${L.t}</a>${X?`<a class="les" href="#lesson-${n+1}">التالي: ${X.t}</a>`:''}${P?`<a class="les" href="#lesson-${n-1}">السابق: ${P.t}</a>`:''}`;
 document.querySelectorAll('#nr2>[data-l]').forEach(a=>a.hidden=+a.dataset.l!==n);const x=secs(n);$('nx2').innerHTML=x?x.map(([c,id,t])=>`<a class="${c}" href="#${id}">${t}</a>`).join(''):'';$('nr1').scrollLeft=$('nr2').scrollLeft=0;plan();badge()};
-const route=()=>{const id=location.hash.slice(1),k=id.match(/^(?:lesson-|s)(\d+)/);if(k&&LES[k[1]]){if(+k[1]!==les||/^lesson/.test(id))lesson(+k[1])}const t=id&&$(id);if(!t)return;const p=t.closest('[id^=lesson-]');if(p&&p.hidden)lesson(+p.id.slice(7));/^lesson/.test(id)?scrollTo({top:0,behavior:'instant'}):t.scrollIntoView()};
+const route=()=>{const id=location.hash.slice(1);if(id==='review'){review();return scrollTo({top:0,behavior:'instant'})}if(!id&&!$('rev').hidden)return lesson(les);const k=id.match(/^(?:lesson-|s)(\d+)/);if(k&&LES[k[1]]){if(+k[1]!==les||/^lesson/.test(id))lesson(+k[1])}const t=id&&$(id);if(!t)return;const p=t.closest('[id^=lesson-]');if(p&&p.hidden)lesson(+p.id.slice(7));/^lesson/.test(id)?scrollTo({top:0,behavior:'instant'}):t.scrollIntoView()};
 document.querySelector('nav').onclick=e=>{const a=e.target.closest('a');if(a&&a.hash===location.hash){e.preventDefault();route()}};
 addEventListener('hashchange',route);
-const start=s=>{s=s||{};Object.assign(Z,s.Z);col=s.col??0;cnt=s.cnt??3;if(s.any!=null)$('anyn').value=s.any;show(s.cur??0);num(s.nc??3);car();any();if(s.Y){Y=s.Y;M=s.M;A=s.A}day(s.dd??dd);cal();draw1();draw2();draw3();fam(s.fi??3);hs(s.ri??0,s.ii??0);draw4();if(s.G)for(const k in s.G)if(G[k])Object.assign(G[k],s.G[k]);lesson(s.les??1);if(s.les==null)route()};
+const start=s=>{s=s||{};Object.assign(Z,s.Z);col=s.col??0;cnt=s.cnt??3;if(s.any!=null)$('anyn').value=s.any;show(s.cur??0);num(s.nc??3);car();any();if(s.Y){Y=s.Y;M=s.M;A=s.A}day(s.dd??dd);cal();draw1();draw2();draw3();fam(s.fi??3);hs(s.ri??0,s.ii??0);draw4();if(s.G)for(const k in s.G)if(G[k])Object.assign(G[k],s.G[k]);lesson(s.les??1);if(s.les==null||location.hash==='#review')route()};
 const h=window.claude?.hot;h?.snapshot?.(()=>({cur,nc,col,cnt,les,fi,ri,ii,dd,Y,M,A,any:$('anyn').value,Z,G}));h?.ready?h.ready(start):start(h?.data);
 }
 </script></body></html>
