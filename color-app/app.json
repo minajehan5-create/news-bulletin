@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "شكو ماكو نتسله",
+    "slug": "color-fun",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#fff6e6",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "org.shakumaku.color",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "NSPhotoLibraryAddUsageDescription": "يحفظ التطبيق رسمتك في ألبوم الصور عندما تختار حفظ الصورة."
+      }
+    },
+    "android": {
+      "package": "org.shakumaku.color",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#4a2fe0"
+      }
+    },
+    "plugins": [
+      "expo-asset"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "d26c7386-4475-4048-8956-80d2e84ccef4"
+      }
+    },
+    "owner": "minajehan",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/d26c7386-4475-4048-8956-80d2e84ccef4"
+    }
+  }
+}

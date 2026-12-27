@@ -12,6 +12,9 @@
       "bundleIdentifier": "org.shakumaku.learn",
       "config": {
         "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "NSPhotoLibraryAddUsageDescription": "يحفظ التطبيق شهادتك في ألبوم الصور عندما تختار حفظ الصورة."
       }
     },
     "android": {
