@@ -101,7 +101,7 @@ function Home() {
         ref={list}
         data={stories}
         keyExtractor={(x) => x.id}
-        contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 24, gap: 16 }}
+        contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 8, gap: 16, flexGrow: 1 }}
         refreshControl={<RefreshControl refreshing={false} onRefresh={refresh} tintColor={c.ink} />}
         ListHeaderComponent={section?.days.length ? <Weather days={section.days} c={c} color={section.color} /> : undefined}
         ListEmptyComponent={
@@ -116,6 +116,7 @@ function Home() {
             <ActivityIndicator size="large" color={c.ink} style={{ marginTop: 100 }} />
           )
         }
+        ListFooterComponentStyle={{ flexGrow: 1, justifyContent: 'flex-end' }}
         ListFooterComponent={<T style={[s.credit, { color: c.soft }]}>Designed by Mina Jehan</T>}
         renderItem={({ item, index }) => (
           <Pressable
@@ -178,12 +179,6 @@ function Reader(p: { story: Kept; c: typeof LIGHT; saved: boolean; onSave: () =>
   };
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.bg }}>
-      <View style={s.bar}>
-        <Button label="✕" hint="إغلاق" onPress={p.onClose} color={story.color} />
-        <View style={{ flex: 1 }} />
-        <Button label={p.saved ? 'محفوظ ✓' : 'حفظ'} onPress={p.onSave} color={p.saved ? '#6ee7a8' : YELLOW} />
-        <Button label="مشاركة" onPress={share} color="#b9a6ff" />
-      </View>
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48 }}>
         <T accessibilityRole="header" style={[s.title, { color: c.ink, fontSize: 25, lineHeight: 40 }]}>{story.title}</T>
         {story.note || story.date ? <T style={{ color: c.soft, marginTop: 6 }}>{story.note ?? story.date}</T> : null}
@@ -202,6 +197,12 @@ function Reader(p: { story: Kept; c: typeof LIGHT; saved: boolean; onSave: () =>
           ),
         )}
       </ScrollView>
+      <View style={[s.bar, { borderTopColor: c.ink }]}>
+        <Button label="✕ إغلاق" hint="إغلاق" onPress={p.onClose} color={story.color} />
+        <View style={{ flex: 1 }} />
+        <Button label={p.saved ? 'محفوظ ✓' : 'حفظ'} onPress={p.onSave} color={p.saved ? '#6ee7a8' : YELLOW} />
+        <Button label="مشاركة" onPress={share} color="#b9a6ff" />
+      </View>
     </SafeAreaView>
   );
 }
@@ -238,7 +239,7 @@ const s = StyleSheet.create({
   day: { flexDirection: ROW, alignItems: 'center', minHeight: 44, gap: 6 },
   empty: { textAlign: 'center', paddingTop: 80, paddingHorizontal: 24 },
   credit: { textAlign: 'center', writingDirection: 'ltr', fontSize: 14, paddingTop: 20 },
-  bar: { flexDirection: ROW, alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingVertical: 8 },
+  bar: { flexDirection: ROW, alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingTop: 10, paddingBottom: 6, borderTopWidth: 2 },
   button: { minHeight: 44, minWidth: 44, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16, borderRadius: 99, borderWidth: 2, borderColor: INK },
   heading: { fontFamily: 'BalooBhaijaan2_800ExtraBold', fontSize: 18, lineHeight: 30, color: INK, alignSelf: START, paddingHorizontal: 14, paddingVertical: 2, borderRadius: 10, overflow: 'hidden', marginTop: 24, marginBottom: 8 },
   body: { fontSize: 18, lineHeight: 33 },
