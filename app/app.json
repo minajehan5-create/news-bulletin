@@ -23,6 +23,18 @@
     },
     "plugins": [
       "expo-font"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "271b6564-ca4e-432e-b7aa-8ba957acc48b"
+      }
+    },
+    "owner": "minajehan",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/271b6564-ca4e-432e-b7aa-8ba957acc48b"
+    }
   }
 }
