@@ -9,6 +9,7 @@ export type Story = {
   verse?: string;
   ref?: string;
   date?: string;
+  image?: string; // the site's ready picture of the story
   blocks: Block[];
 };
 export type Day = { name: string; icon: string; now: string; sky: string; high: string; low: string };
@@ -67,6 +68,7 @@ function story(html: string, section: string): Story | null {
     verse: first(html, /<p class="ayah">([\s\S]*?)<\/p>/),
     ref: first(html, /<p class="ref">([\s\S]*?)<\/p>/),
     date: first(html, /<span class="d">([\s\S]*?)<\/span>/),
+    image: /<a class="im" href="(img\/[\w-]+\.png)"/.exec(html)?.[1],
     blocks,
   };
 }

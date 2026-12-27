@@ -22,7 +22,16 @@
       }
     },
     "plugins": [
-      "expo-font"
+      "expo-font",
+      "expo-notifications",
+      "expo-background-task",
+      [
+        "expo-media-library",
+        {
+          "savePhotosPermission": "يحفظ التطبيق صورة الخبر في ألبوم الصور عندما تضغط زر «صورة».",
+          "photosPermission": false
+        }
+      ]
     ],
     "extra": {
       "eas": {

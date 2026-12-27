@@ -5,10 +5,12 @@ import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import { useMemo, useRef, useState } from 'react';
 import {
-  ActivityIndicator, FlatList, I18nManager, Modal, Pressable, RefreshControl, ScrollView, Share,
+  ActivityIndicator, Alert, FlatList, I18nManager, Modal, Pressable, RefreshControl, ScrollView, Share,
   StyleSheet, Text, View, useColorScheme, type TextProps,
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useAlerts } from './src/alerts';
+import { savePicture } from './src/picture';
 import type { Day } from './src/parse';
 import { SITE, useNews, useSaved, type Kept } from './src/store';
 
@@ -43,6 +45,7 @@ function Home() {
   const insets = useSafeAreaInsets();
   const { news, loading, failed, refresh } = useNews();
   const { saved, toggle } = useSaved();
+  const alerts = useAlerts(news);
   const [tab, setTab] = useState<string | null>(null);
   const [open, setOpen] = useState<Kept | null>(null);
   const list = useRef<FlatList<Kept>>(null);
@@ -69,7 +72,18 @@ function Home() {
           <T accessibilityRole="header" style={s.logo}>
             شكو <Text style={{ color: YELLOW }}>ماكو؟</Text>
           </T>
-          {loading && news ? <ActivityIndicator color="#fff" /> : null}
+          <View style={s.headRight}>
+            {loading && news ? <ActivityIndicator color="#fff" /> : null}
+            <Pressable
+              accessibilityRole="switch"
+              accessibilityLabel="تنبيهات الأخبار"
+              accessibilityState={{ checked: alerts.on }}
+              onPress={alerts.toggle}
+              style={[s.tab, { backgroundColor: alerts.on ? '#6ee7a8' : '#ffffff24', borderColor: alerts.on ? INK : '#ffffff55' }]}
+            >
+              <T style={[s.tabText, { color: alerts.on ? INK : '#fff' }]}>{alerts.on ? '🔔 مفعّلة' : '🔕 التنبيهات'}</T>
+            </Pressable>
+          </View>
         </View>
         {news?.updated ? <T style={s.updated}>{news.updated}</T> : null}
         <FlatList
@@ -177,6 +191,14 @@ function Reader(p: { story: Kept; c: typeof LIGHT; saved: boolean; onSave: () =>
     const message = [`شكو ماكو؟ | ${story.title}`, story.verse, SITE].filter(Boolean).join('\n');
     Share.share({ message }).catch(() => {});
   };
+  const [busy, setBusy] = useState(false);
+  const picture = async () => {
+    if (busy || !story.image) return;
+    setBusy(true);
+    const [title, text] = await savePicture(story.image);
+    setBusy(false);
+    Alert.alert(title, text);
+  };
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.bg }}>
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48 }}>
@@ -201,6 +223,7 @@ function Reader(p: { story: Kept; c: typeof LIGHT; saved: boolean; onSave: () =>
         <Button label="✕ إغلاق" hint="إغلاق" onPress={p.onClose} color={story.color} />
         <View style={{ flex: 1 }} />
         <Button label={p.saved ? 'محفوظ ✓' : 'حفظ'} onPress={p.onSave} color={p.saved ? '#6ee7a8' : YELLOW} />
+        {story.image ? <Button label={busy ? '…' : 'صورة'} hint="حفظ الخبر كصورة" onPress={picture} color="#7fd8ff" /> : null}
         <Button label="مشاركة" onPress={share} color="#b9a6ff" />
       </View>
     </SafeAreaView>
@@ -224,6 +247,7 @@ const s = StyleSheet.create({
   text: { fontFamily: 'IBMPlexSansArabic_400Regular', fontSize: 16, lineHeight: 27, textAlign: RIGHT, writingDirection: 'rtl' },
   header: { backgroundColor: PURPLE, borderBottomWidth: 5, borderBottomColor: INK },
   headRow: { flexDirection: ROW, alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 18 },
+  headRight: { flexDirection: ROW, alignItems: 'center', gap: 10 },
   logo: { fontFamily: 'BalooBhaijaan2_800ExtraBold', fontSize: 32, lineHeight: 50, color: '#fff' },
   updated: { color: '#ffffffd9', fontSize: 13, lineHeight: 21, paddingHorizontal: 18 },
   tabs: { paddingHorizontal: 12, paddingVertical: 12, gap: 8 },
@@ -240,7 +264,7 @@ const s = StyleSheet.create({
   empty: { textAlign: 'center', paddingTop: 80, paddingHorizontal: 24 },
   credit: { textAlign: 'center', writingDirection: 'ltr', fontSize: 14, paddingTop: 20 },
   bar: { flexDirection: ROW, alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingTop: 10, paddingBottom: 6, borderTopWidth: 2 },
-  button: { minHeight: 44, minWidth: 44, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16, borderRadius: 99, borderWidth: 2, borderColor: INK },
+  button: { minHeight: 44, minWidth: 44, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14, borderRadius: 99, borderWidth: 2, borderColor: INK },
   heading: { fontFamily: 'BalooBhaijaan2_800ExtraBold', fontSize: 18, lineHeight: 30, color: INK, alignSelf: START, paddingHorizontal: 14, paddingVertical: 2, borderRadius: 10, overflow: 'hidden', marginTop: 24, marginBottom: 8 },
   body: { fontSize: 18, lineHeight: 33 },
   item: { flexDirection: ROW, gap: 6 },
