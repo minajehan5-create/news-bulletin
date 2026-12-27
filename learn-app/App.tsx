@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Linking, Pressable, Text, useColorScheme, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
+import { Reminder } from './Reminder';
 import page from './assets/page.html';
 
 // The site's own address: the learner's progress is kept under it. Do not change it, or progress is lost.
@@ -41,7 +42,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <StatusBar style="auto" />
-      <SafeAreaView edges={['top', 'left', 'right']} style={{ flex: 1, backgroundColor: back }}>
+      <SafeAreaView edges={['top', 'left', 'right', 'bottom']} style={{ flex: 1, backgroundColor: back }}>
         {html ? (
           <WebView
             key={round}
@@ -76,6 +77,7 @@ export default function App() {
             )}
           </View>
         )}
+        <Reminder dark={dark} />
       </SafeAreaView>
     </SafeAreaProvider>
   );

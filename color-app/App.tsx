@@ -3,7 +3,7 @@ import { Asset } from 'expo-asset';
 import { File } from 'expo-file-system';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Linking, Pressable, Text, useColorScheme, View } from 'react-native';
+import { ActivityIndicator, Pressable, Text, useColorScheme, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
 import page from './assets/page.html';
@@ -61,8 +61,7 @@ export default function App() {
                 restart(); // the page asked to reload itself
                 return false;
               }
-              Linking.openURL(r.url).catch(() => {});
-              return false;
+              return false; // a children's app: nothing opens outside it
             }}
           />
         ) : (
