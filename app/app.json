@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "شكو ماكو؟",
+    "slug": "shakumaku",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#fff6e6",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "org.shakumaku.app",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "org.shakumaku.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#4a2fe0"
+      }
+    },
+    "plugins": [
+      "expo-font"
+    ]
+  }
+}
