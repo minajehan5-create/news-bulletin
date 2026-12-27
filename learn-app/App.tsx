@@ -1,0 +1,82 @@
+// The lessons page (assets/page.html, copied from the site by "npm run sync") inside the app, so it works offline.
+import { Asset } from 'expo-asset';
+import { File } from 'expo-file-system';
+import { StatusBar } from 'expo-status-bar';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, Linking, Pressable, Text, useColorScheme, View } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { WebView } from 'react-native-webview';
+import page from './assets/page.html';
+
+// The site's own address: the learner's progress is kept under it. Do not change it, or progress is lost.
+const HOME = 'https://learn.shakumaku.org/';
+// tells the page that it runs as an app, so it hides the "install me" box
+const AS_APP = "Object.defineProperty(navigator,'standalone',{get:function(){return true}});true;";
+
+export default function App() {
+  const dark = useColorScheme() === 'dark';
+  const back = dark ? '#140f2b' : '#fff6e6';
+  const [html, setHtml] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [round, setRound] = useState(0);
+  const loaded = useRef<boolean>(false);
+
+  const read = useCallback(async () => {
+    setFailed(false);
+    try {
+      const asset = await Asset.fromModule(page).downloadAsync();
+      setHtml(await new File(asset.localUri!).text());
+    } catch {
+      setFailed(true);
+    }
+  }, []);
+  useEffect(() => void read(), [read]);
+
+  // show the copy inside the app again, instead of asking the network for it
+  const restart = (): void => {
+    loaded.current = false;
+    setRound((n) => n + 1);
+  };
+
+  return (
+    <SafeAreaProvider>
+      <StatusBar style="auto" />
+      <SafeAreaView edges={['top', 'left', 'right']} style={{ flex: 1, backgroundColor: back }}>
+        {html ? (
+          <WebView
+            key={round}
+            source={{ html, baseUrl: HOME }}
+            originWhitelist={['*']}
+            injectedJavaScriptBeforeContentLoaded={AS_APP}
+            allowsInlineMediaPlayback
+            style={{ backgroundColor: back }}
+            onLoadEnd={() => {
+              loaded.current = true;
+            }}
+            onContentProcessDidTerminate={restart}
+            onShouldStartLoadWithRequest={(r): boolean => {
+              if (r.isTopFrame === false || r.url.startsWith('about:') || r.url.startsWith('blob:')) return true;
+              if (r.url.split('#')[0] === HOME) {
+                if (!loaded.current || r.url.includes('#')) return true;
+                restart(); // the page asked to reload itself
+                return false;
+              }
+              Linking.openURL(r.url).catch(() => {});
+              return false;
+            }}
+          />
+        ) : (
+          <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 16 }}>
+            {failed ? (
+              <Pressable accessibilityRole="button" onPress={read} style={{ padding: 16 }}>
+                <Text style={{ color: dark ? '#fff' : '#1d1440', fontSize: 18 }}>تعذر فتح الدروس. اضغط للمحاولة مرة أخرى.</Text>
+              </Pressable>
+            ) : (
+              <ActivityIndicator size="large" />
+            )}
+          </View>
+        )}
+      </SafeAreaView>
+    </SafeAreaProvider>
+  );
+}

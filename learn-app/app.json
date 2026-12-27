@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "شكو ماكو نتعلم",
+    "slug": "learn-english",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#fff6e6",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "org.shakumaku.learn",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "org.shakumaku.learn",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#4a2fe0"
+      }
+    },
+    "plugins": [
+      "expo-asset"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "dc2c1406-fc14-448e-99dd-74ae596f5ccd"
+      }
+    },
+    "owner": "minajehan",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/dc2c1406-fc14-448e-99dd-74ae596f5ccd"
+    }
+  }
+}
