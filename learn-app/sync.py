@@ -14,6 +14,9 @@ page = own_fonts(page, HERE, [
     ('baloo-bhaijaan-2', ['arabic', 'latin'], [700, 800]),
     ('ibm-plex-sans-arabic', ['arabic', 'latin'], [400, 700]),
 ])
+# the total of stars is shown where the learner wins them, and is right at once, not after the next tap
+page = swap(page, "save('en-levels',o)}return nu}", "save('en-levels',o);drawP()}return nu}")
+page = swap(page, "${n?starS(n):''}<p>${line}</p></div>", "${n?starS(n):''}<p>${line}</p>${n?`<p>⭐ مجموع نجومك في الألعاب: ${Object.keys(GI).reduce((x,k)=>x+lvStars(k).reduce((p,q)=>p+q,0),0)} من ${Object.keys(GI).length*LVM*3}. ${n===3?'هذه أعلى نتيجة في المرحلة، والمرحلة التالية تزيد نجومك.':'أعد المرحلة لتجمع 3 نجوم.'}</p>`:''}</div>")
 # the app carries its own copy, so the page must not keep another one
 page = swap(page, "navigator.serviceWorker.register('sw.js').catch(()=>{})", 'void 0')
 page = swap(page, 'كل جهاز يحفظ تقدّمه وحده. انسخ رمزك', 'على الآيفون يُحفظ تقدّمك في iCloud إذا كان مفعّلًا. وللانتقال إلى جهاز من نوع آخر، انسخ رمزك')
