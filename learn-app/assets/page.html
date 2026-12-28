@@ -217,8 +217,36 @@ article h3[lang=en]{text-align:right}.ex{display:grid;gap:8px;width:100%;margin-
 .tb{min-height:0}.tr2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:center;width:100%;text-align:right;background:none;color:var(--ink);border:0;border-bottom:2px solid var(--line);border-radius:0;padding:8px 4px;line-height:1.45}.tr2:hover{background:var(--c);color:#1d1440}.tr2 [lang=en]{font-size:18px;text-align:right;font-weight:400}
 .fb+p{margin-top:-6px}.box{min-height:0}[id^=bx].box,#box,#box2,#box3,#box4{min-height:330px}
 @media(max-width:700px){.dh{grid-template-columns:minmax(0,1fr) auto}.dh .dm{grid-column:1/-1;grid-row:2}.df{grid-template-columns:minmax(0,1fr) auto}.df small{grid-column:1}.df>[lang=en]{grid-column:1}.df .pp{grid-column:1}.df button{grid-column:2;grid-row:1/4}.cols [lang=en]{font-size:clamp(14px,4vw,17px)}.bigp{border-inline-end:0;border-bottom:3px solid var(--ink)}.mc{grid-template-columns:minmax(0,1fr);gap:18px}.ck svg{border-inline-end:0;border-bottom:3px solid var(--ink);max-height:270px}.mi{grid-template-columns:40px minmax(0,1fr) auto}.mi .stp{grid-column:2/-1;justify-self:end}.tr2{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px 10px}.tr2 .ar{grid-column:1/-1}}
+</style><style>#nr1{display:none!important}
+header .in{grid-template-columns:auto auto 1fr auto;gap:0 12px}
+#mb{display:grid;place-items:center;width:48px;height:48px;min-height:0;padding:0;border-radius:15px;background:#fff;border:3px solid #1d1440;box-shadow:0 4px 0 #1d1440}
+#mb svg{width:24px;height:auto}
+@media(max-width:700px){header .in{gap:0 9px}header h1{font-size:22px}header .date{font-size:13px;padding:2px 9px;white-space:nowrap}header svg.rob{width:46px}}
+#mn{position:fixed;inset:0 0 0 auto;width:min(330px,86vw);height:100%;max-height:none;max-width:none;margin:0;padding:0;border:0;border-left:4px solid #1d1440;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+#mn::backdrop{background:#140f2ba6}
+@media(prefers-reduced-motion:no-preference){#mn[open]{animation:mn .22s ease-out}@keyframes mn{from{transform:translateX(100%)}}}
+#mn .me{position:relative;background:#4a2fe0 radial-gradient(#ffffff2e 2px,transparent 2.5px) 0 0/26px 26px;color:#fff;padding:20px 18px 18px;border-bottom:4px solid #1d1440}
+#mn .x{position:absolute;top:12px;left:12px;width:44px;height:44px;min-height:0;padding:0;background:#fff;font-size:18px}
+#mn .av{display:grid;place-items:center;width:76px;height:76px;font-size:42px;line-height:1;background:#ffd23f;border:3px solid #1d1440;border-radius:50%}
+#mn .nm{display:block;font:800 24px/1.4 "Baloo Bhaijaan 2",sans-serif;margin:8px 0 0;overflow-wrap:anywhere}
+#mn .ed{min-height:44px;padding:0 14px;margin-top:6px;font-size:15px;background:#fff}
+#mn .st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0;color:#1d1440;text-align:center}
+#mn .st div{background:#fff;border:2px solid #1d1440;border-radius:14px;padding:6px 2px}
+#mn .st b{display:block;font:800 19px/1.3 "Baloo Bhaijaan 2",sans-serif}#mn .st span{font-size:13px;line-height:1.3;display:block}
+#mn ul{list-style:none;margin:0;padding:12px}
+#mn li>*{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:4px 10px;margin:0 0 4px;border:0;border-radius:14px;background:none;color:var(--ink);font:700 18px/1.4 "Baloo Bhaijaan 2",sans-serif;text-decoration:none;text-align:right}
+#mn li i{display:grid;place-items:center;flex:none;width:40px;height:40px;font-style:normal;font-size:21px;background:var(--c);border:2px solid #1d1440;border-radius:12px}
+#mn li [aria-current]{background:var(--card);box-shadow:inset 0 0 0 2px var(--ink)}
+#mn li small{margin-right:auto;font:400 14px "IBM Plex Sans Arabic",sans-serif}
+#mn .cr{text-align:center;font-weight:700;font-size:14px;padding:0 0 20px;margin:0;max-width:none}
+#mn form{padding:18px}#mn form label,#mn form b{display:block;font-weight:700;margin:0 0 8px}
+#mn form input{width:100%;min-height:50px;font:inherit;padding:4px 14px;color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:14px}
+#mn .as{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 18px}
+#mn .as button{padding:0;min-height:58px;font-size:30px;border-radius:16px;background:var(--card);border-color:var(--ink)}
+#mn .as [aria-pressed=true]{background:#ffd23f;border:4px solid #1d1440}
+#mn form p{font-size:14px;margin:8px 0 18px}
 </style></head><body>
-<header class="band"><div class="in"><h1>تعلّم <span>الإنكليزية</span></h1><span class="date" id="count"></span><svg viewBox="0 0 440 340" aria-hidden="true">
+<header class="band"><div class="in"><button id="mb" aria-label="القائمة" aria-haspopup="dialog"><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 2h20M2 9h20M2 16h20" stroke="#1d1440" stroke-width="3.6" stroke-linecap="round"/></svg></button><h1>تعلّم <span>الإنكليزية</span></h1><span class="date" id="count"></span><svg class="rob" viewBox="0 0 440 340" aria-hidden="true">
 <g class="bob" stroke="#1d1440" stroke-width="6">
 <path d="M220 70V38" fill="none"/><circle cx="220" cy="30" r="14" fill="#ff5d8f"/>
 <rect x="128" y="70" width="184" height="138" rx="44" fill="#fff"/>
@@ -317,7 +345,7 @@ article h3[lang=en]{text-align:right}.ex{display:grid;gap:8px;width:100%;margin-
 </div>
 <div id="new"></div>
 <section class="band c5" id="steps"><div class="in"><h2>كل الدروس</h2><p>ابدأ من حيث يناسبك. يظهر بجانب كل درس أفضل نتيجة لك في اختباره.</p><div class="box" id="prog" style="margin-bottom:28px"></div><div class="box" id="cert" style="margin-bottom:28px"></div><div class="box" id="lvl" style="margin-bottom:28px"></div><div class="grid" id="plan"></div><div class="box" id="glink" style="margin-top:28px"><b class="rh">🎮 الألعاب</b><p>أربع ألعاب، وفي كل لعبة ثلاثون مرحلة من كلمات الدروس والقاموس.</p><div class="row"><a class="go2" href="#games">افتح الألعاب</a></div></div><div class="box" id="voic" style="margin-top:28px"></div><div class="box" id="klink" style="margin-top:28px"><b class="rh">🧸 للأطفال</b><p>صور وأصوات للصغار الذين لا يقرؤون بعد.</p><div class="row"><a class="go2" href="#kids">افتح قسم الأطفال</a></div></div><div class="box" id="app" style="margin-top:28px"></div><div class="box" id="move" style="margin-top:28px"></div></div></section>
-</main>
+</main><dialog id="mn" aria-label="القائمة"></dialog>
 <footer dir="ltr" style="text-align:center;padding:6px 16px 30px;font-size:17px;font-weight:700"><p dir="rtl" style="margin:0 0 6px;font-size:16px;font-weight:400"><a href="https://shakumaku.org/" style="display:inline-block;padding:10px 8px;color:inherit">📰 شكو ماكو؟</a> <a href="https://color.shakumaku.org/" style="display:inline-block;padding:10px 8px;color:inherit">🎨 تلوين للأطفال</a></p>Designed by Mina Jehan</footer>
 <script>
 {
@@ -4194,7 +4222,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 /* A certificate picture for each stage whose lesson tests are all passed. It is drawn here; the name is not saved or sent. */
 let ce=null;
 const cSt=()=>ST.map((x,i)=>{const l=ks.filter(k=>LES[k].st===i);return{i,t:x[0],n:l.length,ok:l.filter(passed).length,avg:Math.round(l.reduce((s,k)=>{const[a,b]=String(best[k]||'0/1').split('/');return s+a/b},0)/(l.length||1)*100)}}).filter(x=>x.n);
-const drawC=()=>{const s=cSt(),c=ce!=null&&s.find(x=>x.i===ce&&x.ok===x.n);if(!c)ce=null;$('cert').innerHTML=`<b class="rh">🏅 شهاداتك</b><p>اجتز اختبارات كل دروس المرحلة لتحصل على شهادتها.</p><ul class="cl">${s.map(x=>`<li><span>${x.t}</span><span>${x.ok} من ${x.n}</span>${x.ok===x.n?`<button data-c="${x.i}" ${ce===x.i?'aria-pressed="true"':''}>🏅 اعرض الشهادة</button>`:`<progress max="${x.n}" value="${x.ok}" aria-label="${x.t}"></progress>`}</li>`).join('')}</ul>${c?`<label for="cnm">الاسم على الشهادة</label><input id="cnm" type="text" dir="auto" maxlength="40" autocomplete="off" value=""><p>لا نحفظ الاسم ولا نرسله.</p><canvas id="cvs" width="1600" height="1130" role="img" aria-label="شهادة إتمام مرحلة ${c.t}"></canvas><div class="row"><button data-c="save">احفظ الشهادة صورة</button></div><p role="status"></p>`:''}`;if(c)paintC(c)};
+const drawC=()=>{const s=cSt(),c=ce!=null&&s.find(x=>x.i===ce&&x.ok===x.n);if(!c)ce=null;$('cert').innerHTML=`<b class="rh">🏅 شهاداتك</b><p>اجتز اختبارات كل دروس المرحلة لتحصل على شهادتها.</p><ul class="cl">${s.map(x=>`<li><span>${x.t}</span><span>${x.ok} من ${x.n}</span>${x.ok===x.n?`<button data-c="${x.i}" ${ce===x.i?'aria-pressed="true"':''}>🏅 اعرض الشهادة</button>`:`<progress max="${x.n}" value="${x.ok}" aria-label="${x.t}"></progress>`}</li>`).join('')}</ul>${c?`<label for="cnm">الاسم على الشهادة</label><input id="cnm" type="text" dir="auto" maxlength="40" autocomplete="off" value="${esc(meNow().n)}"><p>لا نحفظ الاسم ولا نرسله.</p><canvas id="cvs" width="1600" height="1130" role="img" aria-label="شهادة إتمام مرحلة ${c.t}"></canvas><div class="row"><button data-c="save">احفظ الشهادة صورة</button></div><p role="status"></p>`:''}`;if(c)paintC(c)};
 const paintC=c=>{const v=$('cvs'),x=v&&v.getContext('2d');if(!x)return;const nm=$('cnm').value.trim(),F='"Baloo Bhaijaan 2","IBM Plex Sans Arabic",Tahoma,sans-serif';x.direction='rtl';x.textAlign='center';x.textBaseline='middle';
 const R=(X,Y,W,H,r,f,s)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,W,H,r):x.rect(X,Y,W,H);x.fillStyle=f;x.fill();if(s){x.lineWidth=8;x.strokeStyle=s;x.stroke()}},T=(t,y,z,f,w=700,m=1240)=>{do x.font=`${w} ${z}px ${F}`;while(x.measureText(t).width>m&&(z-=3)>20);x.fillStyle=f;x.fillText(t,815,y)};
 x.fillStyle='#4a2fe0';x.fillRect(0,0,1600,1130);x.fillStyle='#6f58ee';for(let a=30;a<1600;a+=60)for(let b=30;b<1130;b+=60)x.fillRect(a,b,8,8);
@@ -4217,6 +4245,42 @@ document.querySelectorAll('#nr2>[data-l]').forEach(a=>a.hidden=+a.dataset.l!==n)
 const route=()=>{const id=location.hash.slice(1);if(id==='kids'){kids();return scrollTo({top:0,behavior:'instant'})}if(id==='games'){games();return scrollTo({top:0,behavior:'instant'})}if(id==='review'){review();return scrollTo({top:0,behavior:'instant'})}const dm=id.match(/^dict(?:-(.+))?$/);if(dm){let w;try{w=dm[1]&&decodeURIComponent(dm[1])}catch{}dict(w);return scrollTo({top:0,behavior:'instant'})}if(!id&&(!$('rev').hidden||!$('dic').hidden||!$('gam').hidden||!$('kid').hidden))return lesson(les);const k=id.match(/^(?:lesson-|s)(\d+)/);if(k&&LES[k[1]]){if(+k[1]!==les||/^lesson/.test(id))lesson(+k[1])}const t=id&&$(id);if(!t)return;const p=t.closest('[id^=lesson-]');if(p&&p.hidden)lesson(+p.id.slice(7));/^lesson/.test(id)?scrollTo({top:0,behavior:'instant'}):t.scrollIntoView()};
 document.querySelector('nav').onclick=e=>{const a=e.target.closest('a');if(a&&a.hash===location.hash){e.preventDefault();route()}};
 addEventListener('hashchange',route);
+/* Added by sync.py for the app: the side menu and the learner's own card. The name is optional and is never sent to us. */
+const AV = ['🦁', '🐱', '🦊', '🐼', '🦄', '🐬', '🦋', '🦉', '🚀', '⚽', '🌙', '🌸'];
+const meOk = m => m && typeof m === 'object' && typeof m.n === 'string' && m.n.length <= 20 && AV.includes(m.a) && Number.isSafeInteger(m.t) ? { n: m.n, a: m.a, t: m.t } : null;
+const meNow = () => meOk(load('en-me', null)) || { n: '', a: AV[0], t: 0 };
+const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+let mnEdit = null, mnRemind = '';
+const MN = [['#review', '🔁', 'مراجعة اليوم', 'c2'], ['#steps', '📚', 'كل الدروس', 'c5'], ['#games', '🎮', 'الألعاب', 'c7'], ['#dict', '📖', 'القاموس', 'c6'], ['#kids', '🧸', 'للأطفال', 'c4'], ['#cert', '🏅', 'شهاداتي', 'c3'], ['#voic', '🔊', 'صوت النطق', 'c1']];
+// the lesson the learner is in, and the one after it
+const mnLes = () => { const x = ks[no(les)], l = [[`#lesson-${les}`, LES[les].i, `درسي: ${LES[les].t}`, 'c1']]; if (x) l.push([`#lesson-${x}`, LES[x].i, `التالي: ${LES[x].t}`, 'c3']); return l; };
+const mnAt = () => !$('rev').hidden ? '#review' : !$('dic').hidden ? '#dict' : !$('gam').hidden ? '#games' : !$('kid').hidden ? '#kids' : `#lesson-${les}`;
+const drawMn = () => {
+  const m = meNow(), a = actNow(), days = a.d >= today() - 1 ? a.s : 0, at = mnAt();
+  const stars = Object.keys(GI).reduce((x, g) => x + lvStars(g).reduce((p, q) => p + q, 0), 0), done = ks.filter(passed).length;
+  $('mn').innerHTML = mnEdit
+    ? `<div class="me"><button class="x" data-m="back" aria-label="رجوع">✕</button><span class="av" aria-hidden="true">${mnEdit.a}</span><b class="nm">ملفي</b></div><form><label for="mnn">اسمك أو لقبك</label><input id="mnn" type="text" dir="auto" maxlength="20" autocomplete="off" enterkeyhint="done" value="${esc(mnEdit.n)}"><p>الاسم اختياري. يبقى على هاتفك وفي حسابك على iCloud، ويُكتب على شهادتك.</p><b id="mna">اختر صورتك</b><div class="as" role="group" aria-labelledby="mna">${AV.map(x => `<button type="button" data-a="${x}" aria-pressed="${x === mnEdit.a}">${x}</button>`).join('')}</div><button class="c3" style="width:100%">احفظ</button></form>`
+    : `<div class="me"><button class="x" data-m="close" aria-label="إغلاق القائمة">✕</button><span class="av" aria-hidden="true">${m.a}</span><b class="nm">${m.n ? `أهلًا ${esc(m.n)}` : 'أهلًا بك'}</b><button class="ed" data-m="edit">✏️ ${m.t ? 'عدّل ملفي' : 'اكتب اسمك واختر صورتك'}</button><div class="st"><div><b>⭐ ${stars}</b><span>نجوم</span></div><div><b>🔥 ${days}</b><span>أيام متتالية</span></div><div><b>✅ ${done}</b><span>دروس مكتملة</span></div></div></div><ul>${[...mnLes(), ...MN].map(([h, i, t, c]) => `<li><a class="${c}" href="${h}" ${h === at ? 'aria-current="page"' : ''}><i>${i}</i>${t}${h === '#review' && left() ? `<small>${left()}</small>` : ''}</a></li>`).join('')}${window.ReactNativeWebView ? `<li><button class="c4" data-m="remind"><i>🔔</i>التذكير اليومي<small>${mnRemind || 'متوقف'}</small></button></li>` : ''}</ul><p class="cr" dir="ltr">Designed by Mina Jehan</p>`;
+};
+const mnFocus = q => $('mn').querySelector(q)?.focus({ preventScroll: true });
+$('mb').onclick = () => { mnEdit = null; drawMn(); $('mn').showModal(); $('mn').scrollTop = 0; };
+$('mn').addEventListener('click', e => {
+  if (e.target === $('mn')) { const r = $('mn').getBoundingClientRect(); if (e.clientX < r.left) $('mn').close(); return; }
+  const a = e.target.closest('a'), b = e.target.closest('button');
+  if (a) { $('mn').close(); if (a.hash === location.hash) { e.preventDefault(); route(); } return; }
+  if (!b) return;
+  if (b.dataset.a) { mnEdit.n = $('mnn').value; mnEdit.a = b.dataset.a; drawMn(); return mnFocus(`[data-a="${b.dataset.a}"]`); }
+  const m = b.dataset.m;
+  if (m === 'close') $('mn').close();
+  else if (m === 'back') { mnEdit = null; drawMn(); mnFocus('[data-m=edit]'); }
+  else if (m === 'edit') { mnEdit = { ...meNow() }; drawMn(); $('mn').scrollTop = 0; mnFocus('[data-m=back]'); }
+  else if (m === 'remind') window.ReactNativeWebView.postMessage('{"remind":true}');
+});
+$('mn').addEventListener('submit', e => {
+  e.preventDefault(); save('en-me', { n: $('mnn').value.replace(/\s+/g, ' ').trim().slice(0, 20), a: mnEdit.a, t: Date.now() });
+  mnEdit = null; drawMn(); drawC(); $('mn').scrollTop = 0; mnFocus('[data-m=edit]');
+});
+window.appReminder = label => { mnRemind = label; if ($('mn').open && !mnEdit) drawMn(); };
 const start=s=>{s=s||{};Object.assign(Z,s.Z);col=s.col??0;cnt=s.cnt??3;if(s.any!=null)$('anyn').value=s.any;show(s.cur??0);num(s.nc??3);car();any();if(s.Y){Y=s.Y;M=s.M;A=s.A}day(s.dd??dd);cal();draw1();draw2();draw3();fam(s.fi??3);hs(s.ri??0,s.ii??0);draw4();if(s.G)for(const k in s.G)if(G[k])Object.assign(G[k],s.G[k]);lesson(s.les??1);if(s.les==null||/^#(review|dict|games|kids)/.test(location.hash))route()};
 const h=window.claude?.hot;h?.snapshot?.(()=>({cur,nc,col,cnt,les,fi,ri,ii,dd,Y,M,A,any:$('anyn').value,Z,G}));h?.ready?h.ready(start):start(h?.data);
 }
