@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Copies the live lessons page into assets/page.html for the app, with its fonts inside."""
+import json
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'app-tools'))
+from privacy import body  # noqa: E402
 from webpage import get, own_fonts, swap  # noqa: E402
 
 page = get('https://learn.shakumaku.org/')
@@ -23,7 +25,7 @@ page = swap(page, '<header class="band"><div class="in"><h1>', '<header class="b
 page = swap(page, '<svg viewBox="0 0 440 340"', '<svg class="rob" viewBox="0 0 440 340"')
 page = swap(page, '\n</main>', '\n</main><dialog id="mn" aria-label="القائمة"></dialog>')
 page = swap(page, 'maxlength="40" autocomplete="off" value=""', 'maxlength="40" autocomplete="off" value="${esc(meNow().n)}"')
-page = swap(page, "\nconst start=s=>{", "\n" + (HERE / 'page-menu.js').read_text() + "const start=s=>{")
+page = swap(page, "\nconst start=s=>{", "\n" + (HERE / 'page-menu.js').read_text().replace('PRIVACY_HTML', json.dumps(body(), ensure_ascii=False)) + "const start=s=>{")
 page = swap(page, "\ndrawM();\n", "\ndrawM();\n" + (HERE / 'page-cloud.js').read_text())
 (HERE / 'assets/page.html').write_text(page, encoding='utf-8')
 print(len(page), 'characters')
