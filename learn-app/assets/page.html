@@ -3974,7 +3974,7 @@ B.innerHTML=`<b class="rh">📲 نزّلها كتطبيق</b><p>تظهر أيق�
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;drawA()});addEventListener('appinstalled',()=>{ask=null;$('app').innerHTML='<b class="rh">✅ نزل التطبيق</b><p>ستجد أيقونته على شاشة جهازك.</p>'});
 $('app').onclick=e=>{if(e.target.closest('[data-p]')&&ask){const a=ask;ask=null;a.prompt();a.userChoice.then(r=>{if(r.outcome!=='accepted')drawA()})}};
 drawA();
-if('serviceWorker'in navigator&&/^(learn\.shakumaku\.org|127\.0\.0\.1)$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&/^(learn\.shakumaku\.org|127\.0\.0\.1)$/.test(location.hostname))void 0;
 
 /* Moving progress between devices: a text code. Importing only ever adds to what is here, and every value is checked. */
 const MK=/^en-(letters-1|numbers-1|days-1|home-1|w-s\d+-\d+)$/,int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
@@ -3989,12 +3989,35 @@ if(Array.isArray(o.k))save('en-kids',[...new Set([...kDone(),...o.k.filter(i=>in
 if(o.l&&typeof o.l==='object'){const l={};for(const g in GI){const a=Array.isArray(o.l[g])?o.l[g]:[];l[g]=lvStars(g).map((x,i)=>int(a[i],1,3)&&a[i]>x?a[i]:x)}save('en-levels',l)}
 fresh();for(const[k,v]of Object.entries(o.c||{})){if(k.startsWith('d:'))dreg(k);if(!Object.hasOwn(VOC,k)||!Array.isArray(v)||!int(v[0],0,20)||!int(v[1],0,1e5)||!int(v[2],0,1e5))continue;const w=Object.hasOwn(rv.c,k)?rv.c[k]:null;if(!w||v[0]>w[0]||v[0]===w[0]&&v[2]>w[2])rv.c[k]=v.slice(0,3)}keep();return true};
 let mvS='';
-const drawM=(m='')=>{$('move').innerHTML=`<b class="rh">🔄 انقل تقدّمك إلى جهاز آخر</b><p>كل جهاز يحفظ تقدّمه وحده. انسخ رمزك من الجهاز الأول، وأرسله إلى نفسك، ثم ألصقه في الجهاز الثاني. لا يحمل الرمز اسمك ولا أي معلومة عنك.</p><div class="row"><button data-m="out" class="${mvS==='out'?'':'q'}">أظهر رمزي</button><button data-m="in" class="${mvS==='in'?'':'q'}">عندي رمز</button></div>${mvS==='out'?`<label for="mvo">رمزك</label><textarea id="mvo" rows="4" readonly dir="ltr">${mvOut()}</textarea><div class="row"><button data-m="copy">انسخ الرمز</button></div>`:mvS==='in'?'<label for="mvi">ألصق الرمز هنا</label><textarea id="mvi" rows="4" dir="ltr" autocomplete="off" spellcheck="false"></textarea><div class="row"><button data-m="go">أضف التقدّم</button></div>':''}<p role="status">${m}</p>`};
+const drawM=(m='')=>{$('move').innerHTML=`<b class="rh">🔄 انقل تقدّمك إلى جهاز آخر</b><p>على الآيفون يُحفظ تقدّمك في iCloud إذا كان مفعّلًا. وللانتقال إلى جهاز من نوع آخر، انسخ رمزك من الجهاز الأول، وأرسله إلى نفسك، ثم ألصقه في الجهاز الثاني. لا يحمل الرمز اسمك ولا أي معلومة عنك.</p><div class="row"><button data-m="out" class="${mvS==='out'?'':'q'}">أظهر رمزي</button><button data-m="in" class="${mvS==='in'?'':'q'}">عندي رمز</button></div>${mvS==='out'?`<label for="mvo">رمزك</label><textarea id="mvo" rows="4" readonly dir="ltr">${mvOut()}</textarea><div class="row"><button data-m="copy">انسخ الرمز</button></div>`:mvS==='in'?'<label for="mvi">ألصق الرمز هنا</label><textarea id="mvi" rows="4" dir="ltr" autocomplete="off" spellcheck="false"></textarea><div class="row"><button data-m="go">أضف التقدّم</button></div>':''}<p role="status">${m}</p>`};
 $('move').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.m,st=t=>$('move').querySelector('[role=status]').textContent=t;
 if(m==='copy'){const x=$('mvo');x.select();const f=()=>st('الرمز محدد. اضغط عليه ضغطة طويلة، ثم اختر «نسخ».');if(navigator.clipboard)navigator.clipboard.writeText(x.value).then(()=>st('نسخنا الرمز. ألصقه الآن في رسالة إلى نفسك.'),f);else f()}
 else if(m==='go'){if(mvIn($('mvi').value)){mvS='';plan();drawM('أضفنا التقدّم إلى هذا الجهاز.');setTimeout(()=>location.reload(),1200)}else st('هذا الرمز غير صحيح أو ناقص. انسخه كاملًا من الجهاز الأول.')}
 else{mvS=mvS===m?'':m;drawM();$('move').querySelector(`[data-m=${m}]`).focus({preventScroll:true})}};
 drawM();
+/* Added by sync.py for the app: passes the page's own transfer code (mvOut, mvIn) to iCloud and back. mvIn only ever adds. */
+if (window.ReactNativeWebView) {
+  const post = m => window.ReactNativeWebView.postMessage(JSON.stringify(m));
+  let ready = false, touched = false, last = null;
+  // nothing is written before the copy in iCloud was read, so a new phone never replaces it with less
+  const send = () => { if (!ready || !touched) return; const s = mvOut(); if (s !== last) { last = s; post({ save: s }); } };
+  const state = () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k !== 'en-voice') o[k] = localStorage.getItem(k); } return JSON.stringify(Object.keys(o).filter(k => !/^(\[\]|\{\}|null)$/.test(o[k])).sort().map(k => [k, o[k]])); };
+  window.appProgress = {
+    // code: the copy in iCloud, or null. now: take it even if the learner has started
+    take: (code, now) => {
+      if (!code) { ready = true; return send(); }
+      if (touched && !now) { ready = false; return post({ wait: true }); }
+      const before = [mvOut(), state()];
+      if (!mvIn(code)) return; // unreadable, maybe from a newer version: leave it as it is
+      ready = true;
+      if (mvOut() !== before[0] && state() !== before[1]) post({ reload: true });
+      else send();
+    },
+  };
+  for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => { touched = true; }, true);
+  document.addEventListener('visibilitychange', send);
+  setInterval(send, 5000);
+}
 
 /* Games page. Words come from the review list when it holds enough of them, otherwise from the first word lessons. */
 const EARLY=[5,6,7,8,9,10,11,12].filter(n=>LES[n]&&LES[n].st<2);

@@ -3,9 +3,10 @@ import { Asset } from 'expo-asset';
 import { File } from 'expo-file-system';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Linking, Pressable, Text, useColorScheme, View } from 'react-native';
+import { ActivityIndicator, AppState, Linking, Pressable, Text, useColorScheme, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
+import { cloud, giveToPage } from './cloud';
 import { Reminder } from './Reminder';
 import page from './assets/page.html';
 
@@ -21,6 +22,42 @@ export default function App() {
   const [failed, setFailed] = useState(false);
   const [round, setRound] = useState(0);
   const loaded = useRef<boolean>(false);
+  const web = useRef<WebView<{}>>(null);
+  const taken = useRef<string | null>(null); // the iCloud copy already added to the page
+  const waiting = useRef<boolean>(false); // a newer copy came during a lesson
+
+  const give = useCallback((now: boolean) => {
+    if (!cloud || !loaded.current) return;
+    const code = cloud.read();
+    waiting.current = false;
+    web.current?.injectJavaScript(giveToPage(code === taken.current ? null : code, now));
+  }, []);
+  useEffect(() => {
+    const change = cloud?.addListener('onChange', () => give(false));
+    const state = AppState.addEventListener('change', (s) => {
+      if (s === 'active' && waiting.current) give(true);
+    });
+    return () => {
+      change?.remove();
+      state.remove();
+    };
+  }, [give]);
+  const hear = (data: string): void => {
+    let m: { save?: string; wait?: boolean; reload?: boolean };
+    try {
+      m = JSON.parse(data);
+    } catch {
+      return;
+    }
+    if (typeof m.save === 'string') {
+      cloud?.write(m.save);
+      taken.current = m.save;
+    } else if (m.wait) waiting.current = true;
+    else if (m.reload) {
+      taken.current = cloud?.read() ?? null;
+      restart();
+    }
+  };
 
   const read = useCallback(async () => {
     setFailed(false);
@@ -44,8 +81,10 @@ export default function App() {
       <StatusBar style="auto" />
       <SafeAreaView edges={['top', 'left', 'right', 'bottom']} style={{ flex: 1, backgroundColor: back }}>
         {html ? (
-          <WebView
+          <WebView<{}>
             key={round}
+            ref={web}
+            onMessage={(e) => hear(e.nativeEvent.data)}
             source={{ html, baseUrl: HOME }}
             originWhitelist={['*']}
             injectedJavaScriptBeforeContentLoaded={AS_APP}
@@ -53,6 +92,7 @@ export default function App() {
             style={{ backgroundColor: back }}
             onLoadEnd={() => {
               loaded.current = true;
+              give(false);
             }}
             onContentProcessDidTerminate={restart}
             onShouldStartLoadWithRequest={(r): boolean => {

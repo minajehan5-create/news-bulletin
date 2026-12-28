@@ -15,6 +15,9 @@
       },
       "infoPlist": {
         "NSPhotoLibraryAddUsageDescription": "يحفظ التطبيق شهادتك في ألبوم الصور عندما تختار حفظ الصورة."
+      },
+      "entitlements": {
+        "com.apple.developer.ubiquity-kvstore-identifier": "$(TeamIdentifierPrefix)$(CFBundleIdentifier)"
       }
     },
     "android": {
