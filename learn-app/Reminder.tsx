@@ -1,7 +1,7 @@
 // A daily reminder to study, planned on the phone itself: no server and no personal data.
 import * as Notifications from 'expo-notifications';
 import { useEffect, useState } from 'react';
-import { Alert, Linking, Pressable, Text } from 'react-native';
+import { Alert, Linking } from 'react-native';
 
 const TIMES = [
   { hour: 8, label: '8 صباحاً' },
@@ -15,7 +15,7 @@ Notifications.setNotificationHandler({
   }),
 });
 
-export function Reminder({ dark }: { dark: boolean }) {
+export function useReminder() {
   const [hour, setHour] = useState<number | null>(null);
 
   useEffect(() => {
@@ -58,18 +58,5 @@ export function Reminder({ dark }: { dark: boolean }) {
       { text: 'إلغاء', style: 'cancel' as const },
     ]);
 
-  const label = TIMES.find((t) => t.hour === hour)?.label;
-  return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={ask}
-      style={({ pressed }) => ({
-        minHeight: 48, justifyContent: 'center', borderTopWidth: 2, borderTopColor: dark ? '#f6f2ff' : '#1d1440', opacity: pressed ? 0.6 : 1,
-      })}
-    >
-      <Text maxFontSizeMultiplier={1.5} style={{ textAlign: 'center', writingDirection: 'rtl', fontSize: 16, fontWeight: '700', color: dark ? '#f6f2ff' : '#1d1440' }}>
-        {label ? `🔔 التذكير اليومي: ${label}` : '🔕 ذكّرني بالدرس كل يوم'}
-      </Text>
-    </Pressable>
-  );
+  return { label: TIMES.find((t) => t.hour === hour)?.label ?? '', ask };
 }

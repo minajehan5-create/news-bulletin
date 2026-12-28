@@ -7,7 +7,7 @@ import { ActivityIndicator, AppState, Linking, Pressable, Text, useColorScheme, 
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
 import { cloud, giveToPage } from './cloud';
-import { Reminder } from './Reminder';
+import { useReminder } from './Reminder';
 import page from './assets/page.html';
 
 // The site's own address: the learner's progress is kept under it. Do not change it, or progress is lost.
@@ -21,6 +21,7 @@ export default function App() {
   const [html, setHtml] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const [round, setRound] = useState(0);
+  const { label, ask } = useReminder();
   const loaded = useRef<boolean>(false);
   const web = useRef<WebView<{}>>(null);
   const taken = useRef<string | null>(null); // the iCloud copy already added to the page
@@ -42,8 +43,13 @@ export default function App() {
       state.remove();
     };
   }, [give]);
+  // the side menu shows the time of the reminder
+  const tellTime = useCallback(() => {
+    if (loaded.current) web.current?.injectJavaScript(`window.appReminder&&window.appReminder(${JSON.stringify(label)});true;`);
+  }, [label]);
+  useEffect(tellTime, [tellTime]);
   const hear = (data: string): void => {
-    let m: { save?: string; wait?: boolean; reload?: boolean };
+    let m: { save?: string; wait?: boolean; reload?: boolean; remind?: boolean };
     try {
       m = JSON.parse(data);
     } catch {
@@ -52,7 +58,8 @@ export default function App() {
     if (typeof m.save === 'string') {
       cloud?.write(m.save);
       taken.current = m.save;
-    } else if (m.wait) waiting.current = true;
+    } else if (m.remind) ask();
+    else if (m.wait) waiting.current = true;
     else if (m.reload) {
       taken.current = cloud?.read() ?? null;
       restart();
@@ -93,6 +100,7 @@ export default function App() {
             onLoadEnd={() => {
               loaded.current = true;
               give(false);
+              tellTime();
             }}
             onContentProcessDidTerminate={restart}
             onShouldStartLoadWithRequest={(r): boolean => {
@@ -117,7 +125,6 @@ export default function App() {
             )}
           </View>
         )}
-        <Reminder dark={dark} />
       </SafeAreaView>
     </SafeAreaProvider>
   );
