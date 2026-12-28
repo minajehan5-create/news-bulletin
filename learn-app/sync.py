@@ -9,7 +9,8 @@ sys.path.insert(0, str(HERE.parent / 'app-tools'))
 from privacy import body  # noqa: E402
 from webpage import get, own_fonts, swap  # noqa: E402
 
-page = get('https://learn.shakumaku.org/')
+# with a path: takes the page from that file, for a change that is not on the site yet
+page = Path(sys.argv[1]).read_text(encoding='utf-8') if len(sys.argv) > 1 else get('https://learn.shakumaku.org/')
 assert '</html>' in page
 page = own_fonts(page, HERE, [
     ('andika', ['latin', 'latin-ext'], [400, 700]),
