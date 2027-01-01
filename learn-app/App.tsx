@@ -1,9 +1,9 @@
 // The lessons page (assets/page.html, copied from the site by "npm run sync") inside the app, so it works offline.
 import { Asset } from 'expo-asset';
-import { File } from 'expo-file-system';
+import { File, Paths } from 'expo-file-system';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, AppState, Linking, Pressable, Text, useColorScheme, View } from 'react-native';
+import { ActivityIndicator, Alert, AppState, Linking, Pressable, Share, Text, useColorScheme, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
 import { cloud, giveToPage } from './cloud';
@@ -14,6 +14,18 @@ import page from './assets/page.html';
 const HOME = 'https://learn.shakumaku.org/';
 // tells the page that it runs as an app, so it hides the "install me" box
 const AS_APP = "Object.defineProperty(navigator,'standalone',{get:function(){return true}});true;";
+
+/** Opens the share sheet with the certificate, where it can be saved to the photos or sent. */
+function sharePicture(data: string): void {
+  try {
+    const file = new File(Paths.cache, 'certificate.png');
+    file.create({ overwrite: true });
+    file.write(data.slice(data.indexOf(',') + 1), { encoding: 'base64' });
+    Share.share({ url: file.uri }).catch(() => {});
+  } catch {
+    Alert.alert('لم تُفتح الشهادة', 'التقط صورة للشاشة بدلًا منها.');
+  }
+}
 
 export default function App() {
   const dark = useColorScheme() === 'dark';
@@ -49,7 +61,7 @@ export default function App() {
   }, [label]);
   useEffect(tellTime, [tellTime]);
   const hear = (data: string): void => {
-    let m: { save?: string; wait?: boolean; reload?: boolean; remind?: boolean };
+    let m: { save?: string; wait?: boolean; reload?: boolean; remind?: boolean; picture?: string };
     try {
       m = JSON.parse(data);
     } catch {
@@ -58,7 +70,8 @@ export default function App() {
     if (typeof m.save === 'string') {
       cloud?.write(m.save);
       taken.current = m.save;
-    } else if (m.remind) ask();
+    } else if (typeof m.picture === 'string') sharePicture(m.picture);
+    else if (m.remind) ask();
     else if (m.wait) waiting.current = true;
     else if (m.reload) {
       taken.current = cloud?.read() ?? null;

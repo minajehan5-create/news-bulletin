@@ -8,6 +8,8 @@ if (window.ReactNativeWebView) {
   // nothing is written before the copy in iCloud was read, so a new phone never replaces it with less
   const send = () => { if (!ready || !touched) return; const s = full(); if (s !== last) { last = s; post({ save: s }); } };
   const state = () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k !== 'en-voice') o[k] = localStorage.getItem(k); } return JSON.stringify(Object.keys(o).filter(k => !/^(\[\]|\{\}|null)$/.test(o[k])).sort().map(k => [k, o[k]])); };
+  // the certificate: the app opens the phone's share sheet, where the picture can be saved
+  window.saveImage = picture => post({ picture });
   window.appProgress = {
     // code: the copy in iCloud, or null. now: take it even if the learner has started
     take: (code, now) => {
